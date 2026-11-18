@@ -13,10 +13,12 @@ coverage `{mode: "full", unit: "rows", examined: 10, total: 10, ...}`.
 Source/component IDs are checked against the discovered inventory before printing.
 
 Discovery returns relative file paths, size/mtime metadata, stable path-derived
-IDs, and one candidate component per file. It reads at most 4096 prefix bytes
-per file, recognizes common image/PDF signatures and CSV/TSV/text candidates,
-and retains unsupported files as unknown components with limitations. Excel
-sheets and image contents are not analyzed. All symlinks, hidden entries
+IDs, SHA-256 fingerprints, and one candidate component per file. Format
+recognition uses 4096 prefix bytes plus ZIP inspection for Excel/DOCX; hashing
+reads complete files. Image/PDF, Parquet, Excel/DOCX and CSV/TSV/JSON/text
+candidates are recognized; unsupported files remain with limitations. Discovery
+does not profile contents. The batch pipeline separately expands Excel sheets.
+All symlinks, `analysis/`, hidden entries
 (including `.d37-agent`), common credential filenames, and cache directories
 are skipped. Filename exclusions cannot identify secrets in arbitrary files;
 select a data directory. Discovery is not a concurrent-filesystem sandbox.

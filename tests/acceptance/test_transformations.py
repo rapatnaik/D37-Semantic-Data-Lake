@@ -23,6 +23,18 @@ class TransformationAcceptance(unittest.TestCase):
             self.assertEqual(frame['id'].tolist(), ['001', '002', '003'])
             self.assertEqual(frame['value'].tolist(), ['NA', '-999', ''])
             self.assertEqual(result.measurements['columns']['value']['null_count'], 1)
+            indexed = root / 'indexed.parquet'
+            pd.DataFrame({'value': [4, 8]}, index=pd.Index(['001', '002'], name='patient_id')).to_parquet(indexed)
+            inventory = discover(root)
+            source = next(s for s in inventory.sources if s.relative_path == 'indexed.parquet')
+            component = next(c for c in inventory.components if source.source_id in c.source_ids)
+            result = run_tool('table.write', component=component, sources=[source], parameters={},
+                context=ExecutionContext(root, root / 'analysis'))
+            self.assertEqual(result.status, 'complete', result.limitations)
+            normalized = next(a for a in result.artifacts if a.relative_path.endswith('.parquet'))
+            frame = pd.read_parquet(root / 'analysis' / normalized.relative_path)
+            self.assertEqual(frame['patient_id'].tolist(), ['001', '002'])
+            self.assertEqual(frame['value'].tolist(), [4, 8])
 
     def test_documented_missing_codes_record_exact_changed_count(self):
         import pandas as pd

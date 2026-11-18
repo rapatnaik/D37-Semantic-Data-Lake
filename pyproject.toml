@@ -11,3 +11,31 @@ dependencies = [
 
 [tool.uv.workspace]
 members = []
+
+[project.optional-dependencies]
+investigator = [
+    "numpy==2.5.5; python_version >= '3.12'",
+    "numpy==2.4.6; python_version < '3.12'",
+    "pandas==3.1.1",
+    "tifffile==2026.11.16; python_version >= '3.12'",
+    "pillow==13.0.0",
+    "pypdf==7.1.1",
+    "python-docx==1.2.0",
+    "openpyxl==3.1.5",
+    "pyarrow==26.0.1",
+    "marimo==0.25.2",
+    "matplotlib==3.11.2",
+]
+
+[project.scripts]
+d37-agent = "agents.investigator.cli:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["agents*"]
+
+[tool.setuptools.package-data]
+"agents.investigator" = ["runtime/*"]

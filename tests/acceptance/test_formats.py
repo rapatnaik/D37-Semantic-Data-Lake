@@ -29,11 +29,16 @@ class FormatAcceptance(unittest.TestCase):
     def test_parquet(self):
         import pandas as pd
         path = self.root / 'patients.parquet'
-        pd.DataFrame({'id': [1, 2], 'age': [20, None]}).to_parquet(path)
+        pd.DataFrame({'id': [1, 2], 'age': [20, None],
+                      'visit_date': [pd.Timestamp('2026-01-01'), pd.NaT]}).to_parquet(path)
         result = self.tool(path, 'table.inspect')
         self.assertEqual(result.status, 'complete')
         self.assertEqual(result.measurements['columns']['age']['null_count'], 1)
         self.assertEqual(result.measurements['row_count'], 2)
+        normalized = self.tool(path, 'table.write')
+        self.assertEqual(normalized.status, 'complete', normalized.limitations)
+        artifact = next(a for a in normalized.artifacts if a.relative_path.endswith('.parquet'))
+        self.assertEqual(pd.read_parquet(self.root / 'analysis' / artifact.relative_path)['visit_date'].isna().sum(), 1)
 
     def test_excel_sheets_are_independently_selectable(self):
         import pandas as pd
@@ -124,6 +129,15 @@ class FormatAcceptance(unittest.TestCase):
         path.write_text('value\n1.5\n2\n')
         result = self.tool(path, 'table.transform', {'operations': [
             {'operation': 'convert_type', 'column': 'value', 'dtype': 'int64'}]})
+        self.assertEqual(result.status, 'failed')
+        self.assertFalse(result.artifacts)
+        import pandas as pd
+        precise = self.root / 'precise.parquet'
+        pd.DataFrame({'value': [9007199254740993]}, dtype='int64').to_parquet(precise, index=False)
+        measured = self.tool(precise, 'table.inspect')
+        self.assertEqual(measured.measurements['columns']['value']['distribution']['min'], 9007199254740993)
+        result = self.tool(precise, 'table.transform', {'operations': [
+            {'operation': 'convert_type', 'column': 'value', 'dtype': 'float64'}]})
         self.assertEqual(result.status, 'failed')
         self.assertFalse(result.artifacts)
 

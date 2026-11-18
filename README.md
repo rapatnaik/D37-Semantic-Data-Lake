@@ -1,6 +1,18 @@
 # D37-Semantic-Data-Lake
 DSC 180A Capstone D37 - Quarter 1 Project
 
+## Batch directory investigator
+
+The new `d37-agent` command analyzes a dataset directory and produces an evaluated,
+locked `analysis/` project. See [usage and tool contracts](docs/d37-agent.md).
+The legacy assignment entry points below remain available.
+
+```sh
+uv sync --locked --extra investigator
+uv run --locked --extra investigator d37-agent --build-runtime
+uv run --locked --extra investigator --env-file .env d37-agent /path/to/dataset
+```
+
 ## Running the agents
 
 From the repository root, run `uv sync --locked` to install the agent dependencies.
