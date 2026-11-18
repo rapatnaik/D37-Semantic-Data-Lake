@@ -7,6 +7,7 @@ import time
 from .contracts import AnalysisRequest, Inventory
 from .execution import execute
 from .io import contained, read_json, save_json, sha256
+from .progress import Progress
 
 
 def verify_sources(analysis, *, dataset_root):
@@ -59,12 +60,14 @@ def compare_artifact(expected, actual, media):
     return sha256(expected) == sha256(actual)
 
 
-def replay(analysis, *, dataset_root=None, output_root=None, timeout=120, total_timeout=900):
+def replay(analysis, *, dataset_root=None, output_root=None, timeout=120, total_timeout=900, progress=None):
+    progress = progress or Progress()
     deadline = time.monotonic() + total_timeout
     analysis = Path(analysis).resolve(strict=True)
     manifest = read_json(analysis / 'manifest.json')
     dataset_root = Path(dataset_root or manifest['dataset_root']).resolve(strict=True)
-    inventory = verify_sources(analysis, dataset_root=dataset_root)
+    with progress.waiting('replay', 'Verifying original source hashes'):
+        inventory = verify_sources(analysis, dataset_root=dataset_root)
     output_root = Path(output_root or tempfile.mkdtemp(prefix='d37-replay-')).resolve()
     if output_root == analysis or output_root.is_relative_to(analysis) or analysis.is_relative_to(output_root):
         raise ValueError('Replay must use a separate output directory')
@@ -90,8 +93,10 @@ def replay(analysis, *, dataset_root=None, output_root=None, timeout=120, total_
                 raise ValueError('Saved generated code hash changed')
             request = AnalysisRequest(job['question'], code_path.read_text(), job['source_ids'],
                                       job['parameters'], job['expected_outputs'])
-        result = execute(request, inventory=inventory, dataset_root=dataset_root,
-                         output_root=destination, image=manifest['image_id'], timeout=min(timeout, remaining))
+        label = job.get('tool', 'generated Python')
+        with progress.waiting('replay', f'[{index + 1}/{len(manifest["jobs"])}] Rerunning {label} in Docker'):
+            result = execute(request, inventory=inventory, dataset_root=dataset_root,
+                             output_root=destination, image=manifest['image_id'], timeout=min(timeout, remaining))
         checks.append({'job': index, 'check': 'execution', 'passed': result['status'] == 'complete',
                        'detail': result.get('error')})
         if result['status'] != 'complete':
@@ -111,4 +116,5 @@ def replay(analysis, *, dataset_root=None, output_root=None, timeout=120, total_
     result = {'passed': all(c['passed'] for c in checks) and bool(checks),
               'checks': checks, 'output_root': str(output_root), 'model_calls': 0}
     save_json(output_root / 'comparison.json', result)
+    progress.emit('replay', 'Saved outputs matched' if result['passed'] else 'Reproduction found failures or differences')
     return result

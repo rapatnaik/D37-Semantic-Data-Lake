@@ -7,6 +7,7 @@ import time
 from typing import Protocol
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 
 
 class Model(Protocol):
@@ -26,10 +27,15 @@ class Limits:
     model_requests: int = 30
     evaluation_seconds: int = 120
     execution_seconds: int = 120
+    model_timeout: int = 240
+    model_retries: int = 1
 
     def __post_init__(self):
-        for value in vars(self).values():
-            if type(value) is not int or value <= 0:
+        for name, value in vars(self).items():
+            if name == 'model_retries':
+                if type(value) is not int or not 0 <= value <= 2:
+                    raise ValueError('model_retries must be between 0 and 2')
+            elif type(value) is not int or value <= 0:
                 raise ValueError('Limits must be positive integers')
         if self.evaluation_seconds >= self.seconds or self.model_requests < 3:
             raise ValueError('Reserve evaluation time and at least three model requests')
@@ -135,7 +141,7 @@ class NRPModel:
             raise ValueError('Model context exceeded 2 MiB; narrow or sample the dataset')
         request = Request(self.endpoint, data=encoded, headers={
             'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'})
-        with self.semaphore, urlopen(request, timeout=min(timeout, 120)) as response:
+        with self.semaphore, urlopen(request, timeout=timeout) as response:
             data = response.read(2 * 1024 * 1024 + 1)
         if len(data) > 2 * 1024 * 1024:
             raise ValueError('Model reply exceeded response size limit')
@@ -149,6 +155,12 @@ class NRPModel:
         if not isinstance(parsed, dict):
             raise ValueError('Model reply must be a JSON object')
         return parsed
+
+
+def transient_error(error):
+    if isinstance(error, HTTPError):
+        return error.code in {429, 502, 503, 504}
+    return isinstance(error, (TimeoutError, ConnectionError, URLError))
 
 
 def pointer(document, path):

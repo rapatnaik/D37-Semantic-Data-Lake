@@ -3,14 +3,22 @@ DSC 180A Capstone D37 - Quarter 1 Project
 
 ## Batch directory investigator
 
-The new `d37-agent` command analyzes a dataset directory and produces an evaluated,
+The `d37_agent` command analyzes a dataset directory and produces an evaluated,
 locked `analysis/` project. See [usage and tool contracts](docs/d37-agent.md).
 The legacy assignment entry points below remain available.
 
 ```sh
-uv sync --locked --extra investigator
-uv run --locked --extra investigator d37-agent --build-runtime
-uv run --locked --extra investigator --env-file .env d37-agent /path/to/dataset
+uv tool install --editable '.[investigator]' --python 3.13
+d37_agent --configure --env-file "$PWD/.env"
+d37_agent --build-runtime
+```
+
+Then run it directly from any dataset directory:
+
+```sh
+cd /path/to/dataset
+d37_agent
+# Or: d37_agent --path /path/to/dataset --model-timeout 300
 ```
 
 ## Running the agents

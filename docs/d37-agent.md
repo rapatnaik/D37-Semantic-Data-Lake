@@ -1,6 +1,6 @@
-# d37-agent
+# d37_agent
 
-`d37-agent [dataset]` investigates a directory in batch mode; the default is the
+`d37_agent` investigates a directory in batch mode; the default is the
 current directory. Original files are referenced by relative path and SHA-256.
 Outputs are written under `dataset/analysis/`.
 
@@ -11,15 +11,54 @@ The standard-library discovery/contracts and legacy assignment entry points
 retain their existing Python requirement. Start Docker Desktop or a local engine:
 
 ```sh
-uv sync --locked --extra investigator
-uv run --locked --extra investigator d37-agent --build-runtime
-uv run --locked --extra investigator --env-file .env d37-agent /path/to/dataset
+uv tool install --editable '.[investigator]' --python 3.13
+d37_agent --configure --env-file "$PWD/.env"
+d37_agent --build-runtime
 ```
 
-Set `NRP_KEY` through the environment or an explicitly selected env file. The
+This installs the command on your user PATH. Configuration remembers only the
+absolute path to your existing env file, under `~/.config/d37-agent/config.json`
+(or `$XDG_CONFIG_HOME`). The key is not copied into configuration or reports.
+`--config FILE` or `D37_CONFIG_FILE` selects a different configuration file.
+Environment variables take precedence over env-file values. An explicit
+`--reasoning-effort` overrides the configured environment for that invocation.
+Only NRP-related variables are read, with interpolation disabled; the CLI does
+not automatically search a dataset for an env file.
+
+For an installation with the exact transitive versions in the repository lock,
+export constraints before installing:
+
+```sh
+uv export --extra investigator --locked --no-emit-project --no-hashes -o /tmp/d37-constraints.txt
+uv tool install --editable '.[investigator]' --python 3.13 --constraints /tmp/d37-constraints.txt
+```
+
+After the one-time setup, everyday use is:
+
+```sh
+cd /path/to/dataset
+d37_agent
+# Alternatively:
+d37_agent --path /path/to/dataset
+d37_agent --path /path/to/dataset --model-timeout 300
+```
+
+The previous `d37-agent` spelling and positional dataset path remain supported.
+`--help` groups common options, setup, replay and resource limits. `--version`
+shows the installed package version. `--fresh` aliases `--no-resume`, `--workers`
+aliases `--local-workers`, and `--timeout` aliases the total `--seconds` budget.
+
+Progress is flushed to stderr with elapsed time and the active stage. Long steps
+emit a heartbeat every ten seconds. The normal final output gives the status
+and report path. `--json` keeps the final result machine-readable on stdout;
+`--quiet` suppresses progress, and the two can be combined. Ctrl-C saves the
+latest checkpoint and exits 130, so the same command can resume matching work.
+
+Set `NRP_KEY` through the environment or the selected env file. The
 default model is `gpt-oss`, through the existing NRP endpoint. `--model` selects
-another model. Optional `NRP_REASONING_EFFORT=low` is supported for models that
-accept it. `D37_NRP_ENDPOINT` replaces the endpoint (HTTPS required except for
+another model. The CLI defaults to low reasoning for `gpt-oss`; use
+`--reasoning-effort medium` or `NRP_REASONING_EFFORT` to change it.
+`D37_NRP_ENDPOINT` replaces the endpoint (HTTPS required except for
 localhost tests). `NRP_CACHE_SALT` is forwarded when set and never saved.
 
 Exit codes: 0 = `complete`, 2 = `partial` or `unsupported`, 1 = `failed`.
@@ -148,7 +187,14 @@ absent credentials can resume matching work.
 
 Defaults: 900 seconds, four local workers, one custom-code worker, two maximum
 concurrent model calls, 30 total requests including critique. Evaluation reserves
-120 seconds and one request. Configure limits with `--seconds`, `--local-workers`,
+120 seconds and one request. Each model request defaults to a 240-second socket
+timeout; `--model-timeout` changes it. Transient connection errors, timeouts,
+and HTTP 429/502/503/504 allow one retry by default, configurable with
+`--model-retries 0` through `2`. Every attempt consumes a request and run time;
+retries cannot escape the total budget. Invalid model JSON/evidence, rejected
+cleaning, and failed deterministic evaluation do not trigger transport retries.
+Timeout failures identify their phase and retain completed work for resume.
+Configure other limits with `--seconds`, `--local-workers`,
 `--code-workers`, `--model-concurrency`, `--model-requests`,
 `--evaluation-seconds`, and `--execution-seconds`; concurrency cannot exceed the
 documented maxima.
@@ -179,7 +225,7 @@ is a changed execution environment.
 The installed CLI also supports:
 
 ```sh
-d37-agent --replay /path/to/analysis --output /empty/replay/directory
+d37_agent --replay /path/to/analysis --output /empty/replay/directory
 ```
 
 ## Verification
@@ -200,6 +246,8 @@ unchanged `run_pipeline.py --offline` workflow.
 
 Implementation references: [Docker controls](https://docs.docker.com/engine/containers/run/),
 [uv projects](https://docs.astral.sh/uv/guides/projects/),
+[uv tool installation](https://docs.astral.sh/uv/guides/tools/),
+[explicit env-file parsing](https://bbc2.github.io/python-dotenv/reference/),
 [NRP API](https://nrp.ai/documentation/userdocs/ai/llm-managed/api-access/),
 [NRP reasoning](https://nrp.ai/documentation/userdocs/ai/llm-managed/client-configs/),
 [pandas](https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html),

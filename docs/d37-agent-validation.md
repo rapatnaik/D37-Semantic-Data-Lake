@@ -47,3 +47,21 @@ or negative critique are surfaced, never converted to a fully successful run.
 Natural-language cleaning policy remains a recommendation until stated as an
 explicit supported declaration. No OCR, native microscopy decoding, automatic
 imputation/deletion/outlier treatment, or automatic joins are claimed.
+
+## CLI follow-up
+
+The primary command is now `d37_agent`, installed as a user-level uv tool with the
+investigator extra and constraints exported from the lock. `d37-agent` remains
+an alias. One-time configuration saves only the existing env-file path.
+
+The follow-up checks include 36 deterministic acceptance tests, the unchanged
+11 original tests, and 12 real-Docker tests. They cover grouped help, named
+dataset selection, credential-file preservation, JSON/stdout separation, quiet
+mode, actual ten-second heartbeats, transient request retries and their budgets,
+phase-specific timeout errors, and Ctrl-C exit 130 with resumed work.
+
+The user's same synthetic sample was rerun using only `d37_agent` from its data
+directory. Model requests, replay, and deterministic evaluation completed with
+visible stage timings. It correctly returned `partial` when a model-requested
+non-nullable conversion encountered a missing value; the original data stayed
+unchanged. The prior timed-out run remains in `analysis/history/`.

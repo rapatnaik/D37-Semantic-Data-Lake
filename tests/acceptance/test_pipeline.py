@@ -27,6 +27,7 @@ def digest(path):
 def cli(root, *args, env=None):
     environment = dict(os.environ, PYTHONPATH=str(ROOT))
     environment.pop('NRP_KEY', None)
+    environment['D37_CONFIG_FILE'] = str(Path(root) / '.d37-unconfigured-test.json')
     environment.update(env or {})
     return subprocess.run(
         [sys.executable, '-m', 'agents.investigator', *map(str, args)],

@@ -1,10 +1,13 @@
 """CLI/artifact and notebook acceptance with real Docker, fake HTTP replies."""
 from io import BytesIO
+from io import StringIO
+from contextlib import redirect_stderr, redirect_stdout
 import importlib
 import json
 import os
 from pathlib import Path
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
@@ -27,6 +30,63 @@ def reply(request, **kwargs):
 
 
 class PipelineAcceptance(unittest.TestCase):
+    def test_exhausted_model_timeout_reports_its_phase(self):
+        cli = importlib.import_module('agents.investigator.cli')
+        model = importlib.import_module('agents.investigator.model')
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'a.csv').write_text('id\n1\n')
+            output = StringIO()
+            with patch.dict(os.environ, {'NRP_KEY': 'synthetic-key'}), patch.object(model, 'urlopen', side_effect=TimeoutError('provider timeout')) as http, redirect_stdout(output), redirect_stderr(StringIO()):
+                self.assertEqual(cli.main([str(root), '--json', '--model-timeout', '1']), 1)
+            result = json.loads(output.getvalue())
+            self.assertEqual(result['failed_phase'], 'investigate')
+            self.assertEqual(http.call_count, 2)
+            self.assertIn('2 attempt(s)', result['errors'][0])
+            manifest = json.loads((root / 'analysis/manifest.json').read_text())
+            self.assertEqual(manifest['model_requests'], 2)
+            self.assertEqual((root / 'a.csv').read_text(), 'id\n1\n')
+
+    def test_transient_timeout_retries_with_visible_progress(self):
+        cli = importlib.import_module('agents.investigator.cli')
+        model = importlib.import_module('agents.investigator.model')
+        phases = []
+        def timeout_once(request, **kwargs):
+            phase = json.loads(json.loads(request.data)['messages'][-1]['content'])['phase']
+            phases.append(phase)
+            if phase == 'semantics' and phases.count('semantics') == 1:
+                raise TimeoutError('synthetic provider timeout')
+            return reply(request, **kwargs)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'a.csv').write_text('id\n1\n2\n')
+            output, messages = StringIO(), StringIO()
+            with patch.dict(os.environ, {'NRP_KEY': 'synthetic-key'}), patch.object(model, 'urlopen', side_effect=timeout_once), redirect_stderr(messages), redirect_stdout(output):
+                self.assertEqual(cli.main([str(root), '--json', '--model-timeout', '1']), 0)
+            self.assertEqual(json.loads(output.getvalue())['status'], 'complete')
+            self.assertEqual(phases, ['investigate', 'semantics', 'semantics', 'critique'])
+            self.assertIn('retrying (1/1)', messages.getvalue())
+            self.assertIn('Semantics:', messages.getvalue())
+            self.assertIn('Replay:', messages.getvalue())
+            manifest = json.loads((root / 'analysis/manifest.json').read_text())
+            self.assertEqual(manifest['model_requests'], 4)
+
+    def test_long_model_wait_emits_a_heartbeat(self):
+        cli = importlib.import_module('agents.investigator.cli')
+        model = importlib.import_module('agents.investigator.model')
+        def slow_reply(request, **kwargs):
+            phase = json.loads(json.loads(request.data)['messages'][-1]['content'])['phase']
+            if phase == 'investigate':
+                time.sleep(10.1)
+            return reply(request, **kwargs)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'a.csv').write_text('id\n1\n')
+            messages = StringIO()
+            with patch.dict(os.environ, {'NRP_KEY': 'synthetic-key'}), patch.object(model, 'urlopen', side_effect=slow_reply), redirect_stderr(messages):
+                self.assertEqual(cli.main([str(root)]), 0)
+            self.assertIn('Still working', messages.getvalue())
+
     def test_generated_cleaning_cannot_publish_unapproved_values(self):
         cli = importlib.import_module('agents.investigator.cli')
         model = importlib.import_module('agents.investigator.model')
@@ -73,8 +133,7 @@ class PipelineAcceptance(unittest.TestCase):
             root = Path(temporary)
             (root / 'a.csv').write_text('id\n1\n2\n')
             with patch.dict(os.environ, {'NRP_KEY': 'synthetic-key'}), patch.object(model, 'urlopen', side_effect=interrupt_once):
-                with self.assertRaises(KeyboardInterrupt):
-                    cli.main([str(root)])
+                self.assertEqual(cli.main([str(root)]), 130)
                 pending = json.loads((root / 'analysis/manifest.json').read_text())
                 self.assertEqual(pending['status'], 'running')
                 self.assertEqual(pending['model_requests'], 2)

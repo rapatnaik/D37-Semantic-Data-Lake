@@ -14,6 +14,7 @@ members = []
 
 [project.optional-dependencies]
 investigator = [
+    "python-dotenv==1.2.4",
     "numpy==2.5.5; python_version >= '3.12'",
     "numpy==2.4.6; python_version < '3.12'",
     "pandas==3.1.1",
@@ -28,6 +29,7 @@ investigator = [
 ]
 
 [project.scripts]
+d37_agent = "agents.investigator.cli:main"
 d37-agent = "agents.investigator.cli:main"
 
 [build-system]
