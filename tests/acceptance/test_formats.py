@@ -1,0 +1,177 @@
+"""Real, independently specified fixtures for the supported library readers."""
+import importlib
+import tempfile
+import unittest
+from pathlib import Path
+
+from agents.investigator.discovery import discover
+
+
+class FormatAcceptance(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+
+    def tool(self, path, name, parameters=None):
+        api = importlib.import_module('agents.investigator.tools')
+        before = path.read_bytes()
+        inventory = discover(self.root)
+        source = next(s for s in inventory.sources if s.relative_path == path.name)
+        component = next(c for c in inventory.components if source.source_id in c.source_ids)
+        result = api.run_tool(name, component=component, sources=[source],
+                              parameters=parameters or {}, context=api.ExecutionContext(
+                                  self.root, self.root / 'analysis'))
+        result.validate_references(inventory)
+        self.assertEqual(path.read_bytes(), before)
+        return result
+
+    def test_parquet(self):
+        import pandas as pd
+        path = self.root / 'patients.parquet'
+        pd.DataFrame({'id': [1, 2], 'age': [20, None]}).to_parquet(path)
+        result = self.tool(path, 'table.inspect')
+        self.assertEqual(result.status, 'complete')
+        self.assertEqual(result.measurements['columns']['age']['null_count'], 1)
+        self.assertEqual(result.measurements['row_count'], 2)
+
+    def test_excel_sheets_are_independently_selectable(self):
+        import pandas as pd
+        path = self.root / 'patients.xlsx'
+        with pd.ExcelWriter(path) as writer:
+            pd.DataFrame({'id': [1, 2]}).to_excel(writer, sheet_name='patients', index=False)
+            pd.DataFrame({'value': [4, 5, 6]}).to_excel(writer, sheet_name='visits', index=False)
+        for sheet, count in [('patients', 2), ('visits', 3)]:
+            result = self.tool(path, 'table.inspect', {'sheet': sheet})
+            self.assertEqual(result.measurements['row_count'], count)
+            self.assertEqual(result.parameters['sheet'], sheet)
+
+    def test_excel_formulas_report_cached_value_limitations(self):
+        from openpyxl import Workbook
+        path = self.root / 'formulas.xlsx'
+        book = Workbook()
+        book.active.append(['value'])
+        book.active.append(['=1+1'])
+        book.save(path)
+        result = self.tool(path, 'table.inspect')
+        self.assertEqual(result.status, 'partial')
+        self.assertEqual(result.measurements['formula_cell_count'], 1)
+        self.assertTrue(any('cached' in limitation for limitation in result.limitations))
+
+    def test_png_jpeg_and_tiff_frames(self):
+        from PIL import Image
+        for extension in ('png', 'jpg', 'tiff'):
+            with self.subTest(format=extension):
+                path = self.root / ('image.' + extension)
+                image = Image.new('L', (3, 2), color=10)
+                if extension == 'tiff':
+                    image.save(path, save_all=True, append_images=[Image.new('L', (3, 2), 30)])
+                else:
+                    image.save(path)
+                result = self.tool(path, 'image.inspect')
+                self.assertEqual(result.status, 'complete')
+                self.assertEqual(result.measurements['width'], 3)
+                self.assertEqual(result.measurements['height'], 2)
+                self.assertEqual(result.measurements['frame_count'], 2 if extension == 'tiff' else 1)
+                self.assertEqual(result.measurements['frames'][0]['min'], 10)
+                if extension == 'tiff':
+                    self.assertEqual(result.measurements['frames'][1]['max'], 30)
+
+    def test_corrupt_images_and_documents_fail(self):
+        for extension, tool in [('png', 'image.inspect'), ('pdf', 'document.extract'),
+                                ('docx', 'document.extract'), ('xlsx', 'table.inspect')]:
+            with self.subTest(format=extension):
+                path = self.root / ('corrupt.' + extension)
+                path.write_bytes(b'not a valid file')
+                result = self.tool(path, tool)
+                self.assertEqual(result.status, 'failed')
+                self.assertTrue(result.limitations)
+
+    def test_docx_extraction_retains_paragraph_references(self):
+        from docx import Document
+        path = self.root / 'notes.docx'
+        doc = Document()
+        doc.add_heading('Study', 1)
+        doc.add_paragraph('Two patients.')
+        doc.save(path)
+        result = self.tool(path, 'document.extract')
+        self.assertEqual(result.status, 'complete')
+        self.assertIn('Two patients.', result.measurements['sections'][1]['text'])
+        self.assertEqual(result.measurements['sections'][1]['reference'], 'paragraph:2')
+
+    def test_image_only_pdf_reports_no_ocr(self):
+        from pypdf import PdfWriter
+        path = self.root / 'scan.pdf'
+        writer = PdfWriter()
+        writer.add_blank_page(width=100, height=100)
+        with path.open('wb') as handle:
+            writer.write(handle)
+        result = self.tool(path, 'document.extract')
+        self.assertEqual(result.status, 'partial')
+        self.assertEqual(result.measurements['character_count'], 0)
+        self.assertTrue(any('OCR' in item for item in result.limitations))
+
+    def test_bounded_sampling_reports_partial_coverage(self):
+        path = self.root / 'large.csv'
+        path.write_text('id\n1\n2\n3\n4\n')
+        result = self.tool(path, 'table.sample', {'rows': 2, 'seed': 7})
+        self.assertEqual(result.coverage.mode, 'sample')
+        self.assertEqual((result.coverage.examined, result.coverage.total), (2, 4))
+        self.assertEqual(result.coverage.seed, 7)
+
+    def test_validated_conversion_refuses_loss(self):
+        path = self.root / 'values.csv'
+        path.write_text('value\n1.5\n2\n')
+        result = self.tool(path, 'table.transform', {'operations': [
+            {'operation': 'convert_type', 'column': 'value', 'dtype': 'int64'}]})
+        self.assertEqual(result.status, 'failed')
+        self.assertFalse(result.artifacts)
+
+    def test_text_pdf_keeps_page_reference(self):
+        path = self.root / 'notes.pdf'
+        content = b'BT /F1 12 Tf 10 10 Td (Two patients.) Tj ET'
+        objects = [b'<< /Type /Catalog /Pages 2 0 R >>',
+            b'<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+            b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
+            b'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+            b'<< /Length ' + str(len(content)).encode() + b' >>\nstream\n' + content + b'\nendstream']
+        data = bytearray(b'%PDF-1.4\n')
+        offsets = [0]
+        for index, value in enumerate(objects, 1):
+            offsets.append(len(data))
+            data.extend(str(index).encode() + b' 0 obj\n' + value + b'\nendobj\n')
+        start = len(data)
+        data.extend(b'xref\n0 6\n0000000000 65535 f \n')
+        for offset in offsets[1:]:
+            data.extend(f'{offset:010d} 00000 n \n'.encode())
+        data.extend(f'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n{start}\n%%EOF\n'.encode())
+        path.write_bytes(data)
+        result = self.tool(path, 'document.extract')
+        self.assertEqual(result.measurements['sections'], [{'reference': 'page:1', 'text': 'Two patients.'}])
+        self.assertEqual(result.measurements['character_count'], 13)
+
+    def test_distribution_plot_and_preview_are_real_artifacts(self):
+        from PIL import Image
+        path = self.root / 'values.csv'
+        path.write_text('value\n20\n30\n\n')
+        result = self.tool(path, 'table.inspect')
+        self.assertEqual(result.measurements['row_count'], 3)
+        stats = result.measurements['columns']['value']['numeric_parse_distribution']
+        self.assertEqual((stats['min'], stats['max'], stats['mean']), (20, 30, 25))
+        plotted = self.tool(path, 'table.plot', {'column': 'value', 'bins': 2})
+        self.assertEqual(plotted.status, 'complete', plotted.limitations)
+        image_path = self.root / 'wide.png'
+        Image.new('RGB', (1000, 200), 'red').save(image_path)
+        preview = self.tool(image_path, 'image.preview')
+        self.assertEqual(preview.status, 'complete')
+        for result in (plotted, preview):
+            artifact = next(a for a in result.artifacts if a.media_type == 'image/png')
+            with Image.open(self.root / 'analysis' / artifact.relative_path) as image:
+                image.verify()
+        artifact = next(a for a in preview.artifacts if a.media_type == 'image/png')
+        with Image.open(self.root / 'analysis' / artifact.relative_path) as image:
+            self.assertEqual(image.size, (512, 102))
+
+
+if __name__ == '__main__':
+    unittest.main()

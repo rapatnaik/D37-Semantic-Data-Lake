@@ -1,0 +1,233 @@
+"""CLI/artifact and notebook acceptance with real Docker, fake HTTP replies."""
+from io import BytesIO
+import importlib
+import json
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+
+def reply(request, **kwargs):
+    payload = json.loads(request.data)
+    prompt = json.loads(payload['messages'][-1]['content'])
+    phase, context = prompt['phase'], prompt['context']
+    if phase == 'investigate':
+        content = {'actions': [], 'recommendations': ['Confirm the units with the data owner.']}
+    elif phase == 'semantics':
+        content = {'components': [{'component_id': c['component_id'],
+            'measured_facts': [], 'documented_claims': [], 'hypotheses': ['Units require documentation.']}
+            for c in context['inventory']['components']]}
+    elif phase == 'critique':
+        content = {'judgment': 'Coverage is explicitly reported.', 'concerns': [], 'acceptable': True}
+    else:
+        raise AssertionError('Unexpected model phase: ' + phase)
+    return BytesIO(json.dumps({'choices': [{'message': {'content': json.dumps(content)}}]}).encode())
+
+
+class PipelineAcceptance(unittest.TestCase):
+    def test_generated_cleaning_cannot_publish_unapproved_values(self):
+        cli = importlib.import_module('agents.investigator.cli')
+        model = importlib.import_module('agents.investigator.model')
+        def bad_cleaning(request, **kwargs):
+            prompt = json.loads(json.loads(request.data)['messages'][-1]['content'])
+            if prompt['phase'] not in {'investigate', 'repair'}:
+                return reply(request, **kwargs)
+            component = prompt['context']['inventory']['components'][0]
+            content = {'actions': [{'python': "import pandas as pd\nfrom pathlib import Path\nframe=pd.read_csv(next(Path('/inputs').iterdir()),dtype='string',keep_default_na=False)\nframe.loc[0,'value']='999'\nframe.to_parquet('/outputs/cleaned.parquet',index=False)",
+                'question': 'Write a lossless normalized copy', 'input_ids': component['source_ids'],
+                'parameters': {'seed': 7, 'cleaning': {'component_id': component['component_id'],
+                    'operations': [], 'output': 'cleaned.parquet'}},
+                'expected_outputs': ['application/vnd.apache.parquet'], 'evidence': []}], 'recommendations': []}
+            return BytesIO(json.dumps({'choices': [{'message': {'content': json.dumps(content)}}]}).encode())
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            original = 'id,value\n001,4\n002,8\n'
+            (root / 'a.csv').write_text(original)
+            with patch.dict(os.environ, {'NRP_KEY': 'synthetic-key'}), patch.object(model, 'urlopen', side_effect=bad_cleaning):
+                self.assertNotEqual(cli.main([str(root)]), 0)
+            manifest = json.loads((root / 'analysis/manifest.json').read_text())
+            self.assertEqual(manifest['status'], 'partial')
+            self.assertTrue(any('validated policy' in error for error in manifest['errors']))
+            self.assertEqual(list((root / 'analysis/cleaned').glob('generated-*.parquet')), [])
+            self.assertEqual((root / 'a.csv').read_text(), original)
+            attempts = [json.loads(p.read_text()) for p in (root / 'analysis/logs').glob('execution-*.json')]
+            self.assertEqual(len(attempts), 3)
+            self.assertTrue(all(attempt['status'] == 'failed' for attempt in attempts))
+
+    def test_interruption_resumes_saved_model_work_and_request_budget(self):
+        cli = importlib.import_module('agents.investigator.cli')
+        model = importlib.import_module('agents.investigator.model')
+        phases = []
+        interrupted = False
+        def interrupt_once(request, **kwargs):
+            nonlocal interrupted
+            phase = json.loads(json.loads(request.data)['messages'][-1]['content'])['phase']
+            phases.append(phase)
+            if phase == 'semantics' and not interrupted:
+                interrupted = True
+                raise KeyboardInterrupt('synthetic interruption at HTTP boundary')
+            return reply(request, **kwargs)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'a.csv').write_text('id\n1\n2\n')
+            with patch.dict(os.environ, {'NRP_KEY': 'synthetic-key'}), patch.object(model, 'urlopen', side_effect=interrupt_once):
+                with self.assertRaises(KeyboardInterrupt):
+                    cli.main([str(root)])
+                pending = json.loads((root / 'analysis/manifest.json').read_text())
+                self.assertEqual(pending['status'], 'running')
+                self.assertEqual(pending['model_requests'], 2)
+                self.assertEqual(cli.main([str(root)]), 0)
+            self.assertEqual(phases, ['investigate', 'semantics', 'semantics', 'critique'])
+            manifest = json.loads((root / 'analysis/manifest.json').read_text())
+            self.assertEqual(manifest['model_requests'], 4)
+            self.assertTrue(list((root / 'analysis/history').iterdir()))
+
+    def test_mixed_cli_replay_resume_and_changed_input(self):
+        cli = importlib.import_module('agents.investigator.cli')
+        model = importlib.import_module('agents.investigator.model')
+        replay = importlib.import_module('agents.investigator.replay')
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'patients.csv').write_text('id,age\n1,20\n2,\n')
+            (root / 'notes.md').write_text('A small study; units have not been documented.')
+            Image.new('L', (3, 2), 10).save(root / 'scan.png')
+            before = {p.name: p.read_bytes() for p in root.iterdir()}
+            with patch.dict(os.environ, {'NRP_KEY': 'synthetic-key'}), patch.object(model, 'urlopen', side_effect=reply) as http:
+                self.assertEqual(cli.main([str(root)]), 0)
+                calls = http.call_count
+                analysis = root / 'analysis'
+                required = ['pyproject.toml', 'uv.lock', 'notebook.py', 'report.md', 'manifest.json',
+                    'inventory.json', 'cleaned', 'metadata', 'semantics', 'results', 'plots',
+                    'code', 'evaluation', 'logs', 'history']
+                self.assertTrue(all((analysis / name).exists() for name in required))
+                manifest = json.loads((analysis / 'manifest.json').read_text())
+                self.assertEqual(manifest['status'], 'complete')
+                self.assertTrue(json.loads((analysis / 'evaluation/checks.json').read_text())['passed'])
+                self.assertEqual(before, {p.name: p.read_bytes() for p in root.iterdir() if p.is_file()})
+                self.assertEqual(cli.main([str(root)]), 0)
+                self.assertEqual(http.call_count, calls)
+                comparison = replay.replay(analysis, dataset_root=root, output_root=root / 'replayed')
+                self.assertTrue(comparison['passed'], comparison)
+                self.assertEqual(http.call_count, calls)
+                evaluation = importlib.import_module('agents.investigator.evaluation')
+                semantic_path = next((analysis / 'semantics').glob('*.json'))
+                original_semantics = semantic_path.read_bytes()
+                unsupported = json.loads(original_semantics)
+                component_id = unsupported['component_id']
+                evidence = next(r for r in manifest['results'] if r['component_id'] == component_id)
+                unsupported['measured_facts'] = [{'result_id': evidence['result_id'],
+                    'pointer': '/measurements/invented_measurement', 'value': 'unsupported claim'}]
+                semantic_path.write_text(json.dumps(unsupported))
+                saved = semantic_path.read_bytes()
+                audit = evaluation.evaluate(analysis, dataset_root=root)
+                self.assertFalse(next(c for c in audit['checks'] if c['check'] == 'semantic_evidence')['passed'])
+                self.assertEqual(semantic_path.read_bytes(), saved)
+                semantic_path.write_bytes(original_semantics)
+                # Compare against an intentionally incorrect saved cleaned table.
+                import pandas as pd
+                cleaned = next((analysis / 'cleaned').glob('*.parquet'))
+                original_cleaned = cleaned.read_bytes()
+                frame = pd.read_parquet(cleaned)
+                frame.iloc[0, 0] = 'incorrect'
+                frame.to_parquet(cleaned, index=False)
+                mismatch = replay.replay(analysis, dataset_root=root, output_root=root / 'mismatched-replay')
+                self.assertFalse(mismatch['passed'])
+                self.assertEqual(pd.read_parquet(cleaned).iloc[0, 0], 'incorrect')
+                cleaned.write_bytes(original_cleaned)
+                self.assertEqual(http.call_count, calls)
+                (root / 'patients.csv').write_text('id,age\n1,20\n2,\n3,30\n')
+                self.assertEqual(cli.main([str(root)]), 0)
+                self.assertGreater(http.call_count, calls)
+                self.assertTrue(list((analysis / 'history').iterdir()))
+                inventory = json.loads((analysis / 'inventory.json').read_text())
+                self.assertFalse(any(s['relative_path'].startswith('analysis/') for s in inventory['sources']))
+                previous_run = json.loads((analysis / 'manifest.json').read_text())['run_id']
+                self.assertEqual(cli.main([str(root), '--seconds', '901']), 0)
+                self.assertNotEqual(json.loads((analysis / 'manifest.json').read_text())['run_id'], previous_run)
+                # Audit corrupted finalized metadata without another model call.
+                calls = http.call_count
+                metadata_path = next((analysis / 'metadata').glob('*.json'))
+                corrupted = json.loads(metadata_path.read_text())
+                corrupted['row_count'] = 999
+                metadata_path.write_text(json.dumps(corrupted))
+                self.assertNotEqual(cli.main([str(root), '--seconds', '901']), 0)
+                self.assertEqual(http.call_count, calls)
+                self.assertEqual(json.loads(metadata_path.read_text())['row_count'], 999)
+                self.assertFalse(json.loads((analysis / 'evaluation/checks.json').read_text())['passed'])
+
+    def test_documented_cleaning_and_generated_analysis_are_replayed(self):
+        cli = importlib.import_module('agents.investigator.cli')
+        model = importlib.import_module('agents.investigator.model')
+        import pandas as pd
+        def selected_reply(request, **kwargs):
+            prompt = json.loads(json.loads(request.data)['messages'][-1]['content'])
+            if prompt['phase'] != 'investigate':
+                return reply(request, **kwargs)
+            context = prompt['context']
+            component = next(c for c in context['inventory']['components'] if c['kind'] == 'table')
+            evidence_id = next(iter(context['documented_transformations']))
+            content = {'actions': [
+                {'tool': 'table.transform', 'component_id': component['component_id'], 'parameters': {
+                    'operations': [{'operation': 'replace_missing', 'column': 'value', 'values': [-999],
+                                    'evidence_id': evidence_id}]}},
+                {'python': "import pandas as pd\nfrom pathlib import Path\nsource = next(p for p in Path('/inputs').iterdir() if p.suffix == '.csv')\nframe = pd.read_csv(source, dtype='string', keep_default_na=False)\nframe.loc[frame['value'] == '-999', 'value'] = pd.NA\nframe.to_parquet('/outputs/cleaned.parquet', index=False)\nPath('/outputs/statistic.json').write_text('{\"count\":2}')",
+                 'question': 'Save a deterministic analysis statistic', 'input_ids': component['source_ids'],
+                 'parameters': {'seed': 7, 'cleaning': {'component_id': component['component_id'],
+                     'operations': [{'operation': 'replace_missing', 'column': 'value', 'values': [-999], 'evidence_id': evidence_id}],
+                     'output': 'cleaned.parquet'}},
+                 'expected_outputs': ['application/json', 'application/vnd.apache.parquet'], 'evidence': []}],
+                'recommendations': []}
+            return BytesIO(json.dumps({'choices': [{'message': {'content': json.dumps(content)}}]}).encode())
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            original = 'id,value\n001,-999\n002,4\n'
+            (root / 'a.csv').write_text(original)
+            (root / 'dictionary.txt').write_text('D37_MISSING_CODES: {"source":"a.csv","column":"value","values":[-999]}')
+            with patch.dict(os.environ, {'NRP_KEY': 'synthetic-key'}), patch.object(model, 'urlopen', side_effect=selected_reply):
+                self.assertEqual(cli.main([str(root)]), 0)
+            manifest = json.loads((root / 'analysis/manifest.json').read_text())
+            job = next(j for j in manifest['jobs'] if j.get('tool') == 'table.transform')
+            artifact = next(a for a in job['artifacts'] if a['relative_path'].endswith('.parquet'))
+            frame = pd.read_parquet(root / 'analysis' / artifact['relative_path'])
+            self.assertEqual(frame['id'].tolist(), ['001', '002'])
+            self.assertTrue(pd.isna(frame['value'][0]))
+            self.assertEqual(frame['value'][1], '4')
+            self.assertEqual(job['result']['measurements']['changes'][0]['changed_count'], 1)
+            self.assertEqual((root / 'a.csv').read_text(), original)
+            self.assertTrue(any(j['kind'] == 'python' for j in manifest['jobs']))
+            generated = next(j for j in manifest['jobs'] if j['kind'] == 'python')
+            self.assertEqual(generated['result']['method'], 'generated.python.cleaning')
+            cleaned = next(a for a in generated['artifacts'] if a['relative_path'].startswith('cleaned/'))
+            self.assertEqual(pd.read_parquet(root / 'analysis' / cleaned['relative_path'])['id'].tolist(), ['001', '002'])
+
+    def test_generated_execution_repairs_stop_after_two(self):
+        cli = importlib.import_module('agents.investigator.cli')
+        model = importlib.import_module('agents.investigator.model')
+        calls = []
+        def failure_reply(request, **kwargs):
+            prompt = json.loads(json.loads(request.data)['messages'][-1]['content'])
+            phase = prompt['phase']
+            calls.append(phase)
+            if phase in {'investigate', 'repair'}:
+                source_id = prompt['context']['inventory']['sources'][0]['source_id']
+                content = {'actions': [{'python': 'raise RuntimeError("fixture failure")',
+                    'question': 'exercise repair limit', 'input_ids': [source_id],
+                    'parameters': {'seed': 0}, 'expected_outputs': ['application/json'], 'evidence': []}],
+                    'recommendations': []}
+                return BytesIO(json.dumps({'choices': [{'message': {'content': json.dumps(content)}}]}).encode())
+            return reply(request, **kwargs)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'a.csv').write_text('id\n1\n')
+            with patch.dict(os.environ, {'NRP_KEY': 'synthetic-key'}), patch.object(model, 'urlopen', side_effect=failure_reply):
+                self.assertNotEqual(cli.main([str(root)]), 0)
+            self.assertEqual(calls.count('repair'), 2)
+            manifest = json.loads((root / 'analysis/manifest.json').read_text())
+            self.assertNotEqual(manifest['status'], 'complete')
+
+
+if __name__ == '__main__':
+    unittest.main()
