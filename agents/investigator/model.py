@@ -147,6 +147,24 @@ class NRPModel:
         try:
             with self.semaphore, urlopen(request, timeout=timeout, **options) as response:
                 data = response.read(2 * 1024 * 1024 + 1)
+        except HTTPError as error:
+            # urllib otherwise discards the provider's useful explanation in str(error).
+            try:
+                body = error.read(8192).decode('utf-8', errors='replace')
+                detail = json.loads(body)
+                if isinstance(detail, dict):
+                    detail = detail.get('error', detail.get('detail', detail.get('message', '')))
+                if isinstance(detail, dict):
+                    detail = detail.get('message', '')
+                if not isinstance(detail, str):
+                    detail = ''
+            except (ValueError, OSError):
+                detail = ''
+            finally:
+                error.close()
+            detail = ' '.join(detail.replace(token, '[redacted]').split())[:1000]
+            reason = str(error.reason) + (': ' + detail if detail else '')
+            raise HTTPError(self.endpoint, error.code, reason, error.headers, None) from error
         except (URLError, ssl.SSLCertVerificationError) as error:
             if isinstance(getattr(error, 'reason', error), ssl.SSLCertVerificationError):
                 raise CertificateTrustError(f'NRP certificate verification failed: {error}') from error

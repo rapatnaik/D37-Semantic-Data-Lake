@@ -6,9 +6,29 @@ import os
 import ssl
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 
 class ModelAcceptance(unittest.TestCase):
+    def test_http_error_includes_bounded_provider_explanation_without_credentials(self):
+        api = importlib.import_module('agents.investigator.model')
+        cases = [
+            (400, {'error': {'message': 'Maximum context length exceeded'}}, 'Maximum context length exceeded'),
+            (429, {'detail': 'Too many requests'}, 'Too many requests'),
+            (400, {'message': 'Invalid synthetic-key'}, 'Invalid [redacted]'),
+            (400, {'error': ['unexpected shape']}, 'Bad Request'),
+        ]
+        with patch.dict(os.environ, {'NRP_KEY': 'synthetic-key'}):
+            for status, body, expected in cases:
+                error = HTTPError('https://example.test', status, 'Bad Request', {}, BytesIO(json.dumps(body).encode()))
+                with self.subTest(body=body), patch.object(api, 'urlopen', side_effect=error):
+                    with self.assertRaises(HTTPError) as failure:
+                        api.NRPModel().complete(phase='investigate', context={}, timeout=5)
+                    self.assertIn(expected, str(failure.exception))
+                    self.assertNotIn('synthetic-key', str(failure.exception))
+                    self.assertEqual(failure.exception.code, status)
+                    self.assertEqual(api.transient_error(failure.exception), status == 429)
+
     def test_invalid_json_and_wrong_message_shape_are_rejected(self):
         api = importlib.import_module('agents.investigator.model')
         with patch.dict(os.environ, {'NRP_KEY': 'synthetic-key'}):
