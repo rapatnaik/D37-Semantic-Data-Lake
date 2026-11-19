@@ -10,6 +10,7 @@ from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from .tls import CertificateTrustError, client_context
+from .model_context import compact_context, restore_references, wire_context
 
 
 class Model(Protocol):
@@ -131,9 +132,11 @@ class NRPModel:
         }
         if phase not in phase_rules:
             raise ValueError('Unknown model phase')
+        model_context, references = wire_context(compact_context(phase, context))
         payload = {'model': self.model, 'messages': [
             {'role': 'system', 'content': RULES + '\n' + phase_rules[phase]},
-            {'role': 'user', 'content': json.dumps({'phase': phase, 'context': context}, allow_nan=False)}]}
+            {'role': 'user', 'content': json.dumps({'phase': phase, 'context': model_context},
+                ensure_ascii=False, separators=(',', ':'), allow_nan=False)}]}
         if os.environ.get('NRP_REASONING_EFFORT'):
             payload['reasoning_effort'] = os.environ['NRP_REASONING_EFFORT']
         if os.environ.get('NRP_CACHE_SALT'):
@@ -180,7 +183,7 @@ class NRPModel:
         parsed = json.loads(reply)
         if not isinstance(parsed, dict):
             raise ValueError('Model reply must be a JSON object')
-        return parsed
+        return restore_references(parsed, references)
 
 
 def transient_error(error):

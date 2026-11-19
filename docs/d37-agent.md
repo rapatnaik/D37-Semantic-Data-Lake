@@ -162,6 +162,20 @@ Generated JSON values can be referenced as evidence with their code hash, seed,
 source selection, and coverage limitations. Interpretations separate exact
 measured values, documented quotations, and hypotheses.
 
+Model requests use phase-specific summaries while saved metadata and validation
+retain the full evidence. Investigation omits duplicate successful table exports,
+hashes/timestamps, value frequencies, row samples, numeric parse distributions,
+and per-frame statistics. It retains component coverage, reader limitations,
+table shapes/types/missingness, image dimensions, and short document excerpts.
+All inventory components remain represented. The semantic phase receives up to
+three distinct exact facts per component and two short exact quotes per document
+instead of another copy of every profile. Critique receives evaluation totals
+and every failed check rather than repeated successful artifact checks.
+Each request uses reversible short reference IDs, restored before validation or
+Python execution; saved provenance IDs and source paths remain unchanged.
+Summaries explicitly state their limits: omitted details do not establish
+absence. Full metadata remains available in the local artifacts.
+
 Generated code runs only in Docker: selected inputs/programs are read-only;
 network and host credentials are absent; no writable host directory is mounted.
 Containers run as UID 65534, drop capabilities, use `no-new-privileges`, a read-only
