@@ -126,7 +126,7 @@ def run(dataset_root, *, model=None, limits=None, model_name='gpt-oss', resume=T
 
 
 def _run_locked(root, analysis, inventory, model, limits, budget, config, resume, image, progress):
-    with progress.waiting('setup', 'Checking Docker runtime and credentials'):
+    with progress.waiting('setup', 'Checking Docker runtime and credentials', detail=True):
         image_id, docker_error = prerequisites(image)
     code_version = code_fingerprint()
     environment = environment_fingerprint()
@@ -162,7 +162,7 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
         return previous
     old_root = None
     if previous:
-        progress.emit('resume', 'Preserving the previous run in analysis/history/')
+        progress.emit('resume', 'Preserving the previous run in analysis/history/', detail=True)
         old_root = analysis / 'history' / previous['run_id']
         old_root.mkdir(parents=True, exist_ok=False)
         for entry in list(analysis.iterdir()):
@@ -210,7 +210,7 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
             try:
                 with progress.waiting(phase, f'Asking {config["model"]} (request {budget.requests}/{limits.model_requests}, timeout {timeout:.0f}s)'):
                     response = model.complete(phase=phase, context=context, timeout=timeout)
-                progress.emit(phase, 'Response received')
+                progress.emit(phase, 'Response received', detail=True)
                 break
             except Exception as error:
                 event = {'phase': phase, 'context': context, 'error': str(error),
@@ -238,7 +238,7 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
         result.validate_references(inventory)
         result_data = result.to_dict()
         label = ', '.join(source_map[i].relative_path for i in component.source_ids)
-        progress.emit('measurements', f'{name}: {label} — {result.status}')
+        progress.emit('measurements', f'{name}: {label} — {result.status}', detail=True)
         results[result.result_id] = result_data
         manifest['results'].append(result_data)
         manifest['jobs'].append({'kind': 'tool', 'tool': name, 'component': component.to_dict(),
@@ -261,18 +261,18 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
                 'tool_result': result_data})
         checkpoint()
     def local_tool(name, component, parameters, evidence=None):
-        with progress.waiting('tools', f'Running {name} on {source_map[component.source_ids[0]].relative_path}'):
+        with progress.waiting('tools', f'Running {name} on {source_map[component.source_ids[0]].relative_path}', detail=True):
             return _bounded_call(_work, budget.remaining(), name, component,
                                  [source_map[i] for i in component.source_ids], parameters, str(root), str(analysis), evidence)
     try:
-        progress.emit('measurements', f'Profiling components with up to {limits.local_workers} workers')
+        progress.emit('measurements', f'Profiling components with up to {limits.local_workers} workers', detail=True)
         pool = ProcessPoolExecutor(max_workers=limits.local_workers, mp_context=get_context('spawn'))
         futures = {}
         try:
             for component in inventory.components:
                 tool = _initial_tool(component)
                 if tool is None:
-                    progress.emit('measurements', f'Unsupported input retained: {source_map[component.source_ids[0]].relative_path}')
+                    progress.emit('measurements', f'Unsupported input retained: {source_map[component.source_ids[0]].relative_path}', detail=True)
                     result = ToolResult('result_' + fingerprint(component.to_dict()), component.component_id,
                         'unsupported', component.source_ids, 'discovery.unsupported', {},
                         Coverage('none', 'files', 0, len(component.source_ids), 'unsupported format'), {},
@@ -313,12 +313,15 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
                 if process.is_alive():
                     process.terminate()
             pool.shutdown(wait=True, cancel_futures=True)
+        attention = sum(r['status'] != 'complete' for r in manifest['results'])
+        progress.emit('measurements', f"{len(inventory.components)} components checked; {attention} need attention")
         # Normalized copies are separate derivative artifacts; originals stay untouched.
-        for component in inventory.components:
-            if component.kind == 'table' and any(r['component_id'] == component.component_id and r['status'] == 'complete' for r in results.values()):
-                parameters = dict(component.selector)
-                result = local_tool('table.write', component, parameters)
-                record_tool('table.write', component, parameters, result)
+        with progress.waiting('cleaning', 'Writing normalized tables'):
+            for component in inventory.components:
+                if component.kind == 'table' and any(r['component_id'] == component.component_id and r['status'] == 'complete' for r in results.values()):
+                    parameters = dict(component.selector)
+                    result = local_tool('table.write', component, parameters)
+                    record_tool('table.write', component, parameters, result)
         investigation = ask('investigate', context())
         actions = _validate_actions(investigation, component_map, source_map, results)
         manifest['recommendations'] += investigation['recommendations']
@@ -360,7 +363,7 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
             save_json(analysis / 'semantics' / (component['component_id'] + '.json'), component)
         # Finalized content is evaluated; a failure is recorded without a model repair.
         manifest['status'] = 'evaluating'
-        progress.emit('artifacts', 'Saved metadata, interpretations, and replay recipes')
+        progress.emit('artifacts', 'Saved metadata, interpretations, and replay recipes', detail=True)
         checkpoint()
         reproduction = replay(analysis, dataset_root=root, timeout=limits.execution_seconds,
             total_timeout=max(1, budget.remaining(evaluation=True) - min(60, limits.evaluation_seconds // 2)), progress=progress)
@@ -376,7 +379,7 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
             checks = {'passed': False, 'checks': [{'check': 'evaluation_budget', 'passed': False,
                 'detail': 'Deterministic evaluation time budget exhausted'}], 'automatic_revision': False}
         manifest['evaluation_failed'] = not checks['passed']
-        progress.emit('evaluation', 'Deterministic checks passed' if checks['passed'] else 'Deterministic checks failed; no automatic revision')
+        progress.emit('evaluation', 'Deterministic checks passed' if checks['passed'] else 'Deterministic checks failed; no automatic revision', detail=True)
         save_json(analysis / 'evaluation/checks.json', checks)
         critique_context = {'inventory': inventory.to_dict(), 'metadata': list(results.values()),
                             'semantics': semantic, 'deterministic_evaluation': checks}
@@ -405,7 +408,7 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
         write_report(analysis, manifest, checks, {})
     manifest['artifacts'] = artifact_records(analysis, inventory, manifest['jobs'], code_version)
     checkpoint()
-    progress.emit('finished', f"Run {manifest['status']}; report saved to {analysis / 'report.md'}")
+    progress.emit('finished', f"Run {manifest['status']}; report saved to {analysis / 'report.md'}", detail=True)
     return manifest
 
 

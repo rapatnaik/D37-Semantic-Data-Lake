@@ -2,12 +2,14 @@
 from dataclasses import dataclass
 import json
 import os
+import ssl
 import threading
 import time
 from typing import Protocol
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
+from .tls import CertificateTrustError, client_context
 
 
 class Model(Protocol):
@@ -141,8 +143,14 @@ class NRPModel:
             raise ValueError('Model context exceeded 2 MiB; narrow or sample the dataset')
         request = Request(self.endpoint, data=encoded, headers={
             'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'})
-        with self.semaphore, urlopen(request, timeout=timeout) as response:
-            data = response.read(2 * 1024 * 1024 + 1)
+        options = {'context': client_context()} if self.endpoint.startswith('https:') else {}
+        try:
+            with self.semaphore, urlopen(request, timeout=timeout, **options) as response:
+                data = response.read(2 * 1024 * 1024 + 1)
+        except (URLError, ssl.SSLCertVerificationError) as error:
+            if isinstance(getattr(error, 'reason', error), ssl.SSLCertVerificationError):
+                raise CertificateTrustError(f'NRP certificate verification failed: {error}') from error
+            raise
         if len(data) > 2 * 1024 * 1024:
             raise ValueError('Model reply exceeded response size limit')
         reply = json.loads(data)['choices'][0]['message']['content']
@@ -158,6 +166,10 @@ class NRPModel:
 
 
 def transient_error(error):
+    if isinstance(error, ssl.SSLCertVerificationError) or (
+        isinstance(error, URLError) and isinstance(error.reason, ssl.SSLCertVerificationError)
+    ):
+        return False
     if isinstance(error, HTTPError):
         return error.code in {429, 502, 503, 504}
     return isinstance(error, (TimeoutError, ConnectionError, URLError))

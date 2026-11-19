@@ -3,6 +3,7 @@ from io import BytesIO
 import importlib
 import json
 import os
+import ssl
 import unittest
 from unittest.mock import patch
 
@@ -21,6 +22,9 @@ class ModelAcceptance(unittest.TestCase):
                             api.NRPModel().complete(phase='investigate', context={}, timeout=5)
                     payload = json.loads(boundary.call_args.args[0].data)
                     self.assertEqual(len(payload['messages']), 2)
+                    tls = boundary.call_args.kwargs['context']
+                    self.assertEqual(tls.verify_mode, ssl.CERT_REQUIRED)
+                    self.assertTrue(tls.check_hostname)
 
     def test_budget_reserves_critique_request(self):
         api = importlib.import_module('agents.investigator.model')

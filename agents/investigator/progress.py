@@ -6,15 +6,18 @@ import time
 
 
 class Progress:
-    def __init__(self, *, enabled=False, stream=None, interval=10):
+    def __init__(self, *, enabled=False, verbose=False, stream=None, interval=30):
         self.enabled = enabled
+        self.verbose = verbose
         self.stream = stream if stream is not None else sys.stderr
         self.interval = interval
         self.started = time.monotonic()
         self.stage = 'setup'
         self.lock = threading.Lock()
 
-    def emit(self, stage, message):
+    def emit(self, stage, message, *, detail=False):
+        if detail and not self.verbose:
+            return
         self.stage = stage
         if not self.enabled:
             return
@@ -24,9 +27,9 @@ class Progress:
                   + str(message).replace('\n', ' '), file=self.stream, flush=True)
 
     @contextmanager
-    def waiting(self, stage, message):
-        self.emit(stage, message)
-        if not self.enabled:
+    def waiting(self, stage, message, *, detail=False):
+        self.emit(stage, message, detail=detail)
+        if not self.enabled or (detail and not self.verbose):
             yield
             return
         stop = threading.Event()

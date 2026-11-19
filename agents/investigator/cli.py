@@ -27,6 +27,7 @@ def parser():
     run.add_argument('--fresh', '--no-resume', dest='no_resume', action='store_true', help='start a new run instead of resuming')
     display = cli.add_argument_group('Output options')
     display.add_argument('--quiet', '-q', action='store_true', help='hide progress messages')
+    display.add_argument('--verbose', '-v', action='store_true', help='show per-file progress and full errors')
     display.add_argument('--json', action='store_true', help='print the final result as JSON on stdout')
     setup = cli.add_argument_group('One-time setup')
     setup.add_argument('--configure', action='store_true', help='remember --env-file for future runs, then exit')
@@ -70,7 +71,7 @@ def main(argv=None):
         cli.error('--output is for --replay; analysis is saved inside the dataset')
     if args.configure and not args.env_file:
         cli.error('--configure requires --env-file /path/to/.env')
-    progress = Progress(enabled=not args.quiet)
+    progress = Progress(enabled=not args.quiet, verbose=args.verbose, interval=10 if args.verbose else 30)
     dataset = args.dataset_path or args.dataset or '.'
     try:
         if args.configure:
@@ -104,15 +105,19 @@ def main(argv=None):
             print(json.dumps({'status': result['status'], 'run_id': result['run_id'],
                               'errors': result['errors'], 'failed_phase': result.get('failed_phase'), 'report': report}))
         else:
-            print(result['status'].capitalize() + (f" during {result['failed_phase']}" if result.get('failed_phase') else '') + '.')
+            status = result['status'].capitalize() + (f" during {result['failed_phase']}" if result.get('failed_phase') else '')
+            if result['errors']:
+                error = '; '.join(result['errors']) if result.get('failed_phase') == 'setup' else result['errors'][0]
+                if not args.verbose and ('CERTIFICATE_VERIFY_FAILED' in error or 'CertificateTrustError' in error):
+                    error = "NRP's TLS certificate could not be verified. Check network filtering or certificate trust."
+                elif not args.verbose:
+                    error = error.splitlines()[0][:220]
+                status += ': ' + error
+            print(status)
             print('Report: ' + report)
-            for error in result['errors']:
-                print('  ' + error)
-            if result['status'] == 'failed':
-                print('Evaluation failed; review the report before using --fresh.' if result.get('evaluation_failed')
-                      else 'Completed work is saved. Run d37_agent again to resume.')
-            elif result['status'] == 'partial':
-                print('Some steps or critique need attention; see the report.')
+            if args.verbose:
+                for error in result['errors'][1:]:
+                    print('  ' + error)
         return 0 if result['status'] == 'complete' else 2 if result['status'] in {'partial', 'unsupported'} else 1
     except KeyboardInterrupt:
         print('\nStopped. Completed work is saved; run d37_agent again to resume.', file=sys.stderr)

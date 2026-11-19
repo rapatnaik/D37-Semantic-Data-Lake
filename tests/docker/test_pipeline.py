@@ -5,11 +5,13 @@ from contextlib import redirect_stderr, redirect_stdout
 import importlib
 import json
 import os
+import ssl
 from pathlib import Path
 import tempfile
 import time
 import unittest
 from unittest.mock import patch
+from urllib.error import URLError
 
 
 def reply(request, **kwargs):
@@ -30,6 +32,41 @@ def reply(request, **kwargs):
 
 
 class PipelineAcceptance(unittest.TestCase):
+    def test_default_progress_is_compact_and_verbose_retains_file_details(self):
+        cli = importlib.import_module('agents.investigator.cli')
+        model = importlib.import_module('agents.investigator.model')
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for index in range(6):
+                (root / f'input_{index}.csv').write_text('id\n1\n2\n')
+            compact, detailed = StringIO(), StringIO()
+            with patch.dict(os.environ, {'NRP_KEY': 'synthetic-key'}), patch.object(model, 'urlopen', side_effect=reply), redirect_stdout(StringIO()):
+                with redirect_stderr(compact):
+                    self.assertEqual(cli.main([str(root)]), 0)
+                with redirect_stderr(detailed):
+                    self.assertEqual(cli.main([str(root), '--fresh', '--verbose']), 0)
+            self.assertNotIn('input_0.csv', compact.getvalue())
+            self.assertLess(len(compact.getvalue().splitlines()), 20)
+            self.assertIn('input_0.csv', detailed.getvalue())
+            self.assertIn('table.inspect:', detailed.getvalue())
+
+    def test_certificate_failure_is_short_and_not_retried(self):
+        cli = importlib.import_module('agents.investigator.cli')
+        model = importlib.import_module('agents.investigator.model')
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'a.csv').write_text('id\n1\n')
+            output, messages = StringIO(), StringIO()
+            error = URLError(ssl.SSLCertVerificationError(1, 'CERTIFICATE_VERIFY_FAILED'))
+            with patch.dict(os.environ, {'NRP_KEY': 'synthetic-key'}), patch.object(model, 'urlopen', side_effect=error) as http, redirect_stdout(output), redirect_stderr(messages):
+                self.assertEqual(cli.main([str(root)]), 1)
+            self.assertEqual(http.call_count, 1)
+            self.assertEqual(len(output.getvalue().splitlines()), 2)
+            self.assertEqual(output.getvalue().count('Report:'), 1)
+            self.assertIn('certificate could not be verified', output.getvalue())
+            self.assertNotIn('URLError', output.getvalue())
+            self.assertNotIn('Finished:', messages.getvalue())
+
     def test_exhausted_model_timeout_reports_its_phase(self):
         cli = importlib.import_module('agents.investigator.cli')
         model = importlib.import_module('agents.investigator.model')
@@ -84,7 +121,7 @@ class PipelineAcceptance(unittest.TestCase):
             (root / 'a.csv').write_text('id\n1\n')
             messages = StringIO()
             with patch.dict(os.environ, {'NRP_KEY': 'synthetic-key'}), patch.object(model, 'urlopen', side_effect=slow_reply), redirect_stderr(messages):
-                self.assertEqual(cli.main([str(root)]), 0)
+                self.assertEqual(cli.main([str(root), '--verbose']), 0)
             self.assertIn('Still working', messages.getvalue())
 
     def test_generated_cleaning_cannot_publish_unapproved_values(self):

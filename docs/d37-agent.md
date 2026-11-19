@@ -48,9 +48,10 @@ The previous `d37-agent` spelling and positional dataset path remain supported.
 shows the installed package version. `--fresh` aliases `--no-resume`, `--workers`
 aliases `--local-workers`, and `--timeout` aliases the total `--seconds` budget.
 
-Progress is flushed to stderr with elapsed time and the active stage. Long steps
-emit a heartbeat every ten seconds. The normal final output gives the status
-and report path. `--json` keeps the final result machine-readable on stdout;
+Progress defaults to compact stage summaries on stderr. Long steps emit a
+heartbeat every thirty seconds. `--verbose` (`-v`) enables per-file details and
+ten-second heartbeats. The final status and report path are printed once.
+`--json` keeps the final result machine-readable on stdout;
 `--quiet` suppresses progress, and the two can be combined. Ctrl-C saves the
 latest checkpoint and exits 130, so the same command can resume matching work.
 
@@ -194,6 +195,13 @@ and HTTP 429/502/503/504 allow one retry by default, configurable with
 retries cannot escape the total budget. Invalid model JSON/evidence, rejected
 cleaning, and failed deterministic evaluation do not trigger transport retries.
 Timeout failures identify their phase and retain completed work for resume.
+Certificate-validation failures are permanent configuration/network failures
+and are not retried. The NRP client uses native system trust plus a pinned public
+CA bundle, with hostname and certificate verification always enabled. An
+explicit `SSL_CERT_FILE`/`SSL_CERT_DIR` can add an administrator-approved CA.
+A DNS redirect to a filtering/blocking service requires correcting that route
+or its allowlist; trusting the blocking service's certificate does not restore
+the NRP API. Detailed exceptions remain in the report and `--verbose` output.
 Configure other limits with `--seconds`, `--local-workers`,
 `--code-workers`, `--model-concurrency`, `--model-requests`,
 `--evaluation-seconds`, and `--execution-seconds`; concurrency cannot exceed the
@@ -235,6 +243,8 @@ uv run --locked --extra investigator python -m unittest discover -s tests/invest
 uv run --locked --extra investigator python -m unittest discover -s tests/acceptance -v
 # Real Docker and a built image are required; absence is a failure, never a skip.
 uv run --locked --extra investigator python -m unittest discover -s tests/docker -v
+# Real loopback TLS test (requires openssl):
+uv run --locked --extra investigator python -m unittest discover -s tests/network -v
 # Explicit opt-in, real NRP credentials, synthetic data only:
 NRP_REASONING_EFFORT=low uv run --locked --extra investigator --env-file .env python -m unittest discover -s tests/live -v
 ```
@@ -248,6 +258,7 @@ Implementation references: [Docker controls](https://docs.docker.com/engine/cont
 [uv projects](https://docs.astral.sh/uv/guides/projects/),
 [uv tool installation](https://docs.astral.sh/uv/guides/tools/),
 [explicit env-file parsing](https://bbc2.github.io/python-dotenv/reference/),
+[native TLS trust](https://truststore.readthedocs.io/en/latest/),
 [NRP API](https://nrp.ai/documentation/userdocs/ai/llm-managed/api-access/),
 [NRP reasoning](https://nrp.ai/documentation/userdocs/ai/llm-managed/client-configs/),
 [pandas](https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html),

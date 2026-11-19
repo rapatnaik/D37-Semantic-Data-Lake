@@ -37,7 +37,7 @@ class FriendlyCLIAcceptance(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(json.loads(result.stdout)['status'], 'failed')
             self.assertIn('Discovery:', result.stderr)
-            self.assertIn('Setup:', result.stderr)
+            self.assertLess(len(result.stderr.splitlines()), 5)
             self.assertIn('NRP_KEY', result.stdout)
 
     def test_configure_cannot_overwrite_its_credential_file(self):

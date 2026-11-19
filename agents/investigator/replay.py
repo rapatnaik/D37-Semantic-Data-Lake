@@ -76,43 +76,44 @@ def replay(analysis, *, dataset_root=None, output_root=None, timeout=120, total_
     output_root.mkdir(parents=True, exist_ok=True)
     (output_root / '.d37-replay').write_text('Generated replay outputs; exclude from input discovery.\n')
     checks = [{'check': 'source_hashes', 'passed': True, 'sources': len(inventory.sources)}]
-    for index, job in enumerate(manifest['jobs']):
-        remaining = deadline - time.monotonic()
-        if remaining <= 0:
-            checks.append({'check': 'replay_budget', 'passed': False, 'detail': 'Replay time budget exhausted'})
-            break
-        destination = output_root / f'job-{index:04d}'
-        if job['kind'] == 'tool':
-            code = tool_program(job, inventory)
-            request = AnalysisRequest('Replay ' + job['tool'], code, job['source_ids'],
-                                      {'seed': job['parameters'].get('seed', 0)},
-                                      ['application/json', 'text/plain', 'image/png', 'application/vnd.apache.parquet'])
-        else:
-            code_path = contained(analysis, job['code_path'], must_exist=True)
-            if sha256(code_path) != job['code_sha256']:
-                raise ValueError('Saved generated code hash changed')
-            request = AnalysisRequest(job['question'], code_path.read_text(), job['source_ids'],
-                                      job['parameters'], job['expected_outputs'])
-        label = job.get('tool', 'generated Python')
-        with progress.waiting('replay', f'[{index + 1}/{len(manifest["jobs"])}] Rerunning {label} in Docker'):
-            result = execute(request, inventory=inventory, dataset_root=dataset_root,
-                             output_root=destination, image=manifest['image_id'], timeout=min(timeout, remaining))
-        checks.append({'job': index, 'check': 'execution', 'passed': result['status'] == 'complete',
-                       'detail': result.get('error')})
-        if result['status'] != 'complete':
-            continue
-        for item in job['artifacts']:
-            expected = contained(analysis, item['relative_path'], must_exist=True)
-            actual = contained(destination, item.get('execution_path', item['relative_path']))
-            try:
-                passed = compare_artifact(expected, actual, item['media_type'])
-            except (OSError, ValueError):
-                passed = False
-            checks.append({'job': index, 'check': 'artifact', 'path': item['relative_path'], 'passed': passed})
-        if job['kind'] == 'tool':
-            replayed_result = read_json(destination / 'tool_result.json')
-            checks.append({'job': index, 'check': 'measurements',
-                           'passed': replayed_result == job['result']})
+    with progress.waiting('replay', f'Reproducing {len(manifest["jobs"])} saved steps'):
+        for index, job in enumerate(manifest['jobs']):
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                checks.append({'check': 'replay_budget', 'passed': False, 'detail': 'Replay time budget exhausted'})
+                break
+            destination = output_root / f'job-{index:04d}'
+            if job['kind'] == 'tool':
+                code = tool_program(job, inventory)
+                request = AnalysisRequest('Replay ' + job['tool'], code, job['source_ids'],
+                                          {'seed': job['parameters'].get('seed', 0)},
+                                          ['application/json', 'text/plain', 'image/png', 'application/vnd.apache.parquet'])
+            else:
+                code_path = contained(analysis, job['code_path'], must_exist=True)
+                if sha256(code_path) != job['code_sha256']:
+                    raise ValueError('Saved generated code hash changed')
+                request = AnalysisRequest(job['question'], code_path.read_text(), job['source_ids'],
+                                          job['parameters'], job['expected_outputs'])
+            label = job.get('tool', 'generated Python')
+            with progress.waiting('replay', f'[{index + 1}/{len(manifest["jobs"])}] Rerunning {label} in Docker', detail=True):
+                result = execute(request, inventory=inventory, dataset_root=dataset_root,
+                                 output_root=destination, image=manifest['image_id'], timeout=min(timeout, remaining))
+            checks.append({'job': index, 'check': 'execution', 'passed': result['status'] == 'complete',
+                           'detail': result.get('error')})
+            if result['status'] != 'complete':
+                continue
+            for item in job['artifacts']:
+                expected = contained(analysis, item['relative_path'], must_exist=True)
+                actual = contained(destination, item.get('execution_path', item['relative_path']))
+                try:
+                    passed = compare_artifact(expected, actual, item['media_type'])
+                except (OSError, ValueError):
+                    passed = False
+                checks.append({'job': index, 'check': 'artifact', 'path': item['relative_path'], 'passed': passed})
+            if job['kind'] == 'tool':
+                replayed_result = read_json(destination / 'tool_result.json')
+                checks.append({'job': index, 'check': 'measurements',
+                               'passed': replayed_result == job['result']})
     result = {'passed': all(c['passed'] for c in checks) and bool(checks),
               'checks': checks, 'output_root': str(output_root), 'model_calls': 0}
     save_json(output_root / 'comparison.json', result)
