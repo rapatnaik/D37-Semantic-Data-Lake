@@ -7,6 +7,9 @@ from urllib.request import Request, urlopen
 
 
 FIELDS = "description, semantic_type, unit (null if unknown), evidence (list), and needs_verification (list)."
+COLUMN_FIELDS = ("description", "semantic_type", "unit", "evidence", "needs_verification")
+DEFAULT_ENDPOINT = "https://ellm.nrp-nautilus.io/v1/chat/completions"
+DEFAULT_MODEL = "qwen3"
 RULES = (
     "State a claim as fact only when the supplied metadata directly supports it. "
     "If the evidence suggests a meaning but leaves room for other interpretations, "
@@ -38,13 +41,14 @@ def build_column_prompt(profile, column_name):
     return f"Interpret the selected column. Return one JSON object with {FIELDS}\n{RULES}\n\n" + json.dumps(context, indent=2)
 
 
-def interpret_column(profile, column_name, model="gpt-oss"):
+def interpret_column(profile, column_name, model=DEFAULT_MODEL):
     """Send one column prompt to NRP and return the model's answer as text."""
     return request_completion(build_column_prompt(profile, column_name), model)
 
 
-def request_completion(prompt, model):
-    token = os.environ.get("NRP_KEY")
+def request_completion(prompt: str | list[dict], model, *, endpoint=DEFAULT_ENDPOINT, api_key=None):
+    """Request a reply for text or Chat Completions content parts."""
+    token = os.environ.get("NRP_KEY") if api_key is None else api_key
     if not token:
         raise ValueError("Set NRP_KEY to your NRP LLM API key.")
 
@@ -53,11 +57,11 @@ def request_completion(prompt, model):
         "messages": [{"role": "user", "content": prompt}],
     }
     request = Request(
-        "https://ellm.nrp-nautilus.io/v1/chat/completions",
+        endpoint,
         data=json.dumps(payload).encode("utf-8"),
         headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
     )
-    with urlopen(request, timeout=120) as response:
+    with urlopen(request, timeout=300) as response:
         completion = json.load(response)
     return completion["choices"][0]["message"]["content"]
 
@@ -81,17 +85,21 @@ def build_table_prompt(profile):
     )
 
 
-def parse_columns(reply, expected):
+def parse_json_reply(reply):
     text = reply.strip()
     if text.startswith("```"):
         text = text.partition("\n")[2].removesuffix("```").strip()
-    columns = json.loads(text)
+    return json.loads(text)
+
+
+def parse_columns(reply, expected):
+    columns = parse_json_reply(reply)
     if not isinstance(columns, dict) or columns.keys() != expected.keys():
         raise ValueError("Model reply must include exactly the input columns.")
     for name, entry in columns.items():
         if not isinstance(entry, dict):
             raise ValueError(f"Expected an interpretation object for {name}.")
-        for field in ("description", "semantic_type", "unit", "evidence", "needs_verification"):
+        for field in COLUMN_FIELDS:
             if field not in entry:
                 raise ValueError(f"Missing {field} for {name}.")
             value = entry[field]
@@ -150,7 +158,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Generate semantic profiles using NRP.")
     parser.add_argument("profile", nargs="?", help="Metadata JSON for a single-column run")
     parser.add_argument("column", nargs="?", help="Column name for a single-column run")
-    parser.add_argument("--model", default="gpt-oss", help="NRP model ID")
+    parser.add_argument("--model", default=DEFAULT_MODEL, help="NRP model ID")
     args = parser.parse_args()
     if bool(args.profile) != bool(args.column):
         parser.error("Supply both profile and column, or neither to process all profiles.")
