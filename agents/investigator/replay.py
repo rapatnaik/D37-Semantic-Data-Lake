@@ -15,10 +15,14 @@ def verify_sources(analysis, *, dataset_root):
     for source in inventory.sources:
         try:
             path = contained(dataset_root, source.relative_path, must_exist=True)
-            if source.sha256 is None or sha256(path) != source.sha256:
+            if source.sampled_out:
+                stat = path.stat()
+                if (stat.st_size, stat.st_mtime_ns) != (source.size_bytes, source.mtime_ns):
+                    raise ValueError('Unsampled image metadata changed: ' + source.relative_path)
+            elif source.sha256 is None or sha256(path) != source.sha256:
                 raise ValueError('Source fingerprint changed: ' + source.relative_path)
         except (OSError, ValueError) as error:
-            raise ValueError('Missing or changed source hash: ' + source.relative_path) from error
+            raise ValueError('Missing or changed source: ' + source.relative_path) from error
     return inventory
 
 

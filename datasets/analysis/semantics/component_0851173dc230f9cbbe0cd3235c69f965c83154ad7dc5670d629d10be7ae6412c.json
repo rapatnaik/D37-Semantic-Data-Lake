@@ -1,0 +1,19 @@
+{
+  "component_id": "component_0851173dc230f9cbbe0cd3235c69f965c83154ad7dc5670d629d10be7ae6412c",
+  "documented_claims": [],
+  "hypotheses": [
+    "The document likely contains a brief numeric overview of ROI metrics."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/character_count",
+      "result_id": "result_2d2395002a8f2772952e37bdef93fcf475d1410da310f13fd11c3f8265d218b4",
+      "value": 40
+    },
+    {
+      "pointer": "/measurements/word_count",
+      "result_id": "result_2d2395002a8f2772952e37bdef93fcf475d1410da310f13fd11c3f8265d218b4",
+      "value": 8
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "component_id": "component_01f856ffda8eeea7bb1f3623b511574c57f0c71a9b6c2c7ac22de53f5f6cf604",
+  "documented_claims": [],
+  "hypotheses": [
+    "Original cardiovascular dataset, also 1000 patient rows."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/row_count",
+      "result_id": "result_3b5b21b289dc9326873e3ee8301f93530eef104041a43ba74bd2014d5d2f1135",
+      "value": 1000
+    },
+    {
+      "pointer": "/measurements/duplicate_row_count",
+      "result_id": "result_3b5b21b289dc9326873e3ee8301f93530eef104041a43ba74bd2014d5d2f1135",
+      "value": 0
+    },
+    {
+      "pointer": "/measurements/columns/patientid/null_count",
+      "result_id": "result_3b5b21b289dc9326873e3ee8301f93530eef104041a43ba74bd2014d5d2f1135",
+      "value": 0
+    }
+  ]
+}

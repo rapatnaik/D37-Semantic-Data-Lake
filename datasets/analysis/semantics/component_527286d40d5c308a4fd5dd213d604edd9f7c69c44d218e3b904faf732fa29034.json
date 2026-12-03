@@ -1,0 +1,24 @@
+{
+  "component_id": "component_527286d40d5c308a4fd5dd213d604edd9f7c69c44d218e3b904faf732fa29034",
+  "documented_claims": [],
+  "hypotheses": [
+    "Another grayscale mask image, 2640\u202f\u00d7\u202f2641 pixels."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/width",
+      "result_id": "result_3e6935fdf3d1fa799be46eb9908e372cb248b6f8360963431440deb5fa7b6f61",
+      "value": 2640
+    },
+    {
+      "pointer": "/measurements/height",
+      "result_id": "result_3e6935fdf3d1fa799be46eb9908e372cb248b6f8360963431440deb5fa7b6f61",
+      "value": 2641
+    },
+    {
+      "pointer": "/measurements/channels",
+      "result_id": "result_3e6935fdf3d1fa799be46eb9908e372cb248b6f8360963431440deb5fa7b6f61",
+      "value": 1
+    }
+  ]
+}

@@ -40,6 +40,7 @@ def parser():
     limits = cli.add_argument_group('Resource limits')
     help_text = {
         'seconds': 'total run budget in seconds', 'local_workers': 'local measurement workers (maximum 4)',
+        'image_sample_size': 'maximum images measured per image group',
         'code_workers': 'custom-code workers (must be 1)', 'model_concurrency': 'maximum concurrent model requests (maximum 2)',
         'model_requests': 'total model requests, including retries and critique',
         'evaluation_seconds': 'seconds reserved for evaluation', 'execution_seconds': 'timeout for one Docker job',
@@ -101,22 +102,39 @@ def main(argv=None):
             limits = Limits(**{item.name: getattr(args, item.name) for item in fields(Limits)})
             result = run(dataset, limits=limits, model_name=args.model, resume=not args.no_resume, progress=progress)
         report = str(Path(dataset).resolve() / 'analysis/report.md')
+        errors = list(result['errors'])
+        if result.get('evaluation_failed'):
+            checks_path = Path(report).parent / 'evaluation/checks.json'
+            if checks_path.is_file():
+                for check in json.loads(checks_path.read_text()).get('checks', []):
+                    if not check['passed']:
+                        errors.append(f"{check['check']}: {check.get('detail', 'failed')}")
         if args.json:
             print(json.dumps({'status': result['status'], 'run_id': result['run_id'],
-                              'errors': result['errors'], 'failed_phase': result.get('failed_phase'), 'report': report}))
+                              'errors': errors, 'failed_phase': result.get('failed_phase'), 'report': report}))
         else:
-            status = result['status'].capitalize() + (f" during {result['failed_phase']}" if result.get('failed_phase') else '')
-            if result['errors']:
-                error = '; '.join(result['errors']) if result.get('failed_phase') == 'setup' else result['errors'][0]
+            status = result['status']
+            outcome = 'failed' if status == 'unsupported' else status
+            print('Run outcomes')
+            for key, label in (('complete', 'Fully complete'), ('partial', 'Partially complete'),
+                               ('failed', 'Failed or unsupported')):
+                selected = key == outcome
+                if selected and status in {'failed', 'unsupported'}:
+                    label += f' ({status})'
+                print(f'{"▶" if selected else " "} {label}{"  ← this run" if selected else ""}')
+            detail = f"Stopped during {result['failed_phase']}" if result.get('failed_phase') else ''
+            if errors:
+                error = '; '.join(errors) if result.get('failed_phase') == 'setup' else errors[0]
                 if not args.verbose and ('CERTIFICATE_VERIFY_FAILED' in error or 'CertificateTrustError' in error):
                     error = "NRP's TLS certificate could not be verified. Check network filtering or certificate trust."
                 elif not args.verbose:
                     error = error.splitlines()[0][:220]
-                status += ': ' + error
-            print(status)
+                detail = f'{detail}: {error}' if detail else error
+            if detail:
+                print(detail)
             print('Report: ' + report)
             if args.verbose:
-                for error in result['errors'][1:]:
+                for error in errors[1:]:
                     print('  ' + error)
         return 0 if result['status'] == 'complete' else 2 if result['status'] in {'partial', 'unsupported'} else 1
     except KeyboardInterrupt:

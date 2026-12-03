@@ -1,0 +1,24 @@
+{
+  "component_id": "component_ddfbada258f1089434c6f5a0983576ec6e7f5c657bbce22eec3b1e7913f66127",
+  "documented_claims": [],
+  "hypotheses": [
+    "Another square mask, probably from the 191211 dataset."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/width",
+      "result_id": "result_179a7319148860bc38741005cfcbc109ec6fed6c62eaa464698b5299dbf31531",
+      "value": 2640
+    },
+    {
+      "pointer": "/measurements/height",
+      "result_id": "result_179a7319148860bc38741005cfcbc109ec6fed6c62eaa464698b5299dbf31531",
+      "value": 2640
+    },
+    {
+      "pointer": "/measurements/channels",
+      "result_id": "result_179a7319148860bc38741005cfcbc109ec6fed6c62eaa464698b5299dbf31531",
+      "value": 1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "component_id": "component_83ec920edc59ce7c066d95d090bb22d30c650cde3ca9302d939772313380562f",
+  "documented_claims": [],
+  "hypotheses": [
+    "This text file likely provides an ROI overview for an earlier dataset entry."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/character_count",
+      "result_id": "result_fd2dc6b2d029f04d1b699164f01fe29b4ae6b4e4c9fc0bd2e4c830ab1dfcfdb8",
+      "value": 38
+    },
+    {
+      "pointer": "/measurements/word_count",
+      "result_id": "result_fd2dc6b2d029f04d1b699164f01fe29b4ae6b4e4c9fc0bd2e4c830ab1dfcfdb8",
+      "value": 8
+    }
+  ]
+}

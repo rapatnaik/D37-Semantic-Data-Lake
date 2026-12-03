@@ -1,0 +1,24 @@
+{
+  "component_id": "component_317e6332a4afb0de6ab8c193e18bdba50bef64a4d721f9588f5291e4325bcef7",
+  "documented_claims": [],
+  "hypotheses": [
+    "Likely a cleaned cardiovascular dataset with 1000 patient records."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/row_count",
+      "result_id": "result_112260bed43aace8f1b993d10c07bb083d0e6af21c1f8ee56a58440e585f9cc8",
+      "value": 1000
+    },
+    {
+      "pointer": "/measurements/duplicate_row_count",
+      "result_id": "result_112260bed43aace8f1b993d10c07bb083d0e6af21c1f8ee56a58440e585f9cc8",
+      "value": 0
+    },
+    {
+      "pointer": "/measurements/columns/patientid/null_count",
+      "result_id": "result_112260bed43aace8f1b993d10c07bb083d0e6af21c1f8ee56a58440e585f9cc8",
+      "value": 0
+    }
+  ]
+}

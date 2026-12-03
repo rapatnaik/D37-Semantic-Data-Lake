@@ -1,0 +1,27 @@
+{
+  "channels": 1,
+  "frame_count": 1,
+  "frame_coverage": {
+    "examined": 1,
+    "total": 1
+  },
+  "frames": [
+    {
+      "dtype": "uint8",
+      "index": 0,
+      "max": 1,
+      "mean": 0.06865341810220713,
+      "min": 0,
+      "quantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "height": 2648,
+  "mode": "L",
+  "width": 2644
+}

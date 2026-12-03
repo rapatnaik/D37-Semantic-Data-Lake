@@ -1,0 +1,24 @@
+{
+  "component_id": "component_d56a5b335ff271c185ad6fce634114f2c7628db9a18deaa65c02735e94da3a29",
+  "documented_claims": [],
+  "hypotheses": [
+    "Original heart\u2011disease table with 303 records."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/row_count",
+      "result_id": "result_bf1db3f8394443163d8e4c58ce762d5284299ccbcc7a639c65fb516d88d74bd0",
+      "value": 303
+    },
+    {
+      "pointer": "/measurements/duplicate_row_count",
+      "result_id": "result_bf1db3f8394443163d8e4c58ce762d5284299ccbcc7a639c65fb516d88d74bd0",
+      "value": 0
+    },
+    {
+      "pointer": "/measurements/columns/patient_id/null_count",
+      "result_id": "result_bf1db3f8394443163d8e4c58ce762d5284299ccbcc7a639c65fb516d88d74bd0",
+      "value": 0
+    }
+  ]
+}

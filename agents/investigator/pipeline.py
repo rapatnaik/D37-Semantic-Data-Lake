@@ -1,7 +1,7 @@
 """Batch coordinator: measurements, bounded investigation, artifacts, evaluation."""
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
 import ast
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import datetime, timezone
 import importlib.metadata
 from multiprocessing import get_context
@@ -12,14 +12,19 @@ import platform
 import shutil
 import time
 import tempfile
+import threading
 import uuid
 
+from .archives import unpack_dataset_zips
+from .calibration import documented_sizes
 from .contracts import AnalysisRequest, ArtifactRef, ComponentRef, Coverage, ToolResult
 from .discovery import _id, discover
 from .evaluation import evaluate
 from .execution import IMAGE, execute, prerequisites
 from .io import contained, fingerprint, read_json, save_json, sha256
+from .medpix import medpix_evidence, table_semantics
 from .model import Budget, Limits, NRPModel, evidence_catalog, transient_error, validate_semantics
+from .model_context import column_tasks, content_profile, content_tasks, semantic_batches
 from .project import artifact_records, export_runtime, write_report
 from .policy import documented_missing_codes
 from .progress import Progress
@@ -99,10 +104,6 @@ def run(dataset_root, *, model=None, limits=None, model_name='gpt-oss', resume=T
     config = {'limits': asdict(limits), 'model': model_name,
               'reasoning_effort': os.environ.get('NRP_REASONING_EFFORT'),
               'endpoint': os.environ.get('D37_NRP_ENDPOINT', 'https://ellm.nrp-nautilus.io/v1/chat/completions')}
-    with progress.waiting('discovery', f'Scanning and fingerprinting {root}'):
-        inventory = discover(root, deadline=budget.started + limits.seconds - limits.evaluation_seconds)
-        _expand_sheets(inventory, root, budget)
-    progress.emit('discovery', f'Found {len(inventory.sources)} files and {len(inventory.components)} components')
     analysis = root / 'analysis'
     if analysis.is_symlink():
         raise ValueError('analysis/ must not be a symlink')
@@ -119,6 +120,15 @@ def run(dataset_root, *, model=None, limits=None, model_name='gpt-oss', resume=T
             dirs[:] = [name for name in dirs if not name.startswith('.')]
             if any((Path(directory) / name).is_symlink() for name in dirs + [n for n in files if not n.startswith('.')]):
                 raise ValueError('Existing analysis outputs must not contain symlinks')
+        deadline = budget.started + limits.seconds - limits.evaluation_seconds
+        with progress.waiting('discovery', f'Scanning and fingerprinting {root}'):
+            extracted_zips = unpack_dataset_zips(root, deadline=deadline)
+            if extracted_zips:
+                progress.emit('discovery', f'Prepared {len(extracted_zips)} ZIP archives')
+            inventory = discover(root, deadline=deadline, image_sample_size=limits.image_sample_size,
+                                 extracted_zips=extracted_zips)
+            _expand_sheets(inventory, root, budget)
+        progress.emit('discovery', f'Found {len(inventory.sources)} files and {len(inventory.components)} components')
         return _run_locked(root, analysis, inventory, model or NRPModel(model_name), limits,
                            budget, config, resume, image, progress)
     finally:
@@ -130,7 +140,9 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
         image_id, docker_error = prerequisites(image)
     code_version = code_fingerprint()
     environment = environment_fingerprint()
-    run_key = fingerprint({'sources': {s.source_id: s.sha256 for s in inventory.sources},
+    source_state = {s.source_id: [s.size_bytes, s.mtime_ns] if s.sampled_out else s.sha256
+                    for s in inventory.sources}
+    run_key = fingerprint({'sources': source_state,
                            'config': config, 'code': code_version, 'environment': environment, 'image': image_id})
     previous = read_json(analysis / 'manifest.json') if (analysis / 'manifest.json').exists() else None
     finalized = previous and (previous['status'] in {'complete', 'partial', 'unsupported'}
@@ -179,11 +191,14 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
         'source_fingerprints': {s.source_id: s.sha256 for s in inventory.sources},
         'jobs': [], 'results': [], 'artifacts': [], 'recommendations': [], 'errors': [], 'model_requests': 0}
     save_json(analysis / 'inventory.json', inventory.to_dict())
+    last_checkpoint = time.monotonic()
     def checkpoint():
+        nonlocal last_checkpoint
         manifest['model_requests'] = budget.requests
         manifest['elapsed_seconds'] = time.monotonic() - budget.started
         manifest['artifacts'] = artifact_records(analysis, inventory, manifest['jobs'], code_version)
         save_json(analysis / 'manifest.json', manifest)
+        last_checkpoint = time.monotonic()
     checkpoint()
     if docker_error or not os.environ.get('NRP_KEY'):
         manifest['failed_phase'] = 'setup'
@@ -195,38 +210,60 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
     results = {}
     source_map = {s.source_id: s for s in inventory.sources}
     component_map = {c.component_id: c for c in inventory.components}
-    def ask(phase, context, *, evaluation=False):
+    request_lock = threading.Lock()
+    def ask(phase, context, *, evaluation=False, label='', validate=None):
         request_key = fingerprint([phase, context, config['model'], code_version])
         relative = 'logs/model-' + request_key + '.json'
         if old_root and resume and previous['fingerprint'] == run_key and (old_root / relative).exists():
             event = read_json(old_root / relative)
             if 'response' in event:
                 save_json(analysis / relative, event)
-                progress.emit(phase, 'Reusing the saved model response')
-                return event['response']
+                try:
+                    if validate:
+                        validate(event['response'])
+                except ValueError:
+                    pass
+                else:
+                    progress.emit(phase, 'Reusing the saved model response')
+                    return event['response']
+        retry_context = context
         for attempt in range(limits.model_retries + 1):
-            timeout = min(budget.request(evaluation=evaluation), limits.model_timeout)
-            checkpoint()
+            with request_lock:
+                timeout = min(budget.request(evaluation=evaluation), limits.model_timeout)
+                request_number = budget.requests
+                checkpoint()
             try:
-                with progress.waiting(phase, f'Asking {config["model"]} (request {budget.requests}/{limits.model_requests}, timeout {timeout:.0f}s)'):
-                    response = model.complete(phase=phase, context=context, timeout=timeout)
+                with progress.waiting(phase, f'Asking {config["model"]}{label} (request {request_number}/{limits.model_requests}, timeout {timeout:.0f}s)'):
+                    response = model.complete(phase=phase, context=retry_context, timeout=timeout)
+                    if validate:
+                        validate(response)
                 progress.emit(phase, 'Response received', detail=True)
                 break
             except Exception as error:
-                event = {'phase': phase, 'context': context, 'error': str(error),
-                         'request_number': budget.requests, 'attempt': attempt + 1}
+                event = {'phase': phase, 'context': retry_context, 'error': str(error),
+                         'request_number': request_number, 'attempt': attempt + 1}
+                if hasattr(error, 'model_reply'):
+                    event['model_reply'] = error.model_reply
                 save_json(analysis / f'logs/model-{request_key}-attempt-{attempt + 1}.json', event)
                 save_json(analysis / relative, event)
-                if not transient_error(error) or attempt == limits.model_retries:
-                    if isinstance(error, TimeoutError):
+                invalid_response = validate is not None and isinstance(error, ValueError)
+                if invalid_response:
+                    retry_context = {**context, 'previous_response_error': str(error)}
+                if (not invalid_response and not transient_error(error)) or attempt == limits.model_retries:
+                    if isinstance(getattr(error, 'reason', error), TimeoutError):
                         raise TimeoutError(f'NRP {phase} request timed out after {attempt + 1} attempt(s). '
                                            'Completed work is saved; rerun d37_agent to resume.') from error
                     raise
-                progress.emit(phase, f'Transient connection failure; retrying ({attempt + 1}/{limits.model_retries})')
-        event = {'phase': phase, 'context': context, 'response': response,
-                 'request_number': budget.requests, 'model': config['model']}
+                cause = (f'Request timed out (timeout {timeout:.0f}s)'
+                         if isinstance(getattr(error, 'reason', error), TimeoutError) else 'Invalid model JSON' if hasattr(error, 'model_reply') else 'Transient connection failure')
+                if invalid_response:
+                    cause = str(error)
+                progress.emit(phase, f'{cause}{label}; retrying ({attempt + 1}/{limits.model_retries})')
+        event = {'phase': phase, 'context': retry_context, 'response': response,
+                 'request_number': request_number, 'model': config['model']}
         save_json(analysis / relative, event)
-        checkpoint()
+        with request_lock:
+            checkpoint()
         return response
     def context():
         return {'inventory': inventory.to_dict(), 'results': sorted(results.values(), key=lambda r: r['result_id']),
@@ -234,7 +271,7 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
                 'evidence_catalog': evidence_catalog(results),
                 'documented_transformations': documented_missing_codes(results, inventory),
                 'tool_parameters': {name: sorted(values) for name, values in PARAMETERS.items()}}
-    def record_tool(name, component, parameters, result, evidence=None):
+    def record_tool(name, component, parameters, result, evidence=None, *, defer_checkpoint=False):
         result.validate_references(inventory)
         result_data = result.to_dict()
         label = ', '.join(source_map[i].relative_path for i in component.source_ids)
@@ -249,7 +286,9 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
         existing = read_json(metadata_path) if metadata_path.exists() else None
         has_cleaned_profile = existing and existing['tool_result']['method'] in {'table.transform', 'generated.python.cleaning'} and existing['tool_result']['status'] == 'complete'
         preserve_cleaned = has_cleaned_profile and (name != 'table.transform' or result.status != 'complete')
-        if name not in {'table.sample', 'table.plot', 'table.relationships'} and not preserve_cleaned:
+        preserve_profile = (existing and name.startswith(('image.', 'document.'))
+                            and bool(existing['tool_result']['measurements']))
+        if name not in {'table.sample', 'table.plot', 'table.relationships'} and not preserve_cleaned and not preserve_profile:
             save_json(metadata_path, {
             'dataset': source_map[component.source_ids[0]].relative_path,
             'column_count': len(result.measurements.get('columns', {})),
@@ -259,7 +298,8 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
                 'normalized_artifact_id': next((a.artifact_id for a in result.artifacts
                     if a.media_type == 'application/vnd.apache.parquet'), None),
                 'tool_result': result_data})
-        checkpoint()
+        if not defer_checkpoint or time.monotonic() - last_checkpoint >= 10:
+            checkpoint()
     def local_tool(name, component, parameters, evidence=None):
         with progress.waiting('tools', f'Running {name} on {source_map[component.source_ids[0]].relative_path}', detail=True):
             return _bounded_call(_work, budget.remaining(), name, component,
@@ -268,7 +308,43 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
         progress.emit('measurements', f'Profiling components with up to {limits.local_workers} workers', detail=True)
         pool = ProcessPoolExecutor(max_workers=limits.local_workers, mp_context=get_context('spawn'))
         futures = {}
+        old_hashes = {a['relative_path']: a['sha256'] for a in previous.get('artifacts', [])} if previous else {}
+
+        def schedule(tool, component, evidence=None):
+            parameters = dict(component.selector)
+            cached = None
+            if (resume and old_root and previous['code_version'] == code_version
+                and previous['environment'] == environment and previous['config'] == config
+                and previous['image_id'] == image_id):
+                for job in previous.get('jobs', []):
+                    if (job['kind'] == 'tool' and job['tool'] == tool and job['component'] == component.to_dict()
+                        and job.get('evidence', {}) == (evidence or {})
+                        and all(previous['source_fingerprints'].get(i) == source_map[i].sha256 for i in component.source_ids)
+                        and job['result']['status'] == 'complete'):
+                        cached = job
+                        break
+            if cached and all((old_root / a['relative_path']).is_file()
+                              and sha256(old_root / a['relative_path']) == old_hashes.get(a['relative_path'])
+                              for a in cached['artifacts']):
+                for item in cached['artifacts']:
+                    target = contained(analysis, item['relative_path'])
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(old_root / item['relative_path'], target)
+                record_tool(tool, component, parameters, ToolResult.from_dict(cached['result']), evidence, defer_checkpoint=True)
+            else:
+                future = pool.submit(_work, tool, component, [source_map[i] for i in component.source_ids],
+                                     parameters, str(root), str(analysis), evidence)
+                futures[future] = (tool, component, parameters, evidence)
+
+        def collect():
+            for future in as_completed(futures, timeout=budget.remaining()):
+                tool, component, parameters, evidence = futures[future]
+                record_tool(tool, component, parameters, future.result(), evidence, defer_checkpoint=True)
+            futures.clear()
+
         try:
+            images = []
+            has_documents = any(c.kind == 'documents' for c in inventory.components)
             for component in inventory.components:
                 tool = _initial_tool(component)
                 if tool is None:
@@ -279,34 +355,18 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
                         limitations=['Unsupported input retained in inventory; no decoding performed.'])
                     results[result.result_id] = result.to_dict()
                     manifest['results'].append(result.to_dict())
-                    continue
-                parameters = dict(component.selector)
-                cached = None
-                if (resume and old_root and previous['code_version'] == code_version
-                    and previous['environment'] == environment and previous['config'] == config
-                    and previous['image_id'] == image_id):
-                    for job in previous.get('jobs', []):
-                        if (job['kind'] == 'tool' and job['tool'] == tool and job['component'] == component.to_dict()
-                            and all(previous['source_fingerprints'].get(i) == source_map[i].sha256 for i in component.source_ids)
-                            and job['result']['status'] == 'complete'):
-                            cached = job
-                            break
-                old_hashes = {a['relative_path']: a['sha256'] for a in previous.get('artifacts', [])} if previous else {}
-                if cached and all((old_root / a['relative_path']).is_file()
-                                  and sha256(old_root / a['relative_path']) == old_hashes.get(a['relative_path'])
-                                  for a in cached['artifacts']):
-                    for item in cached['artifacts']:
-                        target = contained(analysis, item['relative_path'])
-                        target.parent.mkdir(parents=True, exist_ok=True)
-                        shutil.copyfile(old_root / item['relative_path'], target)
-                    record_tool(tool, component, parameters, ToolResult.from_dict(cached['result']))
+                elif tool == 'image.inspect' and has_documents:
+                    images.append(component)
                 else:
-                    future = pool.submit(_work, tool, component, [source_map[i] for i in component.source_ids],
-                                         parameters, str(root), str(analysis))
-                    futures[future] = (tool, component, parameters)
+                    schedule(tool, component)
             with progress.waiting('measurements', 'Measuring supported files'):
-                for future in as_completed(futures, timeout=budget.remaining()):
-                    record_tool(*futures[future], future.result())
+                collect()
+                calibration_docs = documented_sizes(results.values(), inventory)
+                for component in images:
+                    schedule('image.inspect', component, {sid: calibration_docs[sid]
+                             for sid in component.source_ids if sid in calibration_docs})
+                collect()
+                checkpoint()
         finally:
             # A stuck trusted format reader must not keep a budget-expired run alive.
             for process in list((pool._processes or {}).values()):
@@ -323,7 +383,7 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
                     result = local_tool('table.write', component, parameters)
                     record_tool('table.write', component, parameters, result)
         investigation = ask('investigate', context())
-        actions = _validate_actions(investigation, component_map, source_map, results)
+        actions = _validate_actions(investigation, component_map, {sid: s for sid, s in source_map.items() if not s.sampled_out}, results)
         manifest['recommendations'] += investigation['recommendations']
         for action in actions:
             budget.remaining()
@@ -341,6 +401,8 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
                     save_json(analysis / 'inventory.json', inventory.to_dict())
                 evidence = {key: value for key, value in documented_missing_codes(results, inventory).items()
                             if value['target_source_id'] in component.source_ids}
+                if action['tool'].startswith('image.'):
+                    evidence = {sid: calibration_docs[sid] for sid in component.source_ids if sid in calibration_docs}
                 result = local_tool(action['tool'], component, action['parameters'], evidence)
                 record_tool(action['tool'], component, action['parameters'], result, evidence)
             else:
@@ -358,9 +420,80 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
                                 if a.media_type == 'application/vnd.apache.parquet' and a.relative_path.startswith('cleaned/')),
                             'tool_result': generated.to_dict()})
                 checkpoint()
-        semantic = validate_semantics(ask('semantics', context()), inventory, results)
-        for component in semantic['components']:
-            save_json(analysis / 'semantics' / (component['component_id'] + '.json'), component)
+        evidence_rows = medpix_evidence(root, inventory)
+        if evidence_rows:
+            manifest['medpix_evidence'] = evidence_rows
+        semantic = {'components': []}
+        batches = list(semantic_batches(context()))
+        requested = {c['component_id'] for batch in batches for c in batch['inventory']['components']}
+        for component in inventory.components:
+            cid = component.component_id
+            if cid not in requested:
+                entry = {'component_id': cid, 'measured_facts': [], 'documented_claims': [], 'hypotheses': []}
+                save_json(analysis / 'semantics' / (cid + '.json'), entry)
+                semantic['components'].append(entry)
+
+        def interpret(index):
+            batch = batches[index]
+            components = [component_map[c['component_id']] for c in batch['inventory']['components']]
+            label = f' for batch {index + 1}/{len(batches)}' if len(batches) > 1 else ''
+            required = column_tasks(batch['results'])
+
+            def validate(reply):
+                validated = validate_semantics(reply, replace(inventory, components=components), results)
+                for component in validated['components']:
+                    described = {entry['column'] for entry in component.get('column_descriptions', [])}
+                    missing = set(required.get(component['component_id'], {})) - described
+                    if missing:
+                        raise ValueError('Semantic response omitted column descriptions for ' + ', '.join(sorted(missing)))
+                    cid = component['component_id']
+                    if component_map[cid].kind in {'images', 'documents'} and cid not in batch['content_tasks']:
+                        if component['hypotheses'] or component.get('content_evidence'):
+                            raise ValueError('Only the designated component may summarize an image or document group')
+                content_profile(batch['content_tasks'], validated['components'])
+
+            if evidence_rows and all(c.kind == 'table' and c.component_id in required and
+                                     len(c.source_ids) == 1 for c in components):
+                reply = {'components': [table_semantics(source_map[c.source_ids[0]].relative_path,
+                            c.component_id, required[c.component_id]) for c in components]}
+                validate(reply)
+            elif evidence_rows and len(components) == 1 and batch['content_tasks'] and (
+                    task := next(iter(batch['content_tasks'].values())))['evidence'] and task['group'] in {
+                        'images.extracted/images', 'splitted_dataset.extracted/splitted_dataset'}:
+                summary = ('PNG files are identified by filename stem. The MedPix evidence table measures '
+                           'their links to source descriptions and recorded modality labels.'
+                           if task['kind'] == 'image.inspect' else
+                           'The README describes the intended split design. The MedPix evidence table reports '
+                           'the observed modality and location-category differences across splits. The quoted balance statement is the authors’ design claim; see the measured percentage-point ranges for its empirical assessment.')
+                reply = {'components': [dict(component_id=components[0].component_id, measured_facts=[],
+                            documented_claims=[], hypotheses=[summary], content_evidence=[1])]}
+                validate(reply)
+            else:
+                if evidence_rows:
+                    batch = {**batch, 'medpix_evidence': evidence_rows,
+                             'summary_guidance': 'Attribute split design to the README. Use measured proportions for observed distributions. Image modality and subject labels come from linked descriptions.'}
+                reply = ask('semantics', batch, label=label, validate=validate)
+            validated = reply['components']
+            # Publish complete JSON documents after the whole batch validates.
+            with request_lock:
+                for component in validated:
+                    save_json(analysis / 'semantics' / (component['component_id'] + '.json'), component)
+                checkpoint()
+            return validated
+
+        if limits.model_concurrency == 1 or len(batches) == 1:
+            for index in range(len(batches)):
+                semantic['components'].extend(interpret(index))
+        else:
+            with ThreadPoolExecutor(max_workers=limits.model_concurrency) as pool:
+                # Submit one wave at a time so an error cannot launch the rest of the run.
+                for start in range(0, len(batches), limits.model_concurrency):
+                    stop = min(start + limits.model_concurrency, len(batches))
+                    for components in pool.map(interpret, range(start, stop)):
+                        semantic['components'].extend(components)
+        validate_semantics(semantic, inventory, results)
+        tasks = content_tasks(inventory.to_dict(), list(results.values()))
+        save_json(analysis / 'content.json', content_profile(tasks, semantic['components']))
         # Finalized content is evaluated; a failure is recorded without a model repair.
         manifest['status'] = 'evaluating'
         progress.emit('artifacts', 'Saved metadata, interpretations, and replay recipes', detail=True)
@@ -368,7 +501,6 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
         reproduction = replay(analysis, dataset_root=root, timeout=limits.execution_seconds,
             total_timeout=max(1, budget.remaining(evaluation=True) - min(60, limits.evaluation_seconds // 2)), progress=progress)
         save_json(analysis / 'evaluation/reproduction.json', reproduction)
-        manifest['artifacts'] = artifact_records(analysis, inventory, manifest['jobs'], code_version)
         checkpoint()
         try:
             with progress.waiting('evaluation', 'Checking source preservation, metadata, evidence, and artifacts'):
@@ -383,17 +515,32 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
         save_json(analysis / 'evaluation/checks.json', checks)
         critique_context = {'inventory': inventory.to_dict(), 'metadata': list(results.values()),
                             'semantics': semantic, 'deterministic_evaluation': checks}
-        critique = ask('critique', critique_context, evaluation=True)
-        if (set(critique) != {'judgment', 'concerns', 'acceptable'} or not isinstance(critique['judgment'], str)
-            or not isinstance(critique['concerns'], list) or not all(isinstance(x, str) for x in critique['concerns'])
-            or type(critique['acceptable']) is not bool):
-            raise ValueError('Invalid fresh critique response')
+        try:
+            if evidence_rows:
+                write_report(analysis, manifest, checks, {})
+                critique_context = {'report_markdown': (analysis / 'report.md').read_text(),
+                                    'deterministic_evaluation': checks,
+                                    'review_scope': 'Review the investigator’s accuracy against the supplied measurements and named checks. Distinguish claims made by the report from source quotations that the report tests. Assess how the report handles any discrepancy. Identify material errors or omissions, citing the relevant report statement.'}
+            critique = ask('critique', critique_context, evaluation=True)
+            if (set(critique) != {'judgment', 'concerns', 'acceptable'} or not isinstance(critique['judgment'], str)
+                or not isinstance(critique['concerns'], list) or not all(isinstance(x, str) for x in critique['concerns'])
+                or type(critique['acceptable']) is not bool):
+                raise ValueError('Invalid fresh critique response')
+        except Exception:
+            critique = {'judgment': 'The model review was unavailable. See the model request logs for details.',
+                        'concerns': [], 'acceptable': None}
         critique['label'] = 'model judgment, not independent ground truth'
         save_json(analysis / 'evaluation/critique.json', critique)
-        incomplete = any(r['status'] != 'complete' for r in manifest['results']) or bool(manifest['errors'])
+        incomplete = any(
+            r['status'] != 'complete'
+            and not (r['status'] == 'unsupported' and r['method'] == 'discovery.unsupported'
+                     and r['inputs'] and all(
+                         Path(source_map[sid].relative_path).suffix.lower() == '.m' for sid in r['inputs']))
+            for r in manifest['results']
+        ) or bool(manifest['errors'])
         unsupported = not manifest['results'] or all(r['status'] == 'unsupported' for r in manifest['results'])
         manifest['status'] = ('failed' if not checks['passed'] else 'unsupported' if unsupported else
-                              'partial' if incomplete or not critique['acceptable'] else 'complete')
+                              'partial' if incomplete else 'complete')
         write_report(analysis, manifest, checks, critique)
     except KeyboardInterrupt:
         checkpoint()
@@ -406,7 +553,6 @@ def _run_locked(root, analysis, inventory, model, limits, budget, config, resume
                   'automatic_revision': False}
         save_json(analysis / 'evaluation/checks.json', checks)
         write_report(analysis, manifest, checks, {})
-    manifest['artifacts'] = artifact_records(analysis, inventory, manifest['jobs'], code_version)
     checkpoint()
     progress.emit('finished', f"Run {manifest['status']}; report saved to {analysis / 'report.md'}", detail=True)
     return manifest

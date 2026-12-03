@@ -1,0 +1,19 @@
+{
+  "component_id": "component_b5b71d13c41bfe3b56258837b27cd1c7d0ef772475a7759234dcd9febe6935a9",
+  "documented_claims": [],
+  "hypotheses": [
+    "The document probably contains a short ROI summary for a later acquisition."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/character_count",
+      "result_id": "result_c4de8c6f3abd419f2ca23313f3c3188aa754eef69dea511662b50423e5796a40",
+      "value": 42
+    },
+    {
+      "pointer": "/measurements/word_count",
+      "result_id": "result_c4de8c6f3abd419f2ca23313f3c3188aa754eef69dea511662b50423e5796a40",
+      "value": 8
+    }
+  ]
+}

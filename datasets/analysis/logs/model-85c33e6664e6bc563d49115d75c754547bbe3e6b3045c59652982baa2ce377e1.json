@@ -1,0 +1,1018 @@
+{
+  "context": {
+    "evidence_catalog": {
+      "documented_claims": [
+        {
+          "quote": "4499\t2952",
+          "reference": "line:1",
+          "source_id": "source_53e6dca07843a42f70c4aacc3329d748d4119cee953efc7037b7dc48405f9310"
+        },
+        {
+          "quote": "7937\t2952",
+          "reference": "line:1",
+          "source_id": "source_53e6dca07843a42f70c4aacc3329d748d4119cee953efc7037b7dc48405f9310"
+        },
+        {
+          "quote": "7937\t5068",
+          "reference": "line:1",
+          "source_id": "source_53e6dca07843a42f70c4aacc3329d748d4119cee953efc7037b7dc48405f9310"
+        },
+        {
+          "quote": "4499\t5068",
+          "reference": "line:1",
+          "source_id": "source_53e6dca07843a42f70c4aacc3329d748d4119cee953efc7037b7dc48405f9310"
+        },
+        {
+          "quote": "816\t2514",
+          "reference": "line:1",
+          "source_id": "source_e70df17e27d5cbd4bc1b9e2dd99fe408985ce31827180daaf044599ae02c9dee"
+        },
+        {
+          "quote": "3984\t2514",
+          "reference": "line:1",
+          "source_id": "source_e70df17e27d5cbd4bc1b9e2dd99fe408985ce31827180daaf044599ae02c9dee"
+        },
+        {
+          "quote": "3984\t4626",
+          "reference": "line:1",
+          "source_id": "source_e70df17e27d5cbd4bc1b9e2dd99fe408985ce31827180daaf044599ae02c9dee"
+        },
+        {
+          "quote": "816\t4626",
+          "reference": "line:1",
+          "source_id": "source_e70df17e27d5cbd4bc1b9e2dd99fe408985ce31827180daaf044599ae02c9dee"
+        },
+        {
+          "quote": "5098\t2224",
+          "reference": "line:1",
+          "source_id": "source_ebae34d349a4401e11ed61b30e9188df449884b0a30be716515f9481cb56a860"
+        },
+        {
+          "quote": "8532\t2224",
+          "reference": "line:1",
+          "source_id": "source_ebae34d349a4401e11ed61b30e9188df449884b0a30be716515f9481cb56a860"
+        },
+        {
+          "quote": "8532\t4204",
+          "reference": "line:1",
+          "source_id": "source_ebae34d349a4401e11ed61b30e9188df449884b0a30be716515f9481cb56a860"
+        },
+        {
+          "quote": "5098\t4204",
+          "reference": "line:1",
+          "source_id": "source_ebae34d349a4401e11ed61b30e9188df449884b0a30be716515f9481cb56a860"
+        },
+        {
+          "quote": "3126\t4006",
+          "reference": "line:1",
+          "source_id": "source_b7e8ef677d18ee47c621b68b608cf721616350f27f19ccb84a797b4d5215cffe"
+        },
+        {
+          "quote": "5774\t4006",
+          "reference": "line:1",
+          "source_id": "source_b7e8ef677d18ee47c621b68b608cf721616350f27f19ccb84a797b4d5215cffe"
+        },
+        {
+          "quote": "5774\t6654",
+          "reference": "line:1",
+          "source_id": "source_b7e8ef677d18ee47c621b68b608cf721616350f27f19ccb84a797b4d5215cffe"
+        },
+        {
+          "quote": "3126\t6654",
+          "reference": "line:1",
+          "source_id": "source_b7e8ef677d18ee47c621b68b608cf721616350f27f19ccb84a797b4d5215cffe"
+        },
+        {
+          "quote": "4670\t4790",
+          "reference": "line:1",
+          "source_id": "source_e6f3eb780a891f878673494772fcf7fac6005e363a23c06d78a89287905bfca8"
+        },
+        {
+          "quote": "7318\t4790",
+          "reference": "line:1",
+          "source_id": "source_e6f3eb780a891f878673494772fcf7fac6005e363a23c06d78a89287905bfca8"
+        },
+        {
+          "quote": "7318\t7430",
+          "reference": "line:1",
+          "source_id": "source_e6f3eb780a891f878673494772fcf7fac6005e363a23c06d78a89287905bfca8"
+        },
+        {
+          "quote": "4670\t7430",
+          "reference": "line:1",
+          "source_id": "source_e6f3eb780a891f878673494772fcf7fac6005e363a23c06d78a89287905bfca8"
+        },
+        {
+          "quote": "1164\t5084",
+          "reference": "line:1",
+          "source_id": "source_f9bdedaaa0d71b767dba727d7b4eaf4681d7eb2d945dee590e6eaf52244e6704"
+        },
+        {
+          "quote": "5792\t5084",
+          "reference": "line:1",
+          "source_id": "source_f9bdedaaa0d71b767dba727d7b4eaf4681d7eb2d945dee590e6eaf52244e6704"
+        },
+        {
+          "quote": "5792\t6667",
+          "reference": "line:1",
+          "source_id": "source_f9bdedaaa0d71b767dba727d7b4eaf4681d7eb2d945dee590e6eaf52244e6704"
+        },
+        {
+          "quote": "1164\t6667",
+          "reference": "line:1",
+          "source_id": "source_f9bdedaaa0d71b767dba727d7b4eaf4681d7eb2d945dee590e6eaf52244e6704"
+        },
+        {
+          "quote": "9518\t4422",
+          "reference": "line:1",
+          "source_id": "source_1dc9fd8361e42397c75211594f96889b90a34c31178a607407d1edce78dbaa2e"
+        },
+        {
+          "quote": "12158\t4422",
+          "reference": "line:1",
+          "source_id": "source_1dc9fd8361e42397c75211594f96889b90a34c31178a607407d1edce78dbaa2e"
+        },
+        {
+          "quote": "12158\t7062",
+          "reference": "line:1",
+          "source_id": "source_1dc9fd8361e42397c75211594f96889b90a34c31178a607407d1edce78dbaa2e"
+        },
+        {
+          "quote": "9518\t7062",
+          "reference": "line:1",
+          "source_id": "source_1dc9fd8361e42397c75211594f96889b90a34c31178a607407d1edce78dbaa2e"
+        },
+        {
+          "quote": "This sankarankutty_readme_20210610.txt file was generated on 20210601 by Aparna C Sankarankutty",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "This README.txt file was edited on 20210921 by Tina Kirkham",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "------------------- GENERAL INFORMATION -------------------",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "1. Title of Dataset",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "Dataset for: Etiology-Specific Remodeling in Ventricular Tissue of Heart Failure Patients and its Implications for Computational Modeling of Electrical Conduction",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "2. Author Information",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "  Principal Investigator Contact Information ",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "  \tName: Frank Sachse ",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "  \t\tInstitution: University of Utah",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "  \t\tAddress: The Nora Eccles Harrison CVRTI 95 S 2000 E, Room 204A, Salt Lake City, UT 84112-5000",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "  \t\tEmail: frank.sachse@utah.edu",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "  Alternate Contact Information ",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "  \tName: Aparna C Sankarankutty ",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "filename\tangle",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "200502_2\t56",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "201125_1\t0",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "191114_3\t112",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "191125_1\t20",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "191206_3\t35",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "191007_2\t40",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "191017_1\t125",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "191017_5\t121",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "191101_1\t20",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "191107_2\t10",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "200102_1\t72",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "200214_1\t0",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "200318_1\t96",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "200318_2\t157",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "190930_1\t0",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "191211_3\t0",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "191108_1\t90",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "200106_2\t138",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "190913_1\t0",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "4751\t3898",
+          "reference": "line:1",
+          "source_id": "source_4b86faac12773df85fa0cdc47f50ad4aa727fe6314a5cbfa4e3cc04c3ca7ca3f"
+        },
+        {
+          "quote": "7391\t3898",
+          "reference": "line:1",
+          "source_id": "source_4b86faac12773df85fa0cdc47f50ad4aa727fe6314a5cbfa4e3cc04c3ca7ca3f"
+        },
+        {
+          "quote": "7391\t6538",
+          "reference": "line:1",
+          "source_id": "source_4b86faac12773df85fa0cdc47f50ad4aa727fe6314a5cbfa4e3cc04c3ca7ca3f"
+        },
+        {
+          "quote": "4751\t6538",
+          "reference": "line:1",
+          "source_id": "source_4b86faac12773df85fa0cdc47f50ad4aa727fe6314a5cbfa4e3cc04c3ca7ca3f"
+        },
+        {
+          "quote": "3636\t1682",
+          "reference": "line:1",
+          "source_id": "source_99a9efe4b6fccb1e7257e9743e3ddc08355796451c2a9ae270ecd22bb6d3d40c"
+        },
+        {
+          "quote": "4957\t1682",
+          "reference": "line:1",
+          "source_id": "source_99a9efe4b6fccb1e7257e9743e3ddc08355796451c2a9ae270ecd22bb6d3d40c"
+        },
+        {
+          "quote": "4957\t6564",
+          "reference": "line:1",
+          "source_id": "source_99a9efe4b6fccb1e7257e9743e3ddc08355796451c2a9ae270ecd22bb6d3d40c"
+        },
+        {
+          "quote": "3636\t6564",
+          "reference": "line:1",
+          "source_id": "source_99a9efe4b6fccb1e7257e9743e3ddc08355796451c2a9ae270ecd22bb6d3d40c"
+        },
+        {
+          "quote": "6933\t4640",
+          "reference": "line:1",
+          "source_id": "source_a7ef31082ac8ec4e938787618efab1f7c337c3777149d0f1fa7c831d34b9a929"
+        },
+        {
+          "quote": "9264\t4640",
+          "reference": "line:1",
+          "source_id": "source_a7ef31082ac8ec4e938787618efab1f7c337c3777149d0f1fa7c831d34b9a929"
+        },
+        {
+          "quote": "9264\t6576",
+          "reference": "line:1",
+          "source_id": "source_a7ef31082ac8ec4e938787618efab1f7c337c3777149d0f1fa7c831d34b9a929"
+        },
+        {
+          "quote": "6933\t6576",
+          "reference": "line:1",
+          "source_id": "source_a7ef31082ac8ec4e938787618efab1f7c337c3777149d0f1fa7c831d34b9a929"
+        },
+        {
+          "quote": "6870\t3752",
+          "reference": "line:1",
+          "source_id": "source_36ab0357d9aa7815bd8b36f0d0494f55e28ad0fab8961344ecbf79ab00b9e3b2"
+        },
+        {
+          "quote": "9510\t3752",
+          "reference": "line:1",
+          "source_id": "source_36ab0357d9aa7815bd8b36f0d0494f55e28ad0fab8961344ecbf79ab00b9e3b2"
+        },
+        {
+          "quote": "9510\t6392",
+          "reference": "line:1",
+          "source_id": "source_36ab0357d9aa7815bd8b36f0d0494f55e28ad0fab8961344ecbf79ab00b9e3b2"
+        },
+        {
+          "quote": "6870\t6392",
+          "reference": "line:1",
+          "source_id": "source_36ab0357d9aa7815bd8b36f0d0494f55e28ad0fab8961344ecbf79ab00b9e3b2"
+        },
+        {
+          "quote": "7528\t9165",
+          "reference": "line:1",
+          "source_id": "source_dff941397fa92e99adafb6b638b330fe8c62f1ba108f58e7d0620b0255bb8001"
+        },
+        {
+          "quote": "10180\t9165",
+          "reference": "line:1",
+          "source_id": "source_dff941397fa92e99adafb6b638b330fe8c62f1ba108f58e7d0620b0255bb8001"
+        },
+        {
+          "quote": "10180\t11817",
+          "reference": "line:1",
+          "source_id": "source_dff941397fa92e99adafb6b638b330fe8c62f1ba108f58e7d0620b0255bb8001"
+        },
+        {
+          "quote": "7528\t11817",
+          "reference": "line:1",
+          "source_id": "source_dff941397fa92e99adafb6b638b330fe8c62f1ba108f58e7d0620b0255bb8001"
+        },
+        {
+          "quote": "1000\t4376",
+          "reference": "line:1",
+          "source_id": "source_a8cb30630c4ef2419ce00ea0912c66c080c8626e56121d5fa3131aaf4578ca8f"
+        },
+        {
+          "quote": "3640\t4376",
+          "reference": "line:1",
+          "source_id": "source_a8cb30630c4ef2419ce00ea0912c66c080c8626e56121d5fa3131aaf4578ca8f"
+        },
+        {
+          "quote": "3640\t7016",
+          "reference": "line:1",
+          "source_id": "source_a8cb30630c4ef2419ce00ea0912c66c080c8626e56121d5fa3131aaf4578ca8f"
+        },
+        {
+          "quote": "1000\t7016",
+          "reference": "line:1",
+          "source_id": "source_a8cb30630c4ef2419ce00ea0912c66c080c8626e56121d5fa3131aaf4578ca8f"
+        },
+        {
+          "quote": "2928\t7332",
+          "reference": "line:1",
+          "source_id": "source_62713ef615da28e7ee21d40c239caab5c7d472b7d4637d6ff0ab266e4e8d5f99"
+        },
+        {
+          "quote": "7168\t7332",
+          "reference": "line:1",
+          "source_id": "source_62713ef615da28e7ee21d40c239caab5c7d472b7d4637d6ff0ab266e4e8d5f99"
+        },
+        {
+          "quote": "7168\t9188",
+          "reference": "line:1",
+          "source_id": "source_62713ef615da28e7ee21d40c239caab5c7d472b7d4637d6ff0ab266e4e8d5f99"
+        },
+        {
+          "quote": "2928\t9188",
+          "reference": "line:1",
+          "source_id": "source_62713ef615da28e7ee21d40c239caab5c7d472b7d4637d6ff0ab266e4e8d5f99"
+        },
+        {
+          "quote": "2979\t1524",
+          "reference": "line:1",
+          "source_id": "source_4621a06c619bcb061730a4372243dceff31e542ab108c3bd78d6cd2665ebc7b9"
+        },
+        {
+          "quote": "3643\t1524",
+          "reference": "line:1",
+          "source_id": "source_4621a06c619bcb061730a4372243dceff31e542ab108c3bd78d6cd2665ebc7b9"
+        },
+        {
+          "quote": "3643\t2188",
+          "reference": "line:1",
+          "source_id": "source_4621a06c619bcb061730a4372243dceff31e542ab108c3bd78d6cd2665ebc7b9"
+        },
+        {
+          "quote": "2979\t2188",
+          "reference": "line:1",
+          "source_id": "source_4621a06c619bcb061730a4372243dceff31e542ab108c3bd78d6cd2665ebc7b9"
+        },
+        {
+          "quote": "6080\t2904",
+          "reference": "line:1",
+          "source_id": "source_bec40176daefbcfb20dd3242ea78ce2894c9d0e7892ad679a76dd8c182fb0553"
+        },
+        {
+          "quote": "8720\t2904",
+          "reference": "line:1",
+          "source_id": "source_bec40176daefbcfb20dd3242ea78ce2894c9d0e7892ad679a76dd8c182fb0553"
+        },
+        {
+          "quote": "8720\t5544",
+          "reference": "line:1",
+          "source_id": "source_bec40176daefbcfb20dd3242ea78ce2894c9d0e7892ad679a76dd8c182fb0553"
+        },
+        {
+          "quote": "6080\t5544",
+          "reference": "line:1",
+          "source_id": "source_bec40176daefbcfb20dd3242ea78ce2894c9d0e7892ad679a76dd8c182fb0553"
+        },
+        {
+          "quote": "1980\t1740",
+          "reference": "line:1",
+          "source_id": "source_05ca7e6f178bcb1c5c189d4c62062e611e573c1ed834b199b0ffa4381a63d48c"
+        },
+        {
+          "quote": "6240\t1740",
+          "reference": "line:1",
+          "source_id": "source_05ca7e6f178bcb1c5c189d4c62062e611e573c1ed834b199b0ffa4381a63d48c"
+        },
+        {
+          "quote": "6240\t2616",
+          "reference": "line:1",
+          "source_id": "source_05ca7e6f178bcb1c5c189d4c62062e611e573c1ed834b199b0ffa4381a63d48c"
+        },
+        {
+          "quote": "1980\t2616",
+          "reference": "line:1",
+          "source_id": "source_05ca7e6f178bcb1c5c189d4c62062e611e573c1ed834b199b0ffa4381a63d48c"
+        },
+        {
+          "quote": "9262\t4815",
+          "reference": "line:1",
+          "source_id": "source_7502e359e8c66194e91449c9e2639732768461eebbb561d957d0d2ced728713a"
+        },
+        {
+          "quote": "11915\t4815",
+          "reference": "line:1",
+          "source_id": "source_7502e359e8c66194e91449c9e2639732768461eebbb561d957d0d2ced728713a"
+        },
+        {
+          "quote": "11915\t7463",
+          "reference": "line:1",
+          "source_id": "source_7502e359e8c66194e91449c9e2639732768461eebbb561d957d0d2ced728713a"
+        },
+        {
+          "quote": "9262\t7463",
+          "reference": "line:1",
+          "source_id": "source_7502e359e8c66194e91449c9e2639732768461eebbb561d957d0d2ced728713a"
+        },
+        {
+          "quote": "5489\t6140",
+          "reference": "line:1",
+          "source_id": "source_6936bf911d036f1c52755af024a96ddb77e32ad3a154e276af41f8f63b68fa41"
+        },
+        {
+          "quote": "8129\t6140",
+          "reference": "line:1",
+          "source_id": "source_6936bf911d036f1c52755af024a96ddb77e32ad3a154e276af41f8f63b68fa41"
+        },
+        {
+          "quote": "8129\t8780",
+          "reference": "line:1",
+          "source_id": "source_6936bf911d036f1c52755af024a96ddb77e32ad3a154e276af41f8f63b68fa41"
+        },
+        {
+          "quote": "5489\t8780",
+          "reference": "line:1",
+          "source_id": "source_6936bf911d036f1c52755af024a96ddb77e32ad3a154e276af41f8f63b68fa41"
+        },
+        {
+          "quote": "7568\t3048",
+          "reference": "line:1",
+          "source_id": "source_faaaca2123c5e0d7f0706dacdc92ac5365bfab7f791be39f2844d8ca07d8d780"
+        },
+        {
+          "quote": "10212\t3048",
+          "reference": "line:1",
+          "source_id": "source_faaaca2123c5e0d7f0706dacdc92ac5365bfab7f791be39f2844d8ca07d8d780"
+        },
+        {
+          "quote": "10212\t5696",
+          "reference": "line:1",
+          "source_id": "source_faaaca2123c5e0d7f0706dacdc92ac5365bfab7f791be39f2844d8ca07d8d780"
+        },
+        {
+          "quote": "7568\t5696",
+          "reference": "line:1",
+          "source_id": "source_faaaca2123c5e0d7f0706dacdc92ac5365bfab7f791be39f2844d8ca07d8d780"
+        },
+        {
+          "quote": "4392\t3039",
+          "reference": "line:1",
+          "source_id": "source_5bc52f693de03c0f8c877b8b9debd4585c5cef21cd04e24382306e3ec851aff9"
+        },
+        {
+          "quote": "7032\t3039",
+          "reference": "line:1",
+          "source_id": "source_5bc52f693de03c0f8c877b8b9debd4585c5cef21cd04e24382306e3ec851aff9"
+        },
+        {
+          "quote": "7032\t5679",
+          "reference": "line:1",
+          "source_id": "source_5bc52f693de03c0f8c877b8b9debd4585c5cef21cd04e24382306e3ec851aff9"
+        },
+        {
+          "quote": "4392\t5679",
+          "reference": "line:1",
+          "source_id": "source_5bc52f693de03c0f8c877b8b9debd4585c5cef21cd04e24382306e3ec851aff9"
+        },
+        {
+          "quote": "1698\t696",
+          "reference": "line:1",
+          "source_id": "source_3be18b305482f108e956cfb561918f617a31dc3db2de866d193a016ba9859c95"
+        },
+        {
+          "quote": "4338\t696",
+          "reference": "line:1",
+          "source_id": "source_3be18b305482f108e956cfb561918f617a31dc3db2de866d193a016ba9859c95"
+        },
+        {
+          "quote": "4338\t3337",
+          "reference": "line:1",
+          "source_id": "source_3be18b305482f108e956cfb561918f617a31dc3db2de866d193a016ba9859c95"
+        },
+        {
+          "quote": "1698\t3337",
+          "reference": "line:1",
+          "source_id": "source_3be18b305482f108e956cfb561918f617a31dc3db2de866d193a016ba9859c95"
+        }
+      ],
+      "measured_facts": {
+        "component_a7e8c0b67999063f6b9e61cef252b866c0ab29c4a29602dd5f16a39c5bfa7f67": [
+          {
+            "pointer": "/measurements/character_count",
+            "result_id": "result_37af56bab9eff58e5d91738445c4c58dd1cc251d9a14509baaadc9579535d3b1",
+            "value": 280
+          },
+          {
+            "pointer": "/measurements/word_count",
+            "result_id": "result_37af56bab9eff58e5d91738445c4c58dd1cc251d9a14509baaadc9579535d3b1",
+            "value": 46
+          }
+        ],
+        "component_cb19d13bbdc0e962f9b250a64014a1cd42c2bf152805c894ad0e02243429b01d": [
+          {
+            "pointer": "/measurements/character_count",
+            "result_id": "result_372b3301c2a815ded12584adad2f91937b87d376d777352651d75ed8be52b94c",
+            "value": 9950
+          },
+          {
+            "pointer": "/measurements/word_count",
+            "result_id": "result_372b3301c2a815ded12584adad2f91937b87d376d777352651d75ed8be52b94c",
+            "value": 1366
+          }
+        ]
+      }
+    },
+    "inventory": {
+      "components": [
+        {
+          "component_id": "component_a7e8c0b67999063f6b9e61cef252b866c0ab29c4a29602dd5f16a39c5bfa7f67",
+          "kind": "documents",
+          "selector": {},
+          "source_ids": [
+            "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+          ]
+        },
+        {
+          "component_id": "component_cb19d13bbdc0e962f9b250a64014a1cd42c2bf152805c894ad0e02243429b01d",
+          "kind": "documents",
+          "selector": {},
+          "source_ids": [
+            "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+          ]
+        }
+      ],
+      "limitations": [
+        "CSV/TSV and text labels use UTF-8 prefixes and extensions; parsing is not validated.",
+        "Discovery does not measure table records, image pixels, or document contents.",
+        "Format candidates use signatures and at most 4096 prefix bytes; contents are not profiled.",
+        "Hidden entries, common credential names, caches, and all symlinks are excluded; secret contents are not detected.",
+        "Unsupported input retained without analysis: ventricular data/fibrosisAnalysis.m"
+      ],
+      "schema_version": "1.0",
+      "sources": [
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274050540,
+          "relative_path": "ventricular data/ROIvalues/190913_1_overview.txt",
+          "sha256": "52261a91d795ae2effb58366e1780783dd3136d4699beca6d1ac6d0d11e67291",
+          "size_bytes": 40,
+          "source_id": "source_4621a06c619bcb061730a4372243dceff31e542ab108c3bd78d6cd2665ebc7b9"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274089374,
+          "relative_path": "ventricular data/ROIvalues/190930_1_overview.txt",
+          "sha256": "549b092088fdd1ffee7c81ceb0ac38881c14224c7a7b0005a9647f4c185932f5",
+          "size_bytes": 40,
+          "source_id": "source_f9bdedaaa0d71b767dba727d7b4eaf4681d7eb2d945dee590e6eaf52244e6704"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274123415,
+          "relative_path": "ventricular data/ROIvalues/191007_1_overview.txt",
+          "sha256": "f0ac5ea4d3982e120ec867c5902e3854118d1a7d305e018107a92c2bf414cbc8",
+          "size_bytes": 40,
+          "source_id": "source_a8cb30630c4ef2419ce00ea0912c66c080c8626e56121d5fa3131aaf4578ca8f"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274160374,
+          "relative_path": "ventricular data/ROIvalues/191007_2_overview.txt",
+          "sha256": "073b498876d2b071f6e670344ab750ed090329589e68eb9254a0b2a06e729da8",
+          "size_bytes": 40,
+          "source_id": "source_ebae34d349a4401e11ed61b30e9188df449884b0a30be716515f9481cb56a860"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274196332,
+          "relative_path": "ventricular data/ROIvalues/191017_1_overview.txt",
+          "sha256": "92844231a8aa5cc8521aabe3f42d266d6929941fa7dee9c178b8f3f0ed05bf3b",
+          "size_bytes": 42,
+          "source_id": "source_faaaca2123c5e0d7f0706dacdc92ac5365bfab7f791be39f2844d8ca07d8d780"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274229666,
+          "relative_path": "ventricular data/ROIvalues/191017_5_overview.txt",
+          "sha256": "3ac08f1b6ce7344bb27234b06d7e460c18337da2c058a1bdf0446094990efe0a",
+          "size_bytes": 38,
+          "source_id": "source_3be18b305482f108e956cfb561918f617a31dc3db2de866d193a016ba9859c95"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274262333,
+          "relative_path": "ventricular data/ROIvalues/191101_1_overview.txt",
+          "sha256": "0fc0532a1e890a66d96d0b4ac281038593d3070a39e9d3bc772dc935fbdb8c5c",
+          "size_bytes": 40,
+          "source_id": "source_99a9efe4b6fccb1e7257e9743e3ddc08355796451c2a9ae270ecd22bb6d3d40c"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274298833,
+          "relative_path": "ventricular data/ROIvalues/191107_2_overview.txt",
+          "sha256": "5274847bf81c377f3440845ac2bb20f62c2f09f05deeee427326378210efaa2c",
+          "size_bytes": 40,
+          "source_id": "source_a7ef31082ac8ec4e938787618efab1f7c337c3777149d0f1fa7c831d34b9a929"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274332791,
+          "relative_path": "ventricular data/ROIvalues/191108_1_overview.txt",
+          "sha256": "13aa0c6c103df0cf62a4523d00fc034fa532ebfe6b99df03107bb6838ac64201",
+          "size_bytes": 42,
+          "source_id": "source_7502e359e8c66194e91449c9e2639732768461eebbb561d957d0d2ced728713a"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274372458,
+          "relative_path": "ventricular data/ROIvalues/191114_3_overview.txt",
+          "sha256": "62e5dfa21bae72c59c588247a7aa8f89bb60945bc61075f780c0dd8477c3d14f",
+          "size_bytes": 40,
+          "source_id": "source_6936bf911d036f1c52755af024a96ddb77e32ad3a154e276af41f8f63b68fa41"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274701168,
+          "relative_path": "ventricular data/ROIvalues/191125_1_overview.txt",
+          "sha256": "b67fd978acd42a34bd0688cf2c1710419ec83f05ef23c56935b5bc4f51844ffe",
+          "size_bytes": 42,
+          "source_id": "source_1dc9fd8361e42397c75211594f96889b90a34c31178a607407d1edce78dbaa2e"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274734918,
+          "relative_path": "ventricular data/ROIvalues/191206_3_overview.txt",
+          "sha256": "63520f2b3adc845ab752fd767ef2529615eb8fda34fe42479e3b5134317e77ac",
+          "size_bytes": 40,
+          "source_id": "source_b7e8ef677d18ee47c621b68b608cf721616350f27f19ccb84a797b4d5215cffe"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274770460,
+          "relative_path": "ventricular data/ROIvalues/191210_4_overview.txt",
+          "sha256": "4cb01ae86a04974f453bb5e2a8732779f801182d925629be7091955ba466b601",
+          "size_bytes": 40,
+          "source_id": "source_bec40176daefbcfb20dd3242ea78ce2894c9d0e7892ad679a76dd8c182fb0553"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274802877,
+          "relative_path": "ventricular data/ROIvalues/191211_3_overview.txt",
+          "sha256": "a08030322c1a910626ab26d6d4c523d661ee2be431baa00961d39165edcfb049",
+          "size_bytes": 40,
+          "source_id": "source_4b86faac12773df85fa0cdc47f50ad4aa727fe6314a5cbfa4e3cc04c3ca7ca3f"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274839043,
+          "relative_path": "ventricular data/ROIvalues/200102_1_overview.txt",
+          "sha256": "bd0660d0d714ae97fdea82254a303f1cccf771634509fc3329d2ea4e32c4e553",
+          "size_bytes": 40,
+          "source_id": "source_62713ef615da28e7ee21d40c239caab5c7d472b7d4637d6ff0ab266e4e8d5f99"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274875044,
+          "relative_path": "ventricular data/ROIvalues/200106_2_overview.txt",
+          "sha256": "06125291c9c707bc0d662816fb497bafe0bebf2de73043b2c481fe828d78e55d",
+          "size_bytes": 40,
+          "source_id": "source_36ab0357d9aa7815bd8b36f0d0494f55e28ad0fab8961344ecbf79ab00b9e3b2"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274913377,
+          "relative_path": "ventricular data/ROIvalues/200214_1_overview.txt",
+          "sha256": "aa9b7d3540f180345bbb946e3898dbe1d216d1784135d8d03df521bf1e227f99",
+          "size_bytes": 38,
+          "source_id": "source_e70df17e27d5cbd4bc1b9e2dd99fe408985ce31827180daaf044599ae02c9dee"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274947044,
+          "relative_path": "ventricular data/ROIvalues/200219_1_overview.txt",
+          "sha256": "302aa2c789e0550264ad59ffaf9d9785974f4dc435a73c6bea4e9f3e54182186",
+          "size_bytes": 40,
+          "source_id": "source_5bc52f693de03c0f8c877b8b9debd4585c5cef21cd04e24382306e3ec851aff9"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274982836,
+          "relative_path": "ventricular data/ROIvalues/200318_1_overview.txt",
+          "sha256": "3baf541288d8fdb6bc421bc15004784b592483a89f503db06e6002df84beed09",
+          "size_bytes": 40,
+          "source_id": "source_53e6dca07843a42f70c4aacc3329d748d4119cee953efc7037b7dc48405f9310"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186275021003,
+          "relative_path": "ventricular data/ROIvalues/200318_2_overview.txt",
+          "sha256": "6d9b86d66b55091358d98bcb36e51a1515b0ec1a2ffcb91110eadf683a9ab69b",
+          "size_bytes": 40,
+          "source_id": "source_05ca7e6f178bcb1c5c189d4c62062e611e573c1ed834b199b0ffa4381a63d48c"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186275058336,
+          "relative_path": "ventricular data/ROIvalues/200502_2_overview.txt",
+          "sha256": "fde64d3b88656425f1c91fe62ef1e9053e143088c23c954d7ea4726f578c8c56",
+          "size_bytes": 40,
+          "source_id": "source_e6f3eb780a891f878673494772fcf7fac6005e363a23c06d78a89287905bfca8"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186275207712,
+          "relative_path": "ventricular data/ROIvalues/201125_1_overview.txt",
+          "sha256": "6529166d582e52cc82ad1da53107ba9c2047a37713a6f367ecd1e7e9e52a0643",
+          "size_bytes": 44,
+          "source_id": "source_dff941397fa92e99adafb6b638b330fe8c62f1ba108f58e7d0620b0255bb8001"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186275372337,
+          "relative_path": "ventricular data/orientationStack.txt",
+          "sha256": "8ad9b9387fba65a77991325a0d0e94842eb286179fb81a3cd5c155a57f27ab2e",
+          "size_bytes": 280,
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186275426337,
+          "relative_path": "ventricular data/sankarankutty_readme_20210921.txt",
+          "sha256": "0548f3c3ff89307e545319b879fa791f1e43c348d72b9e86ff8fae5355cae71f",
+          "size_bytes": 9950,
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        }
+      ]
+    },
+    "results": [
+      {
+        "artifacts": [
+          {
+            "artifact_id": "result_372b3301c2a815ded12584adad2f91937b87d376d777352651d75ed8be52b94c_0",
+            "media_type": "text/plain",
+            "relative_path": "results/result_372b3301c2a815ded12584adad2f91937b87d376d777352651d75ed8be52b94c.txt"
+          },
+          {
+            "artifact_id": "result_372b3301c2a815ded12584adad2f91937b87d376d777352651d75ed8be52b94c_1",
+            "media_type": "application/json",
+            "relative_path": "results/result_372b3301c2a815ded12584adad2f91937b87d376d777352651d75ed8be52b94c.json"
+          }
+        ],
+        "component_id": "component_cb19d13bbdc0e962f9b250a64014a1cd42c2bf152805c894ad0e02243429b01d",
+        "coverage": {
+          "examined": 1,
+          "mode": "full",
+          "seed": null,
+          "selection": "text extraction from selected file",
+          "total": 1,
+          "unit": "files"
+        },
+        "inputs": [
+          "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        ],
+        "limitations": [],
+        "measurements": {
+          "character_count": 9950,
+          "sections": [
+            {
+              "reference": "line:1",
+              "text": "This sankarankutty_readme_20210610.txt file was generated on 20210601 by Aparna C Sankarankutty\nThis README.txt file was edited on 20210921 by Tina Kirkham\n\n------------------- GENERAL INFORMATION -------------------\n\n\n1. Title of Dataset\nDataset for: Etiology-Specific Remodeling in Ventricular Tissue of Heart Failure Patients and its Implications for Computational Modeling of Electrical Conduction\n\n2. Author Information\n\n  Principal Investigator Contact Information \n  \tName: Frank Sachse \n  \t\tInstitution: University of Utah\n  \t\tAddress: The Nora Eccles Harrison CVRTI 95 S 2000 E, Room 204A, Salt Lake City, UT 84112-5000\n  \t\tEmail: frank.sachse@utah.edu\n\n\n  Alternate Contact Information \n  \tName: Aparna C Sankarankutty \n  \t\tInstitution: University of Utah \n  \t\tAddress: The Nora Eccles Harrison CVRTI 95 S 2000 E, Room 205, Salt Lake City, UT 84112-5000\n  \t\tEmail: u1069052@utah.edu\n\nAuthors:\n\nName: Aparna C Sankarankutty \nInstitution: University of Utah \nAddress: The Nora Eccles Harrison CVRTI, 95 S 2000 E, Room 205, Salt Lake City, UT 84112-5000\nEmail: u1069052@utah.edu\nPHone: 801-587-9514\n\nName: Joachim Greiner\nInstitution: University Heart Center Freiburg\nAddress: Institute for Cardiovascular Medicine, Elsasser Strasse 2Q, 79110 Freiburg im Breisgau, Germany\nEmail: joachim.greiner@universitaets-herzzentrum.de\n\nName: Jean Bragard\nInstitution: University of Navarra\nAddress: Dept. of Physics and Applied Mathematics, School of Sciences, University of Navarra, \"Los Castanos\" Building, O-280, 31008 Pamplona (Spain)\nEmail: jbragard@unav.es\n\nName: Joseph R Visker\nInstitution: University of Utah\nAddress: The Nora Eccles Harrison CVRTI, 95 S 2000 E, Salt Lake City, UT 84112-5000\nEmail: joe.visker@utah.edu\n\nName: Thirupura S Shankar\nInstitution: University of Utah\nAddress: The Nora Eccles Harrison CVRTI, 95 S 2000 E, Salt Lake City, UT 84112-5000 \nEmail: thirupuras@u2m2.utah.edu\n\nName: Christos P Kyriakopoulos\nInstitution: University of Utah\nAddress: The Nora Eccles Harrison CVRTI, 95 S 2000 E, Salt Lake City, UT 84112-5000\nEmail: kyriakopoulos@utah.edu\n\nName: Stavros G Drakos\nInstitution: University of Utah\nAddress: The Nora Eccles Harrison CVRTI , 95 S 2000 E, Salt Lake City, UT 84112-5000\nEmail: stavros.drakos@hsc.utah.edu\n\nName: Frank B Sachse \nInstitution: University of Utah \nAddress: The Nora Eccles Harrison CVRTI, 95 S 2000 E, Room 204A, Salt Lake City, UT 84112-5000 \nEmail: frank.sachse@utah.edu \nPhone: 801-587-9514\n\n\n3. Date of data collection: \n20190101 to 20201130\n\n4. Geographic location of data collection: \nSalt Lake City, Utah\n\n5. Information about funding sources that supported the collection of the data:\nNational Institutes of Health Grant Number: R01 HL135077\nNora Eccles Treadwell Foundation 136 EAST SOUTH TEMPLE STE 2100 SALT LAKE CITY, UT 84111\n\n-------------------------- SHARING/ACCESS INFORMATION --------------------------\n\n\n1. Licenses/restrictions placed on the data: CC BY NC - Allows others to use and share your data\nnon-commercially and with attribution.\n\n2. Links to publications that cite or use the data:\nA Sankarankutty, J Greiner, J Bragard, JR Visker, TS Shankar, CP Kyriakopoulos, SG Drakos, FB Sachse, 2021. Etiology-Specific Remodeling in Ventricular Tissue of Heart Failure Patients and its Implications for Computational Modeling of Electrical Conduction, Frontiers in Physiology\n\n3. Links to other publicly accessible locations of the data:\nNone\n\n4. Links/relationships to ancillary data sets: \nN/A\n\n5. Was data derived from another source? If yes, list source(s):\nNo\n\n6. Recommended citation for the data:\nA Sankarankutty, J Greiner, J Bragard, JR Visker, TS Shankar, CP Kyriakopoulos, SG Drakos, FB Sachse, 2021. Data for: Etiology-Specific Remodeling in Ventricular Tissue of Heart Failure Patients and its Implications for Computational Modeling of Electrical Conduction. The Hive: University of Utah Research Data Repository. https://doi.org/10.7278/S50D-BPS8-R06S\n\n\n--------------------- DATA & FILE OVERVIEW ---------------------\n\n\n1. File List\n\n   A. Filename: Images.zip\n   Short description: Once unzipped, the folder Images contains raw images of human cardiac left ventricular tissue slice obtained from the confocal microscope. They follow the naming scheme of [Date of acquisition in YYMMDD]_[Imagesequence]_overview.lif\n\n   B. Folder name: ROIvalues.zip\n   Short description: Contains .txt files with coordinates of region of interest\n   to be extracted from raw images. They follow the naming scheme of [Date of acquisition in YYMMDD]_[Imagesequence]_overview.txt\n\n   C. Foldername: Masks.zip\n   Short description: Contains manual segmentation of non-myocyte regions    to be added to the thresholded WGA signal from raw images. They follow the naming scheme of [Date of acquisition in YYMMDD]_[Imagesequence]_overview.tiff\n   \n   D. Filename: orientationStack.txt \n   Short Description: Contains details to rotate the images to align the myocyte orientation of analysis region with coordinate system \n\n   E. Filename: fibrosisAnalysis.m\n   Short description: MATLAB file to analyze fibrosis and generate meshes\n\n2. Relationship between files:\n\nEach entry in the folder Images is associated with an entry in the folder ROI and a row in orientationStack.txt. The .txt files in ROI is the coordinates of the region to be extracted from raw images in Images. Only some entries have an associated file in the Masks folder. The associations are handled by the matlab script.\n\n3. Additional related data collected that was not included in the current data package:\n\nNone\n\n4. Are there multiple versions of the dataset? \nNo \nIf yes, list versions: \nName of file that was updated: \ni. Why was the file updated? \nii. When was the file updated? \nName of file that was updated:\ni. Why was the file updated? \nii. When was the file updated?\n\n-------------------------- METHODOLOGICAL INFORMATION --------------------------\n\n\n1. Description of methods used for collection/generation of data: \n\n(A more thorough methods can be found in the paper \"AC Sankarankutty, J Greiner, J Bragard, JR Visker, TS Shankar, CP Kyriakopoulos, SG Drakos, FB Sachse, 2021. Etiology-Specific Remodeling in Ventricular Tissue of Heart Failure Patients and its Implications for Computational Modeling of Electrical Conduction\") \n\nWe labelled left ventricular tissue slices from 16 HF patients and 5 donors for nuclei with DAPI, collagen deposits and myocyte membranes with WGA, myofibroblasts with alpha-SMA and fibroblasts with vimentin. We acquired 2D confocal microscopic images of these slices and analyzed a region of interest with area of approximately 1 mm^2 from these images. We quantified fibrosis and classified HF based on fibrosis. The composition and heterogeneity of fibrosis was quantified at a submicrometer resolution. Computational meshes were generated based on the analyzed images to perform simulation. Cardiac bidomain electrophysiological simulations were performed using the generated meshes to calculate conduction velocities and analyze propagation. The data submitted here is declassified to ensure that subjects cannot be identified. There is no age/gender/clinical ID etc. The submission only identifies whether the image in dataset is normal or heart disease.\n\n2. Methods for processing the data:\n\nRun the script fibrosisAnalysis.m  to extract the ROI from the raw images, process them, and generate a matlab struct combining fibrosis analysis. It will also generate the 2D meshes as .mat files necessary for simulations. Use a matlab script such as ci_loadLif.m [(c) Ron Hoebe, Cellular Imaging Core Facility, AMC UvA Amsterdam, The Netherlands] is to load lif files in matlab. \n\n3. Instrument- or software-specific information needed to interpret the data: \nFiji (https://imagej.net/software/fiji/) with BioFormats package or other software to load, view, or manipulate .lif image files. \nMATLAB v2018a or newer recommended.\n\n4. Standards and calibration information, if appropriate: None\n\n5. Environmental/experimental conditions: None\n\n6. Describe any quality-assurance procedures performed on the data: None\n\n7. People involved with sample collection, processing, analysis and/or submission:\n\nA Sankarankutty, FB Sachse\n\n----------------------------------------- \nDATA-SPECIFIC INFORMATION FOR: Images\n-----------------------------------------\n\n1. Number of variables: Each image has multiple channels. The channels of DAPI, WGA, alpha-SMA (if available) and vimetin (if available) are identified and processed in the script.\n\n2. Number of files: 21\n\n3. Variable List: N/A\n\n4. Missing data codes: N/A\n\n5. Specialized formats of other abbreviations used: \nThe images are microscope specific .lif files\n\n\n----------------------------------------- \nDATA-SPECIFIC INFORMATION FOR: ROIvalues\n-----------------------------------------\n1. Number of variables: \nEach.txt file has data of 4 rows and 2 columns. Each row has x coordinate in first column and y coordinate in second column. The 4 pairs of coordinate define the ROI.\n\n2. Number of files: 21\n\n3. Variable List: N/A\n\n4. Missing data codes: N/A\n\n5. Specialized formats of other abbreviations used: N/A\n\n----------------------------------------- \nDATA-SPECIFIC INFORMATION FOR: Masks\n-----------------------------------------\n1. Number of variables: \nEach file is a binary image of manually segmented non-myocyte regions.\n\n2. Number of files: 13\n\n3. Variable List: N/A\n\n4. Missing data codes: N/A\n\n5. Specialized formats of other abbreviations used: N/A\n\n----------------------------------------- \nDATA-SPECIFIC INFORMATION FOR: orientationStack.txt\n-----------------------------------------\n1. Number of variables: \nThe file has data of 21 rows and 2 columns. Each row corresponds to an image file. Column 1 is image name and column 2 is the angle needed for rotation.\n\n2. Number of files: 1\n\n3. Variable List: N/A\n\n4. Missing data codes: N/A\n\n5. Specialized formats of other abbreviations used: N/A\n\n\n"
+            }
+          ],
+          "word_count": 1366
+        },
+        "method": "document.extract",
+        "parameters": {
+          "derivative": "extracted_text"
+        },
+        "result_id": "result_372b3301c2a815ded12584adad2f91937b87d376d777352651d75ed8be52b94c",
+        "schema_version": "1.0",
+        "status": "complete"
+      },
+      {
+        "artifacts": [
+          {
+            "artifact_id": "result_37af56bab9eff58e5d91738445c4c58dd1cc251d9a14509baaadc9579535d3b1_0",
+            "media_type": "text/plain",
+            "relative_path": "results/result_37af56bab9eff58e5d91738445c4c58dd1cc251d9a14509baaadc9579535d3b1.txt"
+          },
+          {
+            "artifact_id": "result_37af56bab9eff58e5d91738445c4c58dd1cc251d9a14509baaadc9579535d3b1_1",
+            "media_type": "application/json",
+            "relative_path": "results/result_37af56bab9eff58e5d91738445c4c58dd1cc251d9a14509baaadc9579535d3b1.json"
+          }
+        ],
+        "component_id": "component_a7e8c0b67999063f6b9e61cef252b866c0ab29c4a29602dd5f16a39c5bfa7f67",
+        "coverage": {
+          "examined": 1,
+          "mode": "full",
+          "seed": null,
+          "selection": "text extraction from selected file",
+          "total": 1,
+          "unit": "files"
+        },
+        "inputs": [
+          "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        ],
+        "limitations": [],
+        "measurements": {
+          "character_count": 280,
+          "sections": [
+            {
+              "reference": "line:1",
+              "text": "filename\tangle\n200502_2\t56\n201125_1\t0\n191114_3\t112\n191125_1\t20\n191206_3\t35\n191007_2\t40\n191017_1\t125\n191017_5\t121\n191101_1\t20\n191107_2\t10\n200102_1\t72\n200214_1\t0\n200318_1\t96\n200318_2\t157\n190930_1\t0\n191211_3\t0\n191108_1\t90\n200106_2\t138\n190913_1\t0\n191007_1\t118\n191210_4\t32\n200219_1\t140"
+            }
+          ],
+          "word_count": 46
+        },
+        "method": "document.extract",
+        "parameters": {
+          "derivative": "extracted_text"
+        },
+        "result_id": "result_37af56bab9eff58e5d91738445c4c58dd1cc251d9a14509baaadc9579535d3b1",
+        "schema_version": "1.0",
+        "status": "complete"
+      }
+    ]
+  },
+  "model": "gpt-oss",
+  "phase": "semantics",
+  "request_number": 7,
+  "response": {
+    "components": [
+      {
+        "component_id": "component_a7e8c0b67999063f6b9e61cef252b866c0ab29c4a29602dd5f16a39c5bfa7f67",
+        "documented_claims": [
+          {
+            "quote": "filename\tangle",
+            "reference": "line:1",
+            "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+          },
+          {
+            "quote": "200502_2\t56",
+            "reference": "line:1",
+            "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+          }
+        ],
+        "hypotheses": [
+          "The file likely lists image filenames with their orientation angles."
+        ],
+        "measured_facts": [
+          {
+            "pointer": "/measurements/character_count",
+            "result_id": "result_37af56bab9eff58e5d91738445c4c58dd1cc251d9a14509baaadc9579535d3b1",
+            "value": 280
+          },
+          {
+            "pointer": "/measurements/word_count",
+            "result_id": "result_37af56bab9eff58e5d91738445c4c58dd1cc251d9a14509baaadc9579535d3b1",
+            "value": 46
+          }
+        ]
+      },
+      {
+        "component_id": "component_cb19d13bbdc0e962f9b250a64014a1cd42c2bf152805c894ad0e02243429b01d",
+        "documented_claims": [
+          {
+            "quote": "This sankarankutty_readme_20210610.txt file was generated on 20210601 by Aparna C Sankarankutty",
+            "reference": "line:1",
+            "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+          },
+          {
+            "quote": "This README.txt file was edited on 20210921 by Tina Kirkham",
+            "reference": "line:1",
+            "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+          }
+        ],
+        "hypotheses": [
+          "The document appears to be a README tracking file creation and edit history."
+        ],
+        "measured_facts": [
+          {
+            "pointer": "/measurements/character_count",
+            "result_id": "result_372b3301c2a815ded12584adad2f91937b87d376d777352651d75ed8be52b94c",
+            "value": 9950
+          },
+          {
+            "pointer": "/measurements/word_count",
+            "result_id": "result_372b3301c2a815ded12584adad2f91937b87d376d777352651d75ed8be52b94c",
+            "value": 1366
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "component_id": "component_803953c50d551c54a6e95f1e5d74adce00738b2bf698695e388d08378c2a1835",
+  "documented_claims": [
+    {
+      "quote": "4670\t4790",
+      "reference": "line:1",
+      "source_id": "source_e6f3eb780a891f878673494772fcf7fac6005e363a23c06d78a89287905bfca8"
+    },
+    {
+      "quote": "7318\t4790",
+      "reference": "line:1",
+      "source_id": "source_e6f3eb780a891f878673494772fcf7fac6005e363a23c06d78a89287905bfca8"
+    }
+  ],
+  "hypotheses": [
+    "Probably records paired numerical data, maybe ROI identifiers and associated values."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/character_count",
+      "result_id": "result_2a47db7dc642b18b32bbd758873865c65f33fbdc925eeb2538e0fea67741f613",
+      "value": 40
+    },
+    {
+      "pointer": "/measurements/word_count",
+      "result_id": "result_2a47db7dc642b18b32bbd758873865c65f33fbdc925eeb2538e0fea67741f613",
+      "value": 8
+    }
+  ]
+}

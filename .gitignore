@@ -219,3 +219,10 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 *.lif
+
+# filetypes
+*.pdf
+
+# Local project context
+/context.md
+

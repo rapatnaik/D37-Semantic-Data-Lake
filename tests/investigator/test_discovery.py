@@ -6,6 +6,8 @@ import unittest
 from unittest.mock import patch
 
 from agents.investigator import discover
+from agents.investigator.io import save_json
+from agents.investigator.replay import verify_sources
 from examples.investigator_starter import FIXTURE_ROOT, run_example
 
 
@@ -69,6 +71,30 @@ class DiscoveryTests(unittest.TestCase):
                 self.assertEqual(component.selector, {})
                 self.assertEqual(component.source_ids, [source.source_id])
             self.assertTrue(any('d.xlsx' in entry for entry in inventory.limitations))
+
+    def test_unsampled_images_are_never_opened_by_discovery_or_replay(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for index in range(20):
+                (root / f'tile_{index}.png').write_bytes(bytes([index, index]))
+            inventory = discover(root, image_sample_size=3)
+            ranked = sorted(inventory.sources, key=lambda source: source.source_id)
+            self.assertEqual(len(inventory.components), 3)
+            self.assertTrue(all(s.sha256 and not s.sampled_out for s in ranked[:3]))
+            self.assertTrue(all(s.sha256 is None and s.sampled_out for s in ranked[3:]))
+            analysis = root / 'analysis'
+            save_json(analysis / 'inventory.json', inventory.to_dict())
+
+            original = Path.open
+            omitted = {root / source.relative_path for source in ranked[3:]}
+
+            def open_sample_only(path, *args, **kwargs):
+                self.assertNotIn(path, omitted, f'Opened unsampled image {path}')
+                return original(path, *args, **kwargs)
+
+            with patch.object(Path, 'open', open_sample_only):
+                self.assertEqual(discover(root, image_sample_size=3), inventory)
+                self.assertEqual(verify_sources(analysis, dataset_root=root), inventory)
 
     def test_unreadable_file_retained(self):
         with tempfile.TemporaryDirectory() as folder:

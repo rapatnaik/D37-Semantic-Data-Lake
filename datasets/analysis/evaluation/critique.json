@@ -1,0 +1,12 @@
+{
+  "acceptable": false,
+  "concerns": [
+    "Component component_317e6332a4afb0de6ab8c193e18bdba50bef64a4d721f9588f5291e4325bcef7 (cleaned cardiovascular table): no documented claims about the purpose or provenance of the \"cholesterol_missing\" column; evidence of how missing values were handled is absent, raising uncertainty about data integrity.",
+    "Component component_01f856ffda8eeea7bb1f3623b511574c57f0c71a9b6c2c7ac22de53f5f6cf604 (original cardiovascular table): duplicated inspection result IDs (result_3b5b21b289dc9326873e3ee8301f93530eef104041a43ba74bd2014d5d2f1135 referenced but not present in metadata) cause a mismatch between reported measurements and available evidence.",
+    "Component component_258ba9b93d157a47e52dcaf8845bd0171e7f831b2bfc4bb7f63d571d2bb90ff0 (ROI text file): documented claims cite source source_36ab0357d9aa7815bd8b36f0d0494f55e28ad0fab8961344ecbf79ab00b9e3b2, which does not exist in the inventory, leaving the quoted numeric pairs unsupported.",
+    "Component component_b802268f3b59a5dd20b0a5d99adc9d716fbffcae3c32ee7ce1fa07f172d71e74 (MATLAB script): hypothesis about script content is unverified; no document.extract or other evidence exists to substantiate the claim, making the interpretation speculative.",
+    "All table components (component_317e6332a4afb0de6ab8c193e18bdba50bef64a4d721f9588f5291e4325bcef7, component_5718cff6eec08927de56fe5771724a24fe1910a140cf5f1f660623db4d2a5153, component_01f856ffda8eeea7bb1f3623b511574c57f0c71a9b6c2c7ac22de53f5f6cf604, component_d56a5b335ff271c185ad6fce634114f2c7628db9a18deaa65c02735e94da3a29): hypotheses describe dataset size and cleaning status but lack explicit documented claims linking to source documentation or transformation logs, so the stated conclusions are not fully grounded."
+  ],
+  "judgment": "The analysis provides basic measured facts and speculative hypotheses but lacks sufficient documented claims and evidential support for key aspects of the dataset.",
+  "label": "model judgment, not independent ground truth"
+}

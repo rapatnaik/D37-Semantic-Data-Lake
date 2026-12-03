@@ -1,0 +1,62 @@
+{
+  "column_count": 0,
+  "columns": {},
+  "dataset": "ventricular data/Masks/200318_2_Mask.tif",
+  "normalized_artifact_id": null,
+  "potential_keys": [],
+  "row_count": null,
+  "tool_result": {
+    "artifacts": [
+      {
+        "artifact_id": "result_cc448dd10b347c931a776b8be5a68763b57a8738d6b367922d3578acdda6c0c8_0",
+        "media_type": "application/json",
+        "relative_path": "results/result_cc448dd10b347c931a776b8be5a68763b57a8738d6b367922d3578acdda6c0c8.json"
+      }
+    ],
+    "component_id": "component_6addf729632c7cc87e77e434ec8c36015b1ac7727afc7d736fb704eaac4d4444",
+    "coverage": {
+      "examined": 1,
+      "mode": "full",
+      "seed": null,
+      "selection": "selected files; frame coverage reported separately",
+      "total": 1,
+      "unit": "files"
+    },
+    "inputs": [
+      "source_5d39f52966905dcdaf6deeb117b255d6127ff336181f4f6388bdcc78454d310e"
+    ],
+    "limitations": [],
+    "measurements": {
+      "channels": 1,
+      "frame_count": 1,
+      "frame_coverage": {
+        "examined": 1,
+        "total": 1
+      },
+      "frames": [
+        {
+          "dtype": "uint8",
+          "index": 0,
+          "max": 1,
+          "mean": 0.13355065706261926,
+          "min": 0,
+          "quantiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "height": 876,
+      "mode": "L",
+      "width": 4260
+    },
+    "method": "image.inspect",
+    "parameters": {},
+    "result_id": "result_cc448dd10b347c931a776b8be5a68763b57a8738d6b367922d3578acdda6c0c8",
+    "schema_version": "1.0",
+    "status": "complete"
+  }
+}

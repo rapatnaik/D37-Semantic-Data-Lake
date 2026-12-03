@@ -1,0 +1,19 @@
+{
+  "component_id": "component_bbb7d9a7c2b5bee8c1cfac675d3c28a3507cda0a5ec97f3de6f12f3c83b97bc1",
+  "documented_claims": [],
+  "hypotheses": [
+    "The text file probably summarizes ROI values for a single image."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/character_count",
+      "result_id": "result_97a572c25a688becd57946ec8196620b2c9ef7a1cc4399eeb1adc020a4995cea",
+      "value": 40
+    },
+    {
+      "pointer": "/measurements/word_count",
+      "result_id": "result_97a572c25a688becd57946ec8196620b2c9ef7a1cc4399eeb1adc020a4995cea",
+      "value": 8
+    }
+  ]
+}

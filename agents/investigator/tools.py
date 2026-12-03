@@ -7,10 +7,11 @@ from dataclasses import dataclass, field
 import json
 from pathlib import Path
 
+from .calibration import calibration, embedded_sizes
 from .contracts import ArtifactRef, Coverage, ToolResult
 from .io import contained, fingerprint, save_json, sha256
 
-VERSION = '1'
+VERSION = '2'
 TOOLS = frozenset({'table.inspect', 'table.sample', 'table.plot', 'table.write',
                    'table.transform', 'table.relationships', 'image.inspect',
                    'image.preview', 'image.summary', 'document.extract'})
@@ -43,6 +44,8 @@ def _plain(value):
         return [_plain(v) for v in value]
     if value is None or value is pd.NA or value is pd.NaT or (isinstance(value, float) and not np.isfinite(value)):
         return None
+    if isinstance(value, np.ndarray):
+        return _plain(value.tolist())
     if isinstance(value, np.generic):
         return _plain(value.item())
     if isinstance(value, (str, int, float, bool)):
@@ -79,10 +82,24 @@ def read_table(path, parameters=None):
         text = path.read_text(encoding='utf-8-sig')
         records = ([json.loads(line) for line in text.splitlines() if line.strip()]
                    if extension == '.jsonl' else json.loads(text))
+        if isinstance(records, dict) and records and all(isinstance(v, list) for v in records.values()):
+            records = [{'key': key, 'values': values} for key, values in records.items()]
         if not isinstance(records, list) or not all(isinstance(row, dict) for row in records):
             raise ValueError('Expected a list of record objects')
         return pd.DataFrame(records, dtype=object)
     raise NotImplementedError('Unsupported table format: ' + extension)
+
+
+def parquet_matches(frame, path, json_columns=()):
+    import pyarrow.parquet as pq
+    table = pq.read_table(path)
+    if table.column_names != list(frame.columns):
+        return False
+    rows = table.to_pylist()
+    for row in rows:
+        for column in json_columns:
+            row[column] = json.loads(row[column])
+    return _plain(frame.to_dict('records')) == _plain(rows)
 
 
 def profile_table(frame):
@@ -183,8 +200,10 @@ def run_tool(name, *, component, sources, parameters, context):
     if not sources or {s.source_id for s in sources} != set(component.source_ids):
         raise ValueError('Tool sources must match component sources')
     parameters = dict(parameters)
-    result_id = 'result_' + fingerprint([name, component.to_dict(),
-                    [s.sha256 for s in sources], parameters, VERSION])
+    recipe = [name, component.to_dict(), [s.sha256 for s in sources], parameters, VERSION]
+    if name.startswith('image.'):
+        recipe.append(context.evidence)
+    result_id = 'result_' + fingerprint(recipe)
     result = ToolResult(result_id, component.component_id, 'complete',
                         [s.source_id for s in sources], name, parameters,
                         Coverage('none', 'files', 0, len(sources), 'not yet examined'), {})
@@ -253,9 +272,18 @@ def run_tool(name, *, component, sources, parameters, context):
                     result.measurements['changes'] = changes
                 if name in {'table.transform', 'table.write'}:
                     normalized = artifact('cleaned/' + result_id + '.parquet', 'application/vnd.apache.parquet')
-                    frame.to_parquet(normalized, index=False)
-                    import pyarrow.parquet as pq
-                    if _plain(frame.to_dict('records')) != _plain(pq.read_table(normalized).to_pylist()):
+                    export = frame.copy(deep=False)
+                    json_columns = []
+                    for column in frame:
+                        keys = {frozenset(value) for value in frame[column] if isinstance(value, dict)}
+                        if len(keys) > 1:
+                            # Arrow structs fill absent keys with null. JSON retains the exact keys.
+                            export[column] = frame[column].map(lambda value: json.dumps(_plain(value), ensure_ascii=False))
+                            json_columns.append(column)
+                    if json_columns:
+                        result.measurements['json_encoded_columns'] = json_columns
+                    export.to_parquet(normalized, index=False)
+                    if not parquet_matches(frame, normalized, json_columns):
                         raise ValueError('Normalized output would change logical values')
                 result.measurements.update(profile_table(frame))
                 if path.suffix.lower() == '.xlsx':
@@ -284,17 +312,28 @@ def run_tool(name, *, component, sources, parameters, context):
                 raise NotImplementedError('No native microscopy decoding')
             images = []
             total_frames = examined = 0
-            for current in paths:
+            for current, source in zip(paths, sources):
                 with Image.open(current) as image:
                     frames = getattr(image, 'n_frames', 1)
                     total_frames += frames
                     info = {'width': image.width, 'height': image.height, 'channels': len(image.getbands()),
-                            'mode': image.mode, 'frame_count': frames, 'frames': []}
+                            'mode': image.mode, 'file_format': image.format, 'dimension_unit': 'px', 'frame_count': frames, 'frames': []}
+                    candidates = [(item['axis'], {'value': item['value'], 'source': item['source']})
+                                  for item in context.evidence.get(source.source_id, [])]
+                    seen_tags = set()
+                    description = getattr(image, 'tag_v2', {}).get(270)
+                    if isinstance(description, str) and description.strip() and '<OME' not in description:
+                        info['description'] = {'field': 'ImageDescription', 'text': description[:1000]}
                     max_frames = parameters.get('max_frames', 32)
                     if type(max_frames) is not int or not 1 <= max_frames <= 128:
                         raise ValueError('max_frames must be between 1 and 128')
                     for index in range(min(frames, max_frames)):
                         image.seek(index)
+                        for axis, item in embedded_sizes(image, source.source_id, index):
+                            signature = (axis, fingerprint(item['source']['fields']))
+                            if signature not in seen_tags:
+                                candidates.append((axis, item))
+                                seen_tags.add(signature)
                         if image.width * image.height > context.max_pixels:
                             result.limitations.append('Pixel bound exceeded; dimensions only.')
                             continue
@@ -313,6 +352,8 @@ def run_tool(name, *, component, sources, parameters, context):
                         preview = image.copy()
                         preview.thumbnail((512, 512))
                         preview.convert('RGB').save(artifact('plots/' + result_id + '_' + str(len(images)) + '.png', 'image/png'))
+                    info['calibration'] = calibration(candidates)
+                    info['calibration_frames_checked'] = min(frames, max_frames)
                     images.append(info)
             result.measurements = images[0] if len(images) == 1 else {'images': images, 'file_count': len(images)}
             result.measurements['frame_coverage'] = {'examined': examined, 'total': total_frames}
@@ -322,6 +363,7 @@ def run_tool(name, *, component, sources, parameters, context):
                 result.status = 'partial'
         else:
             sections = []
+            total = None
             suffix = ('.' + sources[0].format if sources[0].format in {'txt', 'md', 'pdf', 'docx'}
                       else path.suffix.lower())
             if suffix in {'.txt', '.md'}:
@@ -333,8 +375,15 @@ def run_tool(name, *, component, sources, parameters, context):
                 limit = parameters.get('max_pages', 200)
                 if type(limit) is not int or not 1 <= limit <= 1000:
                     raise ValueError('Invalid page limit')
-                for index, page in enumerate(reader.pages[:limit]):
-                    sections.append({'reference': f'page:{index + 1}', 'text': page.extract_text() or ''})
+                total = len(reader.pages)
+                for index in range(min(total, limit)):
+                    reference = f'page:{index + 1}'
+                    try:
+                        page_text = reader.pages[index].extract_text() or ''
+                    except Exception as error:
+                        result.limitations.append(f'{reference} extraction failed ({type(error).__name__}).')
+                        page_text = ''
+                    sections.append({'reference': reference, 'text': page_text})
                 if len(reader.pages) > limit:
                     result.limitations.append('Page limit reached.')
                 if any(not section['text'].strip() for section in sections):
@@ -355,15 +404,23 @@ def run_tool(name, *, component, sources, parameters, context):
                     result.limitations.append('DOCX drawings, headers or footers were omitted.')
             else:
                 raise NotImplementedError('Unsupported document format')
-            text = '\n'.join(section['text'] for section in sections)
-            result.measurements = {'sections': sections, 'character_count': len(text), 'word_count': len(text.split())}
+            readable = [section for section in sections if section['text'].strip()]
+            text = '\n'.join(section['text'] for section in readable)
+            total = len(sections) if total is None else total
+            result.measurements = {'sections': sections, 'character_count': len(text), 'word_count': len(text.split()),
+                'extraction_coverage': {'unit': 'pages' if suffix == '.pdf' else 'sections',
+                    'attempted': len(sections), 'total': total,
+                    'readable_references': [section['reference'] for section in readable]}}
+            if not readable:
+                result.limitations.append('No readable text was extracted.')
             result.parameters['derivative'] = 'extracted_text'
             artifact('results/' + result_id + '.txt', 'text/plain').write_text(text, encoding='utf-8')
             result.coverage = Coverage('full', 'files', 1, 1, 'text extraction from selected file')
             if suffix == '.pdf':
-                total = len(reader.pages)
-                result.coverage = Coverage('full' if len(sections) == total else 'sample', 'pages',
-                                          len(sections), total, 'page text extraction; no OCR')
+                mode = 'none' if not readable else 'full' if len(readable) == total else 'sample'
+                result.coverage = Coverage(mode, 'pages', len(readable), total, 'pages yielding readable text; no OCR')
+            elif not readable:
+                result.coverage = Coverage('none', 'files', 0, 1, 'no readable text')
             if result.limitations:
                 result.status = 'partial'
         result.measurements = _plain(result.measurements)

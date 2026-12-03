@@ -1,0 +1,24 @@
+{
+  "component_id": "component_5718cff6eec08927de56fe5771724a24fe1910a140cf5f1f660623db4d2a5153",
+  "documented_claims": [],
+  "hypotheses": [
+    "A smaller heart\u2011disease table containing 297 patient entries."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/row_count",
+      "result_id": "result_8423d42ef2d24b9f300ca71e056e6ae373c987c872e5c5fc8bc7e1735f00336a",
+      "value": 297
+    },
+    {
+      "pointer": "/measurements/duplicate_row_count",
+      "result_id": "result_8423d42ef2d24b9f300ca71e056e6ae373c987c872e5c5fc8bc7e1735f00336a",
+      "value": 0
+    },
+    {
+      "pointer": "/measurements/columns/patient_id/null_count",
+      "result_id": "result_8423d42ef2d24b9f300ca71e056e6ae373c987c872e5c5fc8bc7e1735f00336a",
+      "value": 0
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "component_id": "component_10b2e185b82e140f2f289cb4b413010630b9b565354f8ec141196f580d08057a",
+  "documented_claims": [
+    {
+      "quote": "4499\t2952",
+      "reference": "line:1",
+      "source_id": "source_53e6dca07843a42f70c4aacc3329d748d4119cee953efc7037b7dc48405f9310"
+    },
+    {
+      "quote": "7937\t2952",
+      "reference": "line:1",
+      "source_id": "source_53e6dca07843a42f70c4aacc3329d748d4119cee953efc7037b7dc48405f9310"
+    }
+  ],
+  "hypotheses": [
+    "Likely contains two columns of numbers, possibly coordinates or measurement pairs."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/character_count",
+      "result_id": "result_135048b98ff2fb967727b47238ac812a7a6c15a873ece96df89afb10c91f8e5c",
+      "value": 40
+    },
+    {
+      "pointer": "/measurements/word_count",
+      "result_id": "result_135048b98ff2fb967727b47238ac812a7a6c15a873ece96df89afb10c91f8e5c",
+      "value": 8
+    }
+  ]
+}

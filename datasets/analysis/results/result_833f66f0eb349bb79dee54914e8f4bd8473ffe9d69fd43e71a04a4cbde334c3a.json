@@ -1,0 +1,10 @@
+{
+  "character_count": 40,
+  "sections": [
+    {
+      "reference": "line:1",
+      "text": "1000\t4376\n3640\t4376\n3640\t7016\n1000\t7016\n"
+    }
+  ],
+  "word_count": 8
+}

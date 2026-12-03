@@ -70,6 +70,12 @@ judgment, not independent ground truth.
 
 ## Pipeline and artifacts
 
+Before discovery, the agent searches the selected dataset directory and its
+subdirectories for `.zip` files. It extracts each archive into a sibling
+`<archive-stem>.extracted/` folder and inventories the extracted files. Original
+archives are kept and unchanged archives reuse their extracted folders. If a ZIP
+changes, move its existing extracted folder aside before running again.
+
 Discovery and initial measurements precede model-selected tools/generated Python,
 final profiles and semantics, artifact generation, Docker reproduction, read-only
 deterministic evaluation, and a fresh-context NRP critique. Failed evaluation
@@ -81,6 +87,7 @@ analysis/
   notebook.py                  # executable marimo replay without model calls
   report.md                    # measurements, recommendations and evaluation
   manifest.json, inventory.json
+  content.json                 # group summaries with excerpts and source citations
   cleaned/                     # normalized Parquet derivatives
   metadata/                    # profiles with table compatibility wrapper
   semantics/                   # exact measured values, quoted claims, hypotheses
@@ -136,6 +143,36 @@ Bounds and omitted content appear in coverage/status. No OCR or native microscop
 decoding is supported. PDF reading-order uncertainty, empty/image-only pages,
 page limits, and omitted DOCX drawings/headers are reported.
 
+D37 measures up to 12 images per folder, including images directly in the
+dataset root. `--image-sample-size N` changes that limit. Selection ranks the
+SHA-256 IDs derived from relative paths and is repeatable for the same paths.
+Images with recognized filename extensions outside the sample are inventoried
+by name, size, and timestamp without opening them. Replay checks their recorded
+size and timestamp. Sampled images are content-hashed and replayed.
+
+The image group profile and report list the sample size, mean file size,
+mean width and height, and channel counts observed among successfully measured
+files. File-level measurements and calibration cover the selected images.
+Image widths and heights use pixels. Horizontal and vertical calibration are
+reported independently in µm/px with all readings and their sources, including
+conflicts. D37 reads ImageJ TIFF calibration tags and physical sizes from
+unambiguous single-series OME-TIFF metadata. For documentation, a line in an
+extractable file can identify an image using its path relative to the document
+folder or dataset root. For example:
+
+```text
+Masks/sample.tif: X=0.5 µm/px, Y=0.25 µm/px
+```
+
+An undocumented axis is unknown. Generic DPI gives print or display density.
+
+Document counts measure the saved extracted text. PDF coverage lists which
+pages yielded text. Each document group supplies up to three example files,
+with up to three disjoint excerpts spanning the beginning, middle, and end
+of each file's extracted text. The group profile records the excerpt's file,
+location, and exact character range. Image summaries cite inventory paths,
+embedded descriptions, or passages in associated documents.
+
 ## Cleaning and generated code
 
 Conversions must preserve values and significant string representations.
@@ -167,7 +204,10 @@ retain the full evidence. Investigation omits duplicate successful table exports
 hashes/timestamps, value frequencies, row samples, numeric parse distributions,
 and per-frame statistics. It retains component coverage, reader limitations,
 table shapes/types/missingness, image dimensions, and short document excerpts.
-All inventory components remain represented. The semantic phase receives up to
+Semantics interprets image and document groups once each and processes up to 8 components per request and runs two requests in
+parallel by default. Use `--model-concurrency 1` for sequential calls. Each batch uses the same
+run-wide time and request budgets, and a transient failure retries the affected
+batch. The saved semantics cover every measured component. Each batch receives up to
 three distinct exact facts per component and two short exact quotes per document
 instead of another copy of every profile. Critique receives evaluation totals
 and every failed check rather than repeated successful artifact checks.

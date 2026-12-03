@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D37 semantic data lake architecture</title><style>
+*{box-sizing:border-box}body{margin:0;background:white;color:#222a3f;font-family:Arial,sans-serif}main{min-height:100vh;display:grid;align-items:center;padding:20px;overflow-x:auto}svg{display:block;width:100%;min-width:1000px;max-width:1500px;margin:auto}
+text{font:16px Arial,sans-serif;fill:#222a3f;text-anchor:middle}.heading{font-size:17px;font-weight:700;text-decoration:underline}.group{fill:white;stroke:#cbd7e6;stroke-width:1.5}.endpoint rect{fill:#222a3f}.endpoint text{fill:white}.evidence rect,.model rect{fill:white;stroke:#566885;stroke-width:1.5}.model rect{fill:#cbd7e6}.link{fill:none;stroke:#495c71;stroke-width:2;stroke-linejoin:round}
+@media print{main{min-height:auto;padding:0}svg{min-width:0}}
+.planned{fill:#f8fafc;stroke:#566885;stroke-width:1.5;stroke-dasharray:7 5}.stage{font-size:20px;text-anchor:start}.note{text-anchor:start}.planned-node rect{fill:white;stroke:#566885}.planned-node text{font-size:15px}.planned-node .heading{font-size:17px}
+</style></head><body><main><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 690" role="img" aria-labelledby="name desc">
+<title id="name">D37 semantic data lake architecture</title>
+<desc id="desc">Discovery dispatches table, document, and image profiling. Tables feed code reconciliation and Qwen table interpretation. Documents also feed reconciliation. Images feed Qwen TIFF interpretation. All three semantic outputs flow to publication. Quarter two is yet to be implemented. Published profiles feed a semantic catalog. A user question leads to a query and an answer with source citations.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6.5" refY="3.5" orient="auto"><path fill="#495C71" d="M0 0 L7 3.5 L0 7 Z"/></marker></defs>
+<rect class="group" x="275" y="12" width="280" height="430" rx="9"/><text class="heading" x="415.0" y="44">Profile source data</text>
+<rect class="group" x="625" y="12" width="300" height="430" rx="9"/><text class="heading" x="775.0" y="44">Build semantic profiles</text>
+<path class="link" d="M225 230 H248 V117 H294" marker-end="url(#arrow)"/>
+<path class="link" d="M225 230 H294" marker-end="url(#arrow)"/>
+<path class="link" d="M225 230 H248 V343 H294" marker-end="url(#arrow)"/>
+<path class="link" d="M536 117 H644" marker-end="url(#arrow)"/>
+<path class="link" d="M536 117 H578 V203 H644" marker-end="url(#arrow)"/>
+<path class="link" d="M536 230 H644" marker-end="url(#arrow)"/>
+<path class="link" d="M536 343 H644" marker-end="url(#arrow)"/>
+<path class="link" d="M906 117 H950 V207 H990" marker-end="url(#arrow)"/>
+<path class="link" d="M906 230 H990" marker-end="url(#arrow)"/>
+<path class="link" d="M906 343 H950 V253 H990" marker-end="url(#arrow)"/>
+<g class="endpoint"><rect x="5" y="186" width="220" height="88" rx="7"/><text class="heading" x="115.0" y="213.0">Discover &amp; schedule</text>
+<text x="115.0" y="235.0">Inventory files and dispatch</text>
+<text x="115.0" y="257.0">parallel profiling jobs</text>
+</g>
+<g class="evidence"><rect x="294" y="73" width="242" height="88" rx="7"/><text class="heading" x="415.0" y="100.0">Tables</text>
+<text x="415.0" y="122.0">Column types, missingness,</text>
+<text x="415.0" y="144.0">and value frequencies</text>
+</g>
+<g class="evidence"><rect x="294" y="186" width="242" height="88" rx="7"/><text class="heading" x="415.0" y="213.0">Documents</text>
+<text x="415.0" y="235.0">Dictionary definitions</text>
+<text x="415.0" y="257.0">and source citations</text>
+</g>
+<g class="evidence"><rect x="294" y="299" width="242" height="88" rx="7"/><text class="heading" x="415.0" y="326.0">Images</text>
+<text x="415.0" y="348.0">Image properties</text>
+<text x="415.0" y="370.0">and TIFF previews</text>
+</g>
+<g class="model"><rect x="644" y="73" width="262" height="88" rx="7"/><text class="heading" x="775.0" y="111.0">Qwen · tables</text>
+<text x="775.0" y="133.0">Interpret column metadata</text>
+</g>
+<g class="evidence"><rect x="644" y="186" width="262" height="88" rx="7"/><text class="heading" x="775.0" y="213.0">Reconcile coded values</text>
+<text x="775.0" y="235.0">Match codes to cited definitions</text>
+<text x="775.0" y="257.0">and flag conflicts or gaps</text>
+</g>
+<g class="model"><rect x="644" y="299" width="262" height="88" rx="7"/><text class="heading" x="775.0" y="326.0">Qwen · TIFFs</text>
+<text x="775.0" y="348.0">Interpret first-frame PNGs</text>
+<text x="775.0" y="370.0">with image metadata</text>
+</g>
+<g class="endpoint"><rect x="990" y="186" width="225" height="88" rx="7"/><text class="heading" x="1102.5" y="213.0">Publish results</text>
+<text x="1102.5" y="235.0">Versioned semantic JSON,</text>
+<text x="1102.5" y="257.0">report, and marimo notebook</text>
+</g>
+<rect class="planned" x="5" y="475" width="1210" height="200" rx="10"/>
+<text class="heading stage" x="25" y="514">Quarter 2 · Yet to be implemented</text>
+<path class="link" d="M1102 274 V454 H420 V540 H180 V556" marker-end="url(#arrow)"/>
+<text class="note" x="985" y="443">Published profiles</text>
+<path class="link" d="M335 603 H453" marker-end="url(#arrow)"/>
+<path class="link" d="M767 603 H885" marker-end="url(#arrow)"/>
+<g class="planned-node"><rect x="25" y="556" width="310" height="92" rx="7"/>
+<text class="heading" x="180" y="591">Build a semantic catalog</text>
+<text x="180" y="619">Group related sources and concepts.</text></g>
+<g class="planned-node"><rect x="453" y="556" width="314" height="92" rx="7"/>
+<text class="heading" x="610" y="591">Query the data</text>
+<text x="610" y="619">Turn a user’s question into a query and run it.</text></g>
+<g class="planned-node"><rect x="885" y="556" width="310" height="92" rx="7"/>
+<text class="heading" x="1040" y="591">Answer with evidence</text>
+<text x="1040" y="619">Explain the result and cite its sources.</text></g>
+</svg></main></body></html>

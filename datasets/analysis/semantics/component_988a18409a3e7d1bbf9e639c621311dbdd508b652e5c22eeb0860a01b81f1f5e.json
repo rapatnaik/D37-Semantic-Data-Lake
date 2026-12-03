@@ -1,0 +1,19 @@
+{
+  "component_id": "component_988a18409a3e7d1bbf9e639c621311dbdd508b652e5c22eeb0860a01b81f1f5e",
+  "documented_claims": [],
+  "hypotheses": [
+    "The brief text likely contains a short summary or label related to the ventricular ROI overview."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/character_count",
+      "result_id": "result_68b1125b3c37398cc4e5098163b94fbd60e058cbff42234ba2d6abe04eb9f2ca",
+      "value": 40
+    },
+    {
+      "pointer": "/measurements/word_count",
+      "result_id": "result_68b1125b3c37398cc4e5098163b94fbd60e058cbff42234ba2d6abe04eb9f2ca",
+      "value": 8
+    }
+  ]
+}

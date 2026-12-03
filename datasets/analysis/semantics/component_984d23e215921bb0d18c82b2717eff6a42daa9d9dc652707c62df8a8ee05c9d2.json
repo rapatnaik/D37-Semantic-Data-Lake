@@ -1,0 +1,24 @@
+{
+  "component_id": "component_984d23e215921bb0d18c82b2717eff6a42daa9d9dc652707c62df8a8ee05c9d2",
+  "documented_claims": [],
+  "hypotheses": [
+    "A square mask likely representing a cross\u2011section of ventricular tissue from 191210."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/width",
+      "result_id": "result_0a40aa510dc1cf7f90ac2d05cf45cb441118472787840187bcec5df81f5e9493",
+      "value": 2640
+    },
+    {
+      "pointer": "/measurements/height",
+      "result_id": "result_0a40aa510dc1cf7f90ac2d05cf45cb441118472787840187bcec5df81f5e9493",
+      "value": 2640
+    },
+    {
+      "pointer": "/measurements/channels",
+      "result_id": "result_0a40aa510dc1cf7f90ac2d05cf45cb441118472787840187bcec5df81f5e9493",
+      "value": 1
+    }
+  ]
+}

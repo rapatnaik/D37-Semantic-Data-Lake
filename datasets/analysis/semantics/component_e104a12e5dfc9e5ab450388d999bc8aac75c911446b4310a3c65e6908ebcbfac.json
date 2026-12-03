@@ -1,0 +1,24 @@
+{
+  "component_id": "component_e104a12e5dfc9e5ab450388d999bc8aac75c911446b4310a3c65e6908ebcbfac",
+  "documented_claims": [],
+  "hypotheses": [
+    "The image likely shows a high\u2011resolution mask of ventricular tissue, given its tall aspect ratio."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/width",
+      "result_id": "result_824688262b2e8c2600c0cdbc838906381ee428b89fe29351551fa4e95875bad4",
+      "value": 1321
+    },
+    {
+      "pointer": "/measurements/height",
+      "result_id": "result_824688262b2e8c2600c0cdbc838906381ee428b89fe29351551fa4e95875bad4",
+      "value": 4882
+    },
+    {
+      "pointer": "/measurements/channels",
+      "result_id": "result_824688262b2e8c2600c0cdbc838906381ee428b89fe29351551fa4e95875bad4",
+      "value": 1
+    }
+  ]
+}

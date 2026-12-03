@@ -1,0 +1,52 @@
+{
+  "column_count": 0,
+  "columns": {},
+  "dataset": "ventricular data/ROIvalues/191107_2_overview.txt",
+  "normalized_artifact_id": null,
+  "potential_keys": [],
+  "row_count": null,
+  "tool_result": {
+    "artifacts": [
+      {
+        "artifact_id": "result_68b1125b3c37398cc4e5098163b94fbd60e058cbff42234ba2d6abe04eb9f2ca_0",
+        "media_type": "text/plain",
+        "relative_path": "results/result_68b1125b3c37398cc4e5098163b94fbd60e058cbff42234ba2d6abe04eb9f2ca.txt"
+      },
+      {
+        "artifact_id": "result_68b1125b3c37398cc4e5098163b94fbd60e058cbff42234ba2d6abe04eb9f2ca_1",
+        "media_type": "application/json",
+        "relative_path": "results/result_68b1125b3c37398cc4e5098163b94fbd60e058cbff42234ba2d6abe04eb9f2ca.json"
+      }
+    ],
+    "component_id": "component_988a18409a3e7d1bbf9e639c621311dbdd508b652e5c22eeb0860a01b81f1f5e",
+    "coverage": {
+      "examined": 1,
+      "mode": "full",
+      "seed": null,
+      "selection": "text extraction from selected file",
+      "total": 1,
+      "unit": "files"
+    },
+    "inputs": [
+      "source_a7ef31082ac8ec4e938787618efab1f7c337c3777149d0f1fa7c831d34b9a929"
+    ],
+    "limitations": [],
+    "measurements": {
+      "character_count": 40,
+      "sections": [
+        {
+          "reference": "line:1",
+          "text": "6933\t4640\n9264\t4640\n9264\t6576\n6933\t6576\n"
+        }
+      ],
+      "word_count": 8
+    },
+    "method": "document.extract",
+    "parameters": {
+      "derivative": "extracted_text"
+    },
+    "result_id": "result_68b1125b3c37398cc4e5098163b94fbd60e058cbff42234ba2d6abe04eb9f2ca",
+    "schema_version": "1.0",
+    "status": "complete"
+  }
+}

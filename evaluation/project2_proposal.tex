@@ -1,0 +1,64 @@
+% !TEX TS-program = xelatex
+% !BIB TS-program = bibtex
+\documentclass[12pt,letterpaper]{article}
+\IfFileExists{style/dsc180reportstyle.sty}
+  {\usepackage{style/dsc180reportstyle}}
+  {\usepackage[margin=1in]{geometry}
+   \usepackage{url}
+   \newcommand{\maketoc}{\tableofcontents}}
+
+\title{Project 2 Proposal\\D37 Semantic Data Lake}
+\author{D37 Capstone Team}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{center}
+Code: \url{https://github.com/rapatnaik/D37-Semantic-Data-Lake}
+\end{center}
+\maketoc
+\clearpage
+
+\section{Problem Context and Motivation}
+\textit{Deepal \hfill Target length: half a page}
+\begin{itemize}
+  \item Open with a researcher trying to answer a question using two unfamiliar datasets. What would they have to look up before comparing the records?
+  \item Explain in everyday language how the proposed system would help that researcher find relevant data and check the evidence behind an answer.
+  \item Explain why the problem warrants ten weeks of work. Identify what the team established in the first quarter and what a researcher should be able to do by the end of winter.
+\end{itemize}
+
+\section{Technical Problem Statement and Prior Work}
+\textit{Jacob, Victor, and Manasa \hfill Target length: two pages total}
+
+\subsection{Research question and formal definition}
+\begin{itemize}
+  \item State one question the team can answer during winter quarter. Specify the data and documentation available to the agent, the decisions it must make, and the evidence required to support each decision.
+  \item Jacob's suggested starting point: for two fields $a,b$ and available evidence $E$, define $f(a,b,E)=(r,c,S)$. Here $r$ records whether the fields measure the same concept (yes, no, or unresolved), $c$ records differences in units or coding, and $S$ identifies the supporting sources.
+\end{itemize}
+
+\subsection{Prior methods and the remaining gap}
+\begin{itemize}
+  \item Compare the closest published approaches by their inputs, decisions, and evaluation tasks. Starting points include SANTOS for relationship-based table discovery and ReAct for agents that gather evidence through successive actions.
+  \item State which part of the research question each method addresses and which part still needs testing. Explain how that gap affects the proposed catalog.
+\end{itemize}
+
+\subsection{Proposed method and test of success}
+\begin{itemize}
+  \item Trace one decision from a dataset profile into the catalog. What prompts the agent to consult a dictionary or inspect observed values? When should it record an unresolved interpretation?
+  \item Use the first-quarter result as a baseline: exact-name matching found 3 of 14 reference pairs. The missed pair \texttt{thalach} and \texttt{maxheartrate} illustrates the cost of relying on names. The extra code in one dataset's \texttt{slope} field illustrates why matching names still require inspection.
+  \item Outline a comparison of exact-name matching, a single model call, and the investigating agent on the same labeled pairs. Include plausible nonmatches. Define how reviewers will score match precision, recall, unresolved cases, and whether cited sources support the decisions.
+\end{itemize}
+
+\section{Primary Output and Evaluation of Generated Results}
+\textit{Vaidehi and Rakshan \hfill Target length: one page}
+\begin{itemize}
+  \item Name the primary deliverable and its format. Describe one interaction from the user's question through the result they can inspect.
+  \item Identify what the system generates, such as catalog entries, proposed relationships, or answers with source citations. Walk through one example and show where uncertainty appears.
+  \item Explain how the team will analyze these outputs and communicate the findings. Specify the reference material, who reviews discrepancies, and how readers will see both aggregate results and an illustrative error.
+\end{itemize}
+
+% Enable the course template's bibliography when the team adds its references.
+% \makereference
+% \bibliography{reference}
+% \bibliographystyle{style/dsc180bibstyle}
+\end{document}

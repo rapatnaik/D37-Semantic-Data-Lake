@@ -1,0 +1,30 @@
+{
+  "component_id": "component_0d9e452e7c00515cab3cd58f036028d04bfc75eba12be86e1759660744d18d69",
+  "documented_claims": [
+    {
+      "quote": "7528\t9165",
+      "reference": "line:1",
+      "source_id": "source_dff941397fa92e99adafb6b638b330fe8c62f1ba108f58e7d0620b0255bb8001"
+    },
+    {
+      "quote": "10180\t9165",
+      "reference": "line:1",
+      "source_id": "source_dff941397fa92e99adafb6b638b330fe8c62f1ba108f58e7d0620b0255bb8001"
+    }
+  ],
+  "hypotheses": [
+    "Appears to list two numeric columns, likely measurement pairs for a dataset."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/character_count",
+      "result_id": "result_7c2ea94056a6c77cbfd17c11151fde5de482f66392fd0c6c167880184692e266",
+      "value": 44
+    },
+    {
+      "pointer": "/measurements/word_count",
+      "result_id": "result_7c2ea94056a6c77cbfd17c11151fde5de482f66392fd0c6c167880184692e266",
+      "value": 8
+    }
+  ]
+}

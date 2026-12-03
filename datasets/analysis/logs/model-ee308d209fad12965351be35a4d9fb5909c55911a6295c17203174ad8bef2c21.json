@@ -1,0 +1,1527 @@
+{
+  "context": {
+    "evidence_catalog": {
+      "documented_claims": [
+        {
+          "quote": "4499\t2952",
+          "reference": "line:1",
+          "source_id": "source_53e6dca07843a42f70c4aacc3329d748d4119cee953efc7037b7dc48405f9310"
+        },
+        {
+          "quote": "7937\t2952",
+          "reference": "line:1",
+          "source_id": "source_53e6dca07843a42f70c4aacc3329d748d4119cee953efc7037b7dc48405f9310"
+        },
+        {
+          "quote": "7937\t5068",
+          "reference": "line:1",
+          "source_id": "source_53e6dca07843a42f70c4aacc3329d748d4119cee953efc7037b7dc48405f9310"
+        },
+        {
+          "quote": "4499\t5068",
+          "reference": "line:1",
+          "source_id": "source_53e6dca07843a42f70c4aacc3329d748d4119cee953efc7037b7dc48405f9310"
+        },
+        {
+          "quote": "816\t2514",
+          "reference": "line:1",
+          "source_id": "source_e70df17e27d5cbd4bc1b9e2dd99fe408985ce31827180daaf044599ae02c9dee"
+        },
+        {
+          "quote": "3984\t2514",
+          "reference": "line:1",
+          "source_id": "source_e70df17e27d5cbd4bc1b9e2dd99fe408985ce31827180daaf044599ae02c9dee"
+        },
+        {
+          "quote": "3984\t4626",
+          "reference": "line:1",
+          "source_id": "source_e70df17e27d5cbd4bc1b9e2dd99fe408985ce31827180daaf044599ae02c9dee"
+        },
+        {
+          "quote": "816\t4626",
+          "reference": "line:1",
+          "source_id": "source_e70df17e27d5cbd4bc1b9e2dd99fe408985ce31827180daaf044599ae02c9dee"
+        },
+        {
+          "quote": "5098\t2224",
+          "reference": "line:1",
+          "source_id": "source_ebae34d349a4401e11ed61b30e9188df449884b0a30be716515f9481cb56a860"
+        },
+        {
+          "quote": "8532\t2224",
+          "reference": "line:1",
+          "source_id": "source_ebae34d349a4401e11ed61b30e9188df449884b0a30be716515f9481cb56a860"
+        },
+        {
+          "quote": "8532\t4204",
+          "reference": "line:1",
+          "source_id": "source_ebae34d349a4401e11ed61b30e9188df449884b0a30be716515f9481cb56a860"
+        },
+        {
+          "quote": "5098\t4204",
+          "reference": "line:1",
+          "source_id": "source_ebae34d349a4401e11ed61b30e9188df449884b0a30be716515f9481cb56a860"
+        },
+        {
+          "quote": "3126\t4006",
+          "reference": "line:1",
+          "source_id": "source_b7e8ef677d18ee47c621b68b608cf721616350f27f19ccb84a797b4d5215cffe"
+        },
+        {
+          "quote": "5774\t4006",
+          "reference": "line:1",
+          "source_id": "source_b7e8ef677d18ee47c621b68b608cf721616350f27f19ccb84a797b4d5215cffe"
+        },
+        {
+          "quote": "5774\t6654",
+          "reference": "line:1",
+          "source_id": "source_b7e8ef677d18ee47c621b68b608cf721616350f27f19ccb84a797b4d5215cffe"
+        },
+        {
+          "quote": "3126\t6654",
+          "reference": "line:1",
+          "source_id": "source_b7e8ef677d18ee47c621b68b608cf721616350f27f19ccb84a797b4d5215cffe"
+        },
+        {
+          "quote": "4670\t4790",
+          "reference": "line:1",
+          "source_id": "source_e6f3eb780a891f878673494772fcf7fac6005e363a23c06d78a89287905bfca8"
+        },
+        {
+          "quote": "7318\t4790",
+          "reference": "line:1",
+          "source_id": "source_e6f3eb780a891f878673494772fcf7fac6005e363a23c06d78a89287905bfca8"
+        },
+        {
+          "quote": "7318\t7430",
+          "reference": "line:1",
+          "source_id": "source_e6f3eb780a891f878673494772fcf7fac6005e363a23c06d78a89287905bfca8"
+        },
+        {
+          "quote": "4670\t7430",
+          "reference": "line:1",
+          "source_id": "source_e6f3eb780a891f878673494772fcf7fac6005e363a23c06d78a89287905bfca8"
+        },
+        {
+          "quote": "1164\t5084",
+          "reference": "line:1",
+          "source_id": "source_f9bdedaaa0d71b767dba727d7b4eaf4681d7eb2d945dee590e6eaf52244e6704"
+        },
+        {
+          "quote": "5792\t5084",
+          "reference": "line:1",
+          "source_id": "source_f9bdedaaa0d71b767dba727d7b4eaf4681d7eb2d945dee590e6eaf52244e6704"
+        },
+        {
+          "quote": "5792\t6667",
+          "reference": "line:1",
+          "source_id": "source_f9bdedaaa0d71b767dba727d7b4eaf4681d7eb2d945dee590e6eaf52244e6704"
+        },
+        {
+          "quote": "1164\t6667",
+          "reference": "line:1",
+          "source_id": "source_f9bdedaaa0d71b767dba727d7b4eaf4681d7eb2d945dee590e6eaf52244e6704"
+        },
+        {
+          "quote": "9518\t4422",
+          "reference": "line:1",
+          "source_id": "source_1dc9fd8361e42397c75211594f96889b90a34c31178a607407d1edce78dbaa2e"
+        },
+        {
+          "quote": "12158\t4422",
+          "reference": "line:1",
+          "source_id": "source_1dc9fd8361e42397c75211594f96889b90a34c31178a607407d1edce78dbaa2e"
+        },
+        {
+          "quote": "12158\t7062",
+          "reference": "line:1",
+          "source_id": "source_1dc9fd8361e42397c75211594f96889b90a34c31178a607407d1edce78dbaa2e"
+        },
+        {
+          "quote": "9518\t7062",
+          "reference": "line:1",
+          "source_id": "source_1dc9fd8361e42397c75211594f96889b90a34c31178a607407d1edce78dbaa2e"
+        },
+        {
+          "quote": "This sankarankutty_readme_20210610.txt file was generated on 20210601 by Aparna C Sankarankutty",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "This README.txt file was edited on 20210921 by Tina Kirkham",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "------------------- GENERAL INFORMATION -------------------",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "1. Title of Dataset",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "Dataset for: Etiology-Specific Remodeling in Ventricular Tissue of Heart Failure Patients and its Implications for Computational Modeling of Electrical Conduction",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "2. Author Information",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "  Principal Investigator Contact Information ",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "  \tName: Frank Sachse ",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "  \t\tInstitution: University of Utah",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "  \t\tAddress: The Nora Eccles Harrison CVRTI 95 S 2000 E, Room 204A, Salt Lake City, UT 84112-5000",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "  \t\tEmail: frank.sachse@utah.edu",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "  Alternate Contact Information ",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "  \tName: Aparna C Sankarankutty ",
+          "reference": "line:1",
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        },
+        {
+          "quote": "filename\tangle",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "200502_2\t56",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "201125_1\t0",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "191114_3\t112",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "191125_1\t20",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "191206_3\t35",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "191007_2\t40",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "191017_1\t125",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "191017_5\t121",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "191101_1\t20",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "191107_2\t10",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "200102_1\t72",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "200214_1\t0",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "200318_1\t96",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "200318_2\t157",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "190930_1\t0",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "191211_3\t0",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "191108_1\t90",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "200106_2\t138",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "190913_1\t0",
+          "reference": "line:1",
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "quote": "4751\t3898",
+          "reference": "line:1",
+          "source_id": "source_4b86faac12773df85fa0cdc47f50ad4aa727fe6314a5cbfa4e3cc04c3ca7ca3f"
+        },
+        {
+          "quote": "7391\t3898",
+          "reference": "line:1",
+          "source_id": "source_4b86faac12773df85fa0cdc47f50ad4aa727fe6314a5cbfa4e3cc04c3ca7ca3f"
+        },
+        {
+          "quote": "7391\t6538",
+          "reference": "line:1",
+          "source_id": "source_4b86faac12773df85fa0cdc47f50ad4aa727fe6314a5cbfa4e3cc04c3ca7ca3f"
+        },
+        {
+          "quote": "4751\t6538",
+          "reference": "line:1",
+          "source_id": "source_4b86faac12773df85fa0cdc47f50ad4aa727fe6314a5cbfa4e3cc04c3ca7ca3f"
+        },
+        {
+          "quote": "3636\t1682",
+          "reference": "line:1",
+          "source_id": "source_99a9efe4b6fccb1e7257e9743e3ddc08355796451c2a9ae270ecd22bb6d3d40c"
+        },
+        {
+          "quote": "4957\t1682",
+          "reference": "line:1",
+          "source_id": "source_99a9efe4b6fccb1e7257e9743e3ddc08355796451c2a9ae270ecd22bb6d3d40c"
+        },
+        {
+          "quote": "4957\t6564",
+          "reference": "line:1",
+          "source_id": "source_99a9efe4b6fccb1e7257e9743e3ddc08355796451c2a9ae270ecd22bb6d3d40c"
+        },
+        {
+          "quote": "3636\t6564",
+          "reference": "line:1",
+          "source_id": "source_99a9efe4b6fccb1e7257e9743e3ddc08355796451c2a9ae270ecd22bb6d3d40c"
+        },
+        {
+          "quote": "6933\t4640",
+          "reference": "line:1",
+          "source_id": "source_a7ef31082ac8ec4e938787618efab1f7c337c3777149d0f1fa7c831d34b9a929"
+        },
+        {
+          "quote": "9264\t4640",
+          "reference": "line:1",
+          "source_id": "source_a7ef31082ac8ec4e938787618efab1f7c337c3777149d0f1fa7c831d34b9a929"
+        },
+        {
+          "quote": "9264\t6576",
+          "reference": "line:1",
+          "source_id": "source_a7ef31082ac8ec4e938787618efab1f7c337c3777149d0f1fa7c831d34b9a929"
+        },
+        {
+          "quote": "6933\t6576",
+          "reference": "line:1",
+          "source_id": "source_a7ef31082ac8ec4e938787618efab1f7c337c3777149d0f1fa7c831d34b9a929"
+        },
+        {
+          "quote": "6870\t3752",
+          "reference": "line:1",
+          "source_id": "source_36ab0357d9aa7815bd8b36f0d0494f55e28ad0fab8961344ecbf79ab00b9e3b2"
+        },
+        {
+          "quote": "9510\t3752",
+          "reference": "line:1",
+          "source_id": "source_36ab0357d9aa7815bd8b36f0d0494f55e28ad0fab8961344ecbf79ab00b9e3b2"
+        },
+        {
+          "quote": "9510\t6392",
+          "reference": "line:1",
+          "source_id": "source_36ab0357d9aa7815bd8b36f0d0494f55e28ad0fab8961344ecbf79ab00b9e3b2"
+        },
+        {
+          "quote": "6870\t6392",
+          "reference": "line:1",
+          "source_id": "source_36ab0357d9aa7815bd8b36f0d0494f55e28ad0fab8961344ecbf79ab00b9e3b2"
+        },
+        {
+          "quote": "7528\t9165",
+          "reference": "line:1",
+          "source_id": "source_dff941397fa92e99adafb6b638b330fe8c62f1ba108f58e7d0620b0255bb8001"
+        },
+        {
+          "quote": "10180\t9165",
+          "reference": "line:1",
+          "source_id": "source_dff941397fa92e99adafb6b638b330fe8c62f1ba108f58e7d0620b0255bb8001"
+        },
+        {
+          "quote": "10180\t11817",
+          "reference": "line:1",
+          "source_id": "source_dff941397fa92e99adafb6b638b330fe8c62f1ba108f58e7d0620b0255bb8001"
+        },
+        {
+          "quote": "7528\t11817",
+          "reference": "line:1",
+          "source_id": "source_dff941397fa92e99adafb6b638b330fe8c62f1ba108f58e7d0620b0255bb8001"
+        },
+        {
+          "quote": "1000\t4376",
+          "reference": "line:1",
+          "source_id": "source_a8cb30630c4ef2419ce00ea0912c66c080c8626e56121d5fa3131aaf4578ca8f"
+        },
+        {
+          "quote": "3640\t4376",
+          "reference": "line:1",
+          "source_id": "source_a8cb30630c4ef2419ce00ea0912c66c080c8626e56121d5fa3131aaf4578ca8f"
+        },
+        {
+          "quote": "3640\t7016",
+          "reference": "line:1",
+          "source_id": "source_a8cb30630c4ef2419ce00ea0912c66c080c8626e56121d5fa3131aaf4578ca8f"
+        },
+        {
+          "quote": "1000\t7016",
+          "reference": "line:1",
+          "source_id": "source_a8cb30630c4ef2419ce00ea0912c66c080c8626e56121d5fa3131aaf4578ca8f"
+        },
+        {
+          "quote": "2928\t7332",
+          "reference": "line:1",
+          "source_id": "source_62713ef615da28e7ee21d40c239caab5c7d472b7d4637d6ff0ab266e4e8d5f99"
+        },
+        {
+          "quote": "7168\t7332",
+          "reference": "line:1",
+          "source_id": "source_62713ef615da28e7ee21d40c239caab5c7d472b7d4637d6ff0ab266e4e8d5f99"
+        },
+        {
+          "quote": "7168\t9188",
+          "reference": "line:1",
+          "source_id": "source_62713ef615da28e7ee21d40c239caab5c7d472b7d4637d6ff0ab266e4e8d5f99"
+        },
+        {
+          "quote": "2928\t9188",
+          "reference": "line:1",
+          "source_id": "source_62713ef615da28e7ee21d40c239caab5c7d472b7d4637d6ff0ab266e4e8d5f99"
+        },
+        {
+          "quote": "2979\t1524",
+          "reference": "line:1",
+          "source_id": "source_4621a06c619bcb061730a4372243dceff31e542ab108c3bd78d6cd2665ebc7b9"
+        },
+        {
+          "quote": "3643\t1524",
+          "reference": "line:1",
+          "source_id": "source_4621a06c619bcb061730a4372243dceff31e542ab108c3bd78d6cd2665ebc7b9"
+        },
+        {
+          "quote": "3643\t2188",
+          "reference": "line:1",
+          "source_id": "source_4621a06c619bcb061730a4372243dceff31e542ab108c3bd78d6cd2665ebc7b9"
+        },
+        {
+          "quote": "2979\t2188",
+          "reference": "line:1",
+          "source_id": "source_4621a06c619bcb061730a4372243dceff31e542ab108c3bd78d6cd2665ebc7b9"
+        },
+        {
+          "quote": "6080\t2904",
+          "reference": "line:1",
+          "source_id": "source_bec40176daefbcfb20dd3242ea78ce2894c9d0e7892ad679a76dd8c182fb0553"
+        },
+        {
+          "quote": "8720\t2904",
+          "reference": "line:1",
+          "source_id": "source_bec40176daefbcfb20dd3242ea78ce2894c9d0e7892ad679a76dd8c182fb0553"
+        },
+        {
+          "quote": "8720\t5544",
+          "reference": "line:1",
+          "source_id": "source_bec40176daefbcfb20dd3242ea78ce2894c9d0e7892ad679a76dd8c182fb0553"
+        },
+        {
+          "quote": "6080\t5544",
+          "reference": "line:1",
+          "source_id": "source_bec40176daefbcfb20dd3242ea78ce2894c9d0e7892ad679a76dd8c182fb0553"
+        },
+        {
+          "quote": "1980\t1740",
+          "reference": "line:1",
+          "source_id": "source_05ca7e6f178bcb1c5c189d4c62062e611e573c1ed834b199b0ffa4381a63d48c"
+        },
+        {
+          "quote": "6240\t1740",
+          "reference": "line:1",
+          "source_id": "source_05ca7e6f178bcb1c5c189d4c62062e611e573c1ed834b199b0ffa4381a63d48c"
+        },
+        {
+          "quote": "6240\t2616",
+          "reference": "line:1",
+          "source_id": "source_05ca7e6f178bcb1c5c189d4c62062e611e573c1ed834b199b0ffa4381a63d48c"
+        },
+        {
+          "quote": "1980\t2616",
+          "reference": "line:1",
+          "source_id": "source_05ca7e6f178bcb1c5c189d4c62062e611e573c1ed834b199b0ffa4381a63d48c"
+        },
+        {
+          "quote": "9262\t4815",
+          "reference": "line:1",
+          "source_id": "source_7502e359e8c66194e91449c9e2639732768461eebbb561d957d0d2ced728713a"
+        },
+        {
+          "quote": "11915\t4815",
+          "reference": "line:1",
+          "source_id": "source_7502e359e8c66194e91449c9e2639732768461eebbb561d957d0d2ced728713a"
+        },
+        {
+          "quote": "11915\t7463",
+          "reference": "line:1",
+          "source_id": "source_7502e359e8c66194e91449c9e2639732768461eebbb561d957d0d2ced728713a"
+        },
+        {
+          "quote": "9262\t7463",
+          "reference": "line:1",
+          "source_id": "source_7502e359e8c66194e91449c9e2639732768461eebbb561d957d0d2ced728713a"
+        },
+        {
+          "quote": "5489\t6140",
+          "reference": "line:1",
+          "source_id": "source_6936bf911d036f1c52755af024a96ddb77e32ad3a154e276af41f8f63b68fa41"
+        },
+        {
+          "quote": "8129\t6140",
+          "reference": "line:1",
+          "source_id": "source_6936bf911d036f1c52755af024a96ddb77e32ad3a154e276af41f8f63b68fa41"
+        },
+        {
+          "quote": "8129\t8780",
+          "reference": "line:1",
+          "source_id": "source_6936bf911d036f1c52755af024a96ddb77e32ad3a154e276af41f8f63b68fa41"
+        },
+        {
+          "quote": "5489\t8780",
+          "reference": "line:1",
+          "source_id": "source_6936bf911d036f1c52755af024a96ddb77e32ad3a154e276af41f8f63b68fa41"
+        },
+        {
+          "quote": "7568\t3048",
+          "reference": "line:1",
+          "source_id": "source_faaaca2123c5e0d7f0706dacdc92ac5365bfab7f791be39f2844d8ca07d8d780"
+        },
+        {
+          "quote": "10212\t3048",
+          "reference": "line:1",
+          "source_id": "source_faaaca2123c5e0d7f0706dacdc92ac5365bfab7f791be39f2844d8ca07d8d780"
+        },
+        {
+          "quote": "10212\t5696",
+          "reference": "line:1",
+          "source_id": "source_faaaca2123c5e0d7f0706dacdc92ac5365bfab7f791be39f2844d8ca07d8d780"
+        },
+        {
+          "quote": "7568\t5696",
+          "reference": "line:1",
+          "source_id": "source_faaaca2123c5e0d7f0706dacdc92ac5365bfab7f791be39f2844d8ca07d8d780"
+        },
+        {
+          "quote": "4392\t3039",
+          "reference": "line:1",
+          "source_id": "source_5bc52f693de03c0f8c877b8b9debd4585c5cef21cd04e24382306e3ec851aff9"
+        },
+        {
+          "quote": "7032\t3039",
+          "reference": "line:1",
+          "source_id": "source_5bc52f693de03c0f8c877b8b9debd4585c5cef21cd04e24382306e3ec851aff9"
+        },
+        {
+          "quote": "7032\t5679",
+          "reference": "line:1",
+          "source_id": "source_5bc52f693de03c0f8c877b8b9debd4585c5cef21cd04e24382306e3ec851aff9"
+        },
+        {
+          "quote": "4392\t5679",
+          "reference": "line:1",
+          "source_id": "source_5bc52f693de03c0f8c877b8b9debd4585c5cef21cd04e24382306e3ec851aff9"
+        },
+        {
+          "quote": "1698\t696",
+          "reference": "line:1",
+          "source_id": "source_3be18b305482f108e956cfb561918f617a31dc3db2de866d193a016ba9859c95"
+        },
+        {
+          "quote": "4338\t696",
+          "reference": "line:1",
+          "source_id": "source_3be18b305482f108e956cfb561918f617a31dc3db2de866d193a016ba9859c95"
+        },
+        {
+          "quote": "4338\t3337",
+          "reference": "line:1",
+          "source_id": "source_3be18b305482f108e956cfb561918f617a31dc3db2de866d193a016ba9859c95"
+        },
+        {
+          "quote": "1698\t3337",
+          "reference": "line:1",
+          "source_id": "source_3be18b305482f108e956cfb561918f617a31dc3db2de866d193a016ba9859c95"
+        }
+      ],
+      "measured_facts": {
+        "component_0851173dc230f9cbbe0cd3235c69f965c83154ad7dc5670d629d10be7ae6412c": [
+          {
+            "pointer": "/measurements/character_count",
+            "result_id": "result_2d2395002a8f2772952e37bdef93fcf475d1410da310f13fd11c3f8265d218b4",
+            "value": 40
+          },
+          {
+            "pointer": "/measurements/word_count",
+            "result_id": "result_2d2395002a8f2772952e37bdef93fcf475d1410da310f13fd11c3f8265d218b4",
+            "value": 8
+          }
+        ],
+        "component_6addf729632c7cc87e77e434ec8c36015b1ac7727afc7d736fb704eaac4d4444": [
+          {
+            "pointer": "/measurements/width",
+            "result_id": "result_cc448dd10b347c931a776b8be5a68763b57a8738d6b367922d3578acdda6c0c8",
+            "value": 4260
+          },
+          {
+            "pointer": "/measurements/height",
+            "result_id": "result_cc448dd10b347c931a776b8be5a68763b57a8738d6b367922d3578acdda6c0c8",
+            "value": 876
+          },
+          {
+            "pointer": "/measurements/channels",
+            "result_id": "result_cc448dd10b347c931a776b8be5a68763b57a8738d6b367922d3578acdda6c0c8",
+            "value": 1
+          },
+          {
+            "pointer": "/measurements/frame_count",
+            "result_id": "result_cc448dd10b347c931a776b8be5a68763b57a8738d6b367922d3578acdda6c0c8",
+            "value": 1
+          }
+        ],
+        "component_83ec920edc59ce7c066d95d090bb22d30c650cde3ca9302d939772313380562f": [
+          {
+            "pointer": "/measurements/character_count",
+            "result_id": "result_fd2dc6b2d029f04d1b699164f01fe29b4ae6b4e4c9fc0bd2e4c830ab1dfcfdb8",
+            "value": 38
+          },
+          {
+            "pointer": "/measurements/word_count",
+            "result_id": "result_fd2dc6b2d029f04d1b699164f01fe29b4ae6b4e4c9fc0bd2e4c830ab1dfcfdb8",
+            "value": 8
+          }
+        ],
+        "component_a60af936e0a2e42f17098cb9141ee553e684f6471fdd89c23f007332ded45f61": [
+          {
+            "pointer": "/measurements/character_count",
+            "result_id": "result_833f66f0eb349bb79dee54914e8f4bd8473ffe9d69fd43e71a04a4cbde334c3a",
+            "value": 40
+          },
+          {
+            "pointer": "/measurements/word_count",
+            "result_id": "result_833f66f0eb349bb79dee54914e8f4bd8473ffe9d69fd43e71a04a4cbde334c3a",
+            "value": 8
+          }
+        ],
+        "component_aac4ddb7a698749ce7801107a4fbfdf45f139d8a7fe94b08cd727b6b07ce35df": [
+          {
+            "pointer": "/measurements/character_count",
+            "result_id": "result_578e19a3193ddbd480db09433cb09e6aca96e60c221e2ed61a7ae9fb1d6707c1",
+            "value": 40
+          },
+          {
+            "pointer": "/measurements/word_count",
+            "result_id": "result_578e19a3193ddbd480db09433cb09e6aca96e60c221e2ed61a7ae9fb1d6707c1",
+            "value": 8
+          }
+        ],
+        "component_b5b71d13c41bfe3b56258837b27cd1c7d0ef772475a7759234dcd9febe6935a9": [
+          {
+            "pointer": "/measurements/character_count",
+            "result_id": "result_c4de8c6f3abd419f2ca23313f3c3188aa754eef69dea511662b50423e5796a40",
+            "value": 42
+          },
+          {
+            "pointer": "/measurements/word_count",
+            "result_id": "result_c4de8c6f3abd419f2ca23313f3c3188aa754eef69dea511662b50423e5796a40",
+            "value": 8
+          }
+        ],
+        "component_bbb7d9a7c2b5bee8c1cfac675d3c28a3507cda0a5ec97f3de6f12f3c83b97bc1": [
+          {
+            "pointer": "/measurements/character_count",
+            "result_id": "result_97a572c25a688becd57946ec8196620b2c9ef7a1cc4399eeb1adc020a4995cea",
+            "value": 40
+          },
+          {
+            "pointer": "/measurements/word_count",
+            "result_id": "result_97a572c25a688becd57946ec8196620b2c9ef7a1cc4399eeb1adc020a4995cea",
+            "value": 8
+          }
+        ],
+        "component_f936a035685a9d1acdf4c21c6c097454b86702d811f202f322fea92012bd6b6d": [
+          {
+            "pointer": "/measurements/character_count",
+            "result_id": "result_2603abae1e3e1c1bec395b7bc92b6ef6601829672e8a7269017e98611cdbbd59",
+            "value": 40
+          },
+          {
+            "pointer": "/measurements/word_count",
+            "result_id": "result_2603abae1e3e1c1bec395b7bc92b6ef6601829672e8a7269017e98611cdbbd59",
+            "value": 8
+          }
+        ]
+      }
+    },
+    "inventory": {
+      "components": [
+        {
+          "component_id": "component_6addf729632c7cc87e77e434ec8c36015b1ac7727afc7d736fb704eaac4d4444",
+          "kind": "images",
+          "selector": {},
+          "source_ids": [
+            "source_5d39f52966905dcdaf6deeb117b255d6127ff336181f4f6388bdcc78454d310e"
+          ]
+        },
+        {
+          "component_id": "component_bbb7d9a7c2b5bee8c1cfac675d3c28a3507cda0a5ec97f3de6f12f3c83b97bc1",
+          "kind": "documents",
+          "selector": {},
+          "source_ids": [
+            "source_4621a06c619bcb061730a4372243dceff31e542ab108c3bd78d6cd2665ebc7b9"
+          ]
+        },
+        {
+          "component_id": "component_0851173dc230f9cbbe0cd3235c69f965c83154ad7dc5670d629d10be7ae6412c",
+          "kind": "documents",
+          "selector": {},
+          "source_ids": [
+            "source_f9bdedaaa0d71b767dba727d7b4eaf4681d7eb2d945dee590e6eaf52244e6704"
+          ]
+        },
+        {
+          "component_id": "component_a60af936e0a2e42f17098cb9141ee553e684f6471fdd89c23f007332ded45f61",
+          "kind": "documents",
+          "selector": {},
+          "source_ids": [
+            "source_a8cb30630c4ef2419ce00ea0912c66c080c8626e56121d5fa3131aaf4578ca8f"
+          ]
+        },
+        {
+          "component_id": "component_f936a035685a9d1acdf4c21c6c097454b86702d811f202f322fea92012bd6b6d",
+          "kind": "documents",
+          "selector": {},
+          "source_ids": [
+            "source_ebae34d349a4401e11ed61b30e9188df449884b0a30be716515f9481cb56a860"
+          ]
+        },
+        {
+          "component_id": "component_b5b71d13c41bfe3b56258837b27cd1c7d0ef772475a7759234dcd9febe6935a9",
+          "kind": "documents",
+          "selector": {},
+          "source_ids": [
+            "source_faaaca2123c5e0d7f0706dacdc92ac5365bfab7f791be39f2844d8ca07d8d780"
+          ]
+        },
+        {
+          "component_id": "component_83ec920edc59ce7c066d95d090bb22d30c650cde3ca9302d939772313380562f",
+          "kind": "documents",
+          "selector": {},
+          "source_ids": [
+            "source_3be18b305482f108e956cfb561918f617a31dc3db2de866d193a016ba9859c95"
+          ]
+        },
+        {
+          "component_id": "component_aac4ddb7a698749ce7801107a4fbfdf45f139d8a7fe94b08cd727b6b07ce35df",
+          "kind": "documents",
+          "selector": {},
+          "source_ids": [
+            "source_99a9efe4b6fccb1e7257e9743e3ddc08355796451c2a9ae270ecd22bb6d3d40c"
+          ]
+        }
+      ],
+      "limitations": [
+        "CSV/TSV and text labels use UTF-8 prefixes and extensions; parsing is not validated.",
+        "Discovery does not measure table records, image pixels, or document contents.",
+        "Format candidates use signatures and at most 4096 prefix bytes; contents are not profiled.",
+        "Hidden entries, common credential names, caches, and all symlinks are excluded; secret contents are not detected.",
+        "Unsupported input retained without analysis: ventricular data/fibrosisAnalysis.m"
+      ],
+      "schema_version": "1.0",
+      "sources": [
+        {
+          "format": "tiff",
+          "mtime_ns": 1794519186272569034,
+          "relative_path": "ventricular data/Masks/200318_2_Mask.tif",
+          "sha256": "ba852352cee850548d1233155b7a212fc04cd274ab750d19e36ff55dd6338649",
+          "size_bytes": 3731988,
+          "source_id": "source_5d39f52966905dcdaf6deeb117b255d6127ff336181f4f6388bdcc78454d310e"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274050540,
+          "relative_path": "ventricular data/ROIvalues/190913_1_overview.txt",
+          "sha256": "52261a91d795ae2effb58366e1780783dd3136d4699beca6d1ac6d0d11e67291",
+          "size_bytes": 40,
+          "source_id": "source_4621a06c619bcb061730a4372243dceff31e542ab108c3bd78d6cd2665ebc7b9"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274089374,
+          "relative_path": "ventricular data/ROIvalues/190930_1_overview.txt",
+          "sha256": "549b092088fdd1ffee7c81ceb0ac38881c14224c7a7b0005a9647f4c185932f5",
+          "size_bytes": 40,
+          "source_id": "source_f9bdedaaa0d71b767dba727d7b4eaf4681d7eb2d945dee590e6eaf52244e6704"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274123415,
+          "relative_path": "ventricular data/ROIvalues/191007_1_overview.txt",
+          "sha256": "f0ac5ea4d3982e120ec867c5902e3854118d1a7d305e018107a92c2bf414cbc8",
+          "size_bytes": 40,
+          "source_id": "source_a8cb30630c4ef2419ce00ea0912c66c080c8626e56121d5fa3131aaf4578ca8f"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274160374,
+          "relative_path": "ventricular data/ROIvalues/191007_2_overview.txt",
+          "sha256": "073b498876d2b071f6e670344ab750ed090329589e68eb9254a0b2a06e729da8",
+          "size_bytes": 40,
+          "source_id": "source_ebae34d349a4401e11ed61b30e9188df449884b0a30be716515f9481cb56a860"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274196332,
+          "relative_path": "ventricular data/ROIvalues/191017_1_overview.txt",
+          "sha256": "92844231a8aa5cc8521aabe3f42d266d6929941fa7dee9c178b8f3f0ed05bf3b",
+          "size_bytes": 42,
+          "source_id": "source_faaaca2123c5e0d7f0706dacdc92ac5365bfab7f791be39f2844d8ca07d8d780"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274229666,
+          "relative_path": "ventricular data/ROIvalues/191017_5_overview.txt",
+          "sha256": "3ac08f1b6ce7344bb27234b06d7e460c18337da2c058a1bdf0446094990efe0a",
+          "size_bytes": 38,
+          "source_id": "source_3be18b305482f108e956cfb561918f617a31dc3db2de866d193a016ba9859c95"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274262333,
+          "relative_path": "ventricular data/ROIvalues/191101_1_overview.txt",
+          "sha256": "0fc0532a1e890a66d96d0b4ac281038593d3070a39e9d3bc772dc935fbdb8c5c",
+          "size_bytes": 40,
+          "source_id": "source_99a9efe4b6fccb1e7257e9743e3ddc08355796451c2a9ae270ecd22bb6d3d40c"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274298833,
+          "relative_path": "ventricular data/ROIvalues/191107_2_overview.txt",
+          "sha256": "5274847bf81c377f3440845ac2bb20f62c2f09f05deeee427326378210efaa2c",
+          "size_bytes": 40,
+          "source_id": "source_a7ef31082ac8ec4e938787618efab1f7c337c3777149d0f1fa7c831d34b9a929"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274332791,
+          "relative_path": "ventricular data/ROIvalues/191108_1_overview.txt",
+          "sha256": "13aa0c6c103df0cf62a4523d00fc034fa532ebfe6b99df03107bb6838ac64201",
+          "size_bytes": 42,
+          "source_id": "source_7502e359e8c66194e91449c9e2639732768461eebbb561d957d0d2ced728713a"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274372458,
+          "relative_path": "ventricular data/ROIvalues/191114_3_overview.txt",
+          "sha256": "62e5dfa21bae72c59c588247a7aa8f89bb60945bc61075f780c0dd8477c3d14f",
+          "size_bytes": 40,
+          "source_id": "source_6936bf911d036f1c52755af024a96ddb77e32ad3a154e276af41f8f63b68fa41"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274701168,
+          "relative_path": "ventricular data/ROIvalues/191125_1_overview.txt",
+          "sha256": "b67fd978acd42a34bd0688cf2c1710419ec83f05ef23c56935b5bc4f51844ffe",
+          "size_bytes": 42,
+          "source_id": "source_1dc9fd8361e42397c75211594f96889b90a34c31178a607407d1edce78dbaa2e"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274734918,
+          "relative_path": "ventricular data/ROIvalues/191206_3_overview.txt",
+          "sha256": "63520f2b3adc845ab752fd767ef2529615eb8fda34fe42479e3b5134317e77ac",
+          "size_bytes": 40,
+          "source_id": "source_b7e8ef677d18ee47c621b68b608cf721616350f27f19ccb84a797b4d5215cffe"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274770460,
+          "relative_path": "ventricular data/ROIvalues/191210_4_overview.txt",
+          "sha256": "4cb01ae86a04974f453bb5e2a8732779f801182d925629be7091955ba466b601",
+          "size_bytes": 40,
+          "source_id": "source_bec40176daefbcfb20dd3242ea78ce2894c9d0e7892ad679a76dd8c182fb0553"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274802877,
+          "relative_path": "ventricular data/ROIvalues/191211_3_overview.txt",
+          "sha256": "a08030322c1a910626ab26d6d4c523d661ee2be431baa00961d39165edcfb049",
+          "size_bytes": 40,
+          "source_id": "source_4b86faac12773df85fa0cdc47f50ad4aa727fe6314a5cbfa4e3cc04c3ca7ca3f"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274839043,
+          "relative_path": "ventricular data/ROIvalues/200102_1_overview.txt",
+          "sha256": "bd0660d0d714ae97fdea82254a303f1cccf771634509fc3329d2ea4e32c4e553",
+          "size_bytes": 40,
+          "source_id": "source_62713ef615da28e7ee21d40c239caab5c7d472b7d4637d6ff0ab266e4e8d5f99"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274875044,
+          "relative_path": "ventricular data/ROIvalues/200106_2_overview.txt",
+          "sha256": "06125291c9c707bc0d662816fb497bafe0bebf2de73043b2c481fe828d78e55d",
+          "size_bytes": 40,
+          "source_id": "source_36ab0357d9aa7815bd8b36f0d0494f55e28ad0fab8961344ecbf79ab00b9e3b2"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274913377,
+          "relative_path": "ventricular data/ROIvalues/200214_1_overview.txt",
+          "sha256": "aa9b7d3540f180345bbb946e3898dbe1d216d1784135d8d03df521bf1e227f99",
+          "size_bytes": 38,
+          "source_id": "source_e70df17e27d5cbd4bc1b9e2dd99fe408985ce31827180daaf044599ae02c9dee"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274947044,
+          "relative_path": "ventricular data/ROIvalues/200219_1_overview.txt",
+          "sha256": "302aa2c789e0550264ad59ffaf9d9785974f4dc435a73c6bea4e9f3e54182186",
+          "size_bytes": 40,
+          "source_id": "source_5bc52f693de03c0f8c877b8b9debd4585c5cef21cd04e24382306e3ec851aff9"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186274982836,
+          "relative_path": "ventricular data/ROIvalues/200318_1_overview.txt",
+          "sha256": "3baf541288d8fdb6bc421bc15004784b592483a89f503db06e6002df84beed09",
+          "size_bytes": 40,
+          "source_id": "source_53e6dca07843a42f70c4aacc3329d748d4119cee953efc7037b7dc48405f9310"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186275021003,
+          "relative_path": "ventricular data/ROIvalues/200318_2_overview.txt",
+          "sha256": "6d9b86d66b55091358d98bcb36e51a1515b0ec1a2ffcb91110eadf683a9ab69b",
+          "size_bytes": 40,
+          "source_id": "source_05ca7e6f178bcb1c5c189d4c62062e611e573c1ed834b199b0ffa4381a63d48c"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186275058336,
+          "relative_path": "ventricular data/ROIvalues/200502_2_overview.txt",
+          "sha256": "fde64d3b88656425f1c91fe62ef1e9053e143088c23c954d7ea4726f578c8c56",
+          "size_bytes": 40,
+          "source_id": "source_e6f3eb780a891f878673494772fcf7fac6005e363a23c06d78a89287905bfca8"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186275207712,
+          "relative_path": "ventricular data/ROIvalues/201125_1_overview.txt",
+          "sha256": "6529166d582e52cc82ad1da53107ba9c2047a37713a6f367ecd1e7e9e52a0643",
+          "size_bytes": 44,
+          "source_id": "source_dff941397fa92e99adafb6b638b330fe8c62f1ba108f58e7d0620b0255bb8001"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186275372337,
+          "relative_path": "ventricular data/orientationStack.txt",
+          "sha256": "8ad9b9387fba65a77991325a0d0e94842eb286179fb81a3cd5c155a57f27ab2e",
+          "size_bytes": 280,
+          "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+        },
+        {
+          "format": "txt",
+          "mtime_ns": 1794519186275426337,
+          "relative_path": "ventricular data/sankarankutty_readme_20210921.txt",
+          "sha256": "0548f3c3ff89307e545319b879fa791f1e43c348d72b9e86ff8fae5355cae71f",
+          "size_bytes": 9950,
+          "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+        }
+      ]
+    },
+    "results": [
+      {
+        "artifacts": [
+          {
+            "artifact_id": "result_2603abae1e3e1c1bec395b7bc92b6ef6601829672e8a7269017e98611cdbbd59_0",
+            "media_type": "text/plain",
+            "relative_path": "results/result_2603abae1e3e1c1bec395b7bc92b6ef6601829672e8a7269017e98611cdbbd59.txt"
+          },
+          {
+            "artifact_id": "result_2603abae1e3e1c1bec395b7bc92b6ef6601829672e8a7269017e98611cdbbd59_1",
+            "media_type": "application/json",
+            "relative_path": "results/result_2603abae1e3e1c1bec395b7bc92b6ef6601829672e8a7269017e98611cdbbd59.json"
+          }
+        ],
+        "component_id": "component_f936a035685a9d1acdf4c21c6c097454b86702d811f202f322fea92012bd6b6d",
+        "coverage": {
+          "examined": 1,
+          "mode": "full",
+          "seed": null,
+          "selection": "text extraction from selected file",
+          "total": 1,
+          "unit": "files"
+        },
+        "inputs": [
+          "source_ebae34d349a4401e11ed61b30e9188df449884b0a30be716515f9481cb56a860"
+        ],
+        "limitations": [],
+        "measurements": {
+          "character_count": 40,
+          "sections": [
+            {
+              "reference": "line:1",
+              "text": "5098\t2224\n8532\t2224\n8532\t4204\n5098\t4204\n"
+            }
+          ],
+          "word_count": 8
+        },
+        "method": "document.extract",
+        "parameters": {
+          "derivative": "extracted_text"
+        },
+        "result_id": "result_2603abae1e3e1c1bec395b7bc92b6ef6601829672e8a7269017e98611cdbbd59",
+        "schema_version": "1.0",
+        "status": "complete"
+      },
+      {
+        "artifacts": [
+          {
+            "artifact_id": "result_2d2395002a8f2772952e37bdef93fcf475d1410da310f13fd11c3f8265d218b4_0",
+            "media_type": "text/plain",
+            "relative_path": "results/result_2d2395002a8f2772952e37bdef93fcf475d1410da310f13fd11c3f8265d218b4.txt"
+          },
+          {
+            "artifact_id": "result_2d2395002a8f2772952e37bdef93fcf475d1410da310f13fd11c3f8265d218b4_1",
+            "media_type": "application/json",
+            "relative_path": "results/result_2d2395002a8f2772952e37bdef93fcf475d1410da310f13fd11c3f8265d218b4.json"
+          }
+        ],
+        "component_id": "component_0851173dc230f9cbbe0cd3235c69f965c83154ad7dc5670d629d10be7ae6412c",
+        "coverage": {
+          "examined": 1,
+          "mode": "full",
+          "seed": null,
+          "selection": "text extraction from selected file",
+          "total": 1,
+          "unit": "files"
+        },
+        "inputs": [
+          "source_f9bdedaaa0d71b767dba727d7b4eaf4681d7eb2d945dee590e6eaf52244e6704"
+        ],
+        "limitations": [],
+        "measurements": {
+          "character_count": 40,
+          "sections": [
+            {
+              "reference": "line:1",
+              "text": "1164\t5084\n5792\t5084\n5792\t6667\n1164\t6667\n"
+            }
+          ],
+          "word_count": 8
+        },
+        "method": "document.extract",
+        "parameters": {
+          "derivative": "extracted_text"
+        },
+        "result_id": "result_2d2395002a8f2772952e37bdef93fcf475d1410da310f13fd11c3f8265d218b4",
+        "schema_version": "1.0",
+        "status": "complete"
+      },
+      {
+        "artifacts": [
+          {
+            "artifact_id": "result_578e19a3193ddbd480db09433cb09e6aca96e60c221e2ed61a7ae9fb1d6707c1_0",
+            "media_type": "text/plain",
+            "relative_path": "results/result_578e19a3193ddbd480db09433cb09e6aca96e60c221e2ed61a7ae9fb1d6707c1.txt"
+          },
+          {
+            "artifact_id": "result_578e19a3193ddbd480db09433cb09e6aca96e60c221e2ed61a7ae9fb1d6707c1_1",
+            "media_type": "application/json",
+            "relative_path": "results/result_578e19a3193ddbd480db09433cb09e6aca96e60c221e2ed61a7ae9fb1d6707c1.json"
+          }
+        ],
+        "component_id": "component_aac4ddb7a698749ce7801107a4fbfdf45f139d8a7fe94b08cd727b6b07ce35df",
+        "coverage": {
+          "examined": 1,
+          "mode": "full",
+          "seed": null,
+          "selection": "text extraction from selected file",
+          "total": 1,
+          "unit": "files"
+        },
+        "inputs": [
+          "source_99a9efe4b6fccb1e7257e9743e3ddc08355796451c2a9ae270ecd22bb6d3d40c"
+        ],
+        "limitations": [],
+        "measurements": {
+          "character_count": 40,
+          "sections": [
+            {
+              "reference": "line:1",
+              "text": "3636\t1682\n4957\t1682\n4957\t6564\n3636\t6564\n"
+            }
+          ],
+          "word_count": 8
+        },
+        "method": "document.extract",
+        "parameters": {
+          "derivative": "extracted_text"
+        },
+        "result_id": "result_578e19a3193ddbd480db09433cb09e6aca96e60c221e2ed61a7ae9fb1d6707c1",
+        "schema_version": "1.0",
+        "status": "complete"
+      },
+      {
+        "artifacts": [
+          {
+            "artifact_id": "result_833f66f0eb349bb79dee54914e8f4bd8473ffe9d69fd43e71a04a4cbde334c3a_0",
+            "media_type": "text/plain",
+            "relative_path": "results/result_833f66f0eb349bb79dee54914e8f4bd8473ffe9d69fd43e71a04a4cbde334c3a.txt"
+          },
+          {
+            "artifact_id": "result_833f66f0eb349bb79dee54914e8f4bd8473ffe9d69fd43e71a04a4cbde334c3a_1",
+            "media_type": "application/json",
+            "relative_path": "results/result_833f66f0eb349bb79dee54914e8f4bd8473ffe9d69fd43e71a04a4cbde334c3a.json"
+          }
+        ],
+        "component_id": "component_a60af936e0a2e42f17098cb9141ee553e684f6471fdd89c23f007332ded45f61",
+        "coverage": {
+          "examined": 1,
+          "mode": "full",
+          "seed": null,
+          "selection": "text extraction from selected file",
+          "total": 1,
+          "unit": "files"
+        },
+        "inputs": [
+          "source_a8cb30630c4ef2419ce00ea0912c66c080c8626e56121d5fa3131aaf4578ca8f"
+        ],
+        "limitations": [],
+        "measurements": {
+          "character_count": 40,
+          "sections": [
+            {
+              "reference": "line:1",
+              "text": "1000\t4376\n3640\t4376\n3640\t7016\n1000\t7016\n"
+            }
+          ],
+          "word_count": 8
+        },
+        "method": "document.extract",
+        "parameters": {
+          "derivative": "extracted_text"
+        },
+        "result_id": "result_833f66f0eb349bb79dee54914e8f4bd8473ffe9d69fd43e71a04a4cbde334c3a",
+        "schema_version": "1.0",
+        "status": "complete"
+      },
+      {
+        "artifacts": [
+          {
+            "artifact_id": "result_97a572c25a688becd57946ec8196620b2c9ef7a1cc4399eeb1adc020a4995cea_0",
+            "media_type": "text/plain",
+            "relative_path": "results/result_97a572c25a688becd57946ec8196620b2c9ef7a1cc4399eeb1adc020a4995cea.txt"
+          },
+          {
+            "artifact_id": "result_97a572c25a688becd57946ec8196620b2c9ef7a1cc4399eeb1adc020a4995cea_1",
+            "media_type": "application/json",
+            "relative_path": "results/result_97a572c25a688becd57946ec8196620b2c9ef7a1cc4399eeb1adc020a4995cea.json"
+          }
+        ],
+        "component_id": "component_bbb7d9a7c2b5bee8c1cfac675d3c28a3507cda0a5ec97f3de6f12f3c83b97bc1",
+        "coverage": {
+          "examined": 1,
+          "mode": "full",
+          "seed": null,
+          "selection": "text extraction from selected file",
+          "total": 1,
+          "unit": "files"
+        },
+        "inputs": [
+          "source_4621a06c619bcb061730a4372243dceff31e542ab108c3bd78d6cd2665ebc7b9"
+        ],
+        "limitations": [],
+        "measurements": {
+          "character_count": 40,
+          "sections": [
+            {
+              "reference": "line:1",
+              "text": "2979\t1524\n3643\t1524\n3643\t2188\n2979\t2188\n"
+            }
+          ],
+          "word_count": 8
+        },
+        "method": "document.extract",
+        "parameters": {
+          "derivative": "extracted_text"
+        },
+        "result_id": "result_97a572c25a688becd57946ec8196620b2c9ef7a1cc4399eeb1adc020a4995cea",
+        "schema_version": "1.0",
+        "status": "complete"
+      },
+      {
+        "artifacts": [
+          {
+            "artifact_id": "result_c4de8c6f3abd419f2ca23313f3c3188aa754eef69dea511662b50423e5796a40_0",
+            "media_type": "text/plain",
+            "relative_path": "results/result_c4de8c6f3abd419f2ca23313f3c3188aa754eef69dea511662b50423e5796a40.txt"
+          },
+          {
+            "artifact_id": "result_c4de8c6f3abd419f2ca23313f3c3188aa754eef69dea511662b50423e5796a40_1",
+            "media_type": "application/json",
+            "relative_path": "results/result_c4de8c6f3abd419f2ca23313f3c3188aa754eef69dea511662b50423e5796a40.json"
+          }
+        ],
+        "component_id": "component_b5b71d13c41bfe3b56258837b27cd1c7d0ef772475a7759234dcd9febe6935a9",
+        "coverage": {
+          "examined": 1,
+          "mode": "full",
+          "seed": null,
+          "selection": "text extraction from selected file",
+          "total": 1,
+          "unit": "files"
+        },
+        "inputs": [
+          "source_faaaca2123c5e0d7f0706dacdc92ac5365bfab7f791be39f2844d8ca07d8d780"
+        ],
+        "limitations": [],
+        "measurements": {
+          "character_count": 42,
+          "sections": [
+            {
+              "reference": "line:1",
+              "text": "7568\t3048\n10212\t3048\n10212\t5696\n7568\t5696\n"
+            }
+          ],
+          "word_count": 8
+        },
+        "method": "document.extract",
+        "parameters": {
+          "derivative": "extracted_text"
+        },
+        "result_id": "result_c4de8c6f3abd419f2ca23313f3c3188aa754eef69dea511662b50423e5796a40",
+        "schema_version": "1.0",
+        "status": "complete"
+      },
+      {
+        "artifacts": [
+          {
+            "artifact_id": "result_cc448dd10b347c931a776b8be5a68763b57a8738d6b367922d3578acdda6c0c8_0",
+            "media_type": "application/json",
+            "relative_path": "results/result_cc448dd10b347c931a776b8be5a68763b57a8738d6b367922d3578acdda6c0c8.json"
+          }
+        ],
+        "component_id": "component_6addf729632c7cc87e77e434ec8c36015b1ac7727afc7d736fb704eaac4d4444",
+        "coverage": {
+          "examined": 1,
+          "mode": "full",
+          "seed": null,
+          "selection": "selected files; frame coverage reported separately",
+          "total": 1,
+          "unit": "files"
+        },
+        "inputs": [
+          "source_5d39f52966905dcdaf6deeb117b255d6127ff336181f4f6388bdcc78454d310e"
+        ],
+        "limitations": [],
+        "measurements": {
+          "channels": 1,
+          "frame_count": 1,
+          "frame_coverage": {
+            "examined": 1,
+            "total": 1
+          },
+          "frames": [
+            {
+              "dtype": "uint8",
+              "index": 0,
+              "max": 1,
+              "mean": 0.13355065706261926,
+              "min": 0,
+              "quantiles": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            }
+          ],
+          "height": 876,
+          "mode": "L",
+          "width": 4260
+        },
+        "method": "image.inspect",
+        "parameters": {},
+        "result_id": "result_cc448dd10b347c931a776b8be5a68763b57a8738d6b367922d3578acdda6c0c8",
+        "schema_version": "1.0",
+        "status": "complete"
+      },
+      {
+        "artifacts": [
+          {
+            "artifact_id": "result_fd2dc6b2d029f04d1b699164f01fe29b4ae6b4e4c9fc0bd2e4c830ab1dfcfdb8_0",
+            "media_type": "text/plain",
+            "relative_path": "results/result_fd2dc6b2d029f04d1b699164f01fe29b4ae6b4e4c9fc0bd2e4c830ab1dfcfdb8.txt"
+          },
+          {
+            "artifact_id": "result_fd2dc6b2d029f04d1b699164f01fe29b4ae6b4e4c9fc0bd2e4c830ab1dfcfdb8_1",
+            "media_type": "application/json",
+            "relative_path": "results/result_fd2dc6b2d029f04d1b699164f01fe29b4ae6b4e4c9fc0bd2e4c830ab1dfcfdb8.json"
+          }
+        ],
+        "component_id": "component_83ec920edc59ce7c066d95d090bb22d30c650cde3ca9302d939772313380562f",
+        "coverage": {
+          "examined": 1,
+          "mode": "full",
+          "seed": null,
+          "selection": "text extraction from selected file",
+          "total": 1,
+          "unit": "files"
+        },
+        "inputs": [
+          "source_3be18b305482f108e956cfb561918f617a31dc3db2de866d193a016ba9859c95"
+        ],
+        "limitations": [],
+        "measurements": {
+          "character_count": 38,
+          "sections": [
+            {
+              "reference": "line:1",
+              "text": "1698\t696\n4338\t696\n4338\t3337\n1698\t3337\n"
+            }
+          ],
+          "word_count": 8
+        },
+        "method": "document.extract",
+        "parameters": {
+          "derivative": "extracted_text"
+        },
+        "result_id": "result_fd2dc6b2d029f04d1b699164f01fe29b4ae6b4e4c9fc0bd2e4c830ab1dfcfdb8",
+        "schema_version": "1.0",
+        "status": "complete"
+      }
+    ]
+  },
+  "model": "gpt-oss",
+  "phase": "semantics",
+  "request_number": 4,
+  "response": {
+    "components": [
+      {
+        "component_id": "component_6addf729632c7cc87e77e434ec8c36015b1ac7727afc7d736fb704eaac4d4444",
+        "documented_claims": [],
+        "hypotheses": [
+          "The TIFF likely contains a binary mask delineating ventricular structures."
+        ],
+        "measured_facts": [
+          {
+            "pointer": "/measurements/width",
+            "result_id": "result_cc448dd10b347c931a776b8be5a68763b57a8738d6b367922d3578acdda6c0c8",
+            "value": 4260
+          },
+          {
+            "pointer": "/measurements/height",
+            "result_id": "result_cc448dd10b347c931a776b8be5a68763b57a8738d6b367922d3578acdda6c0c8",
+            "value": 876
+          },
+          {
+            "pointer": "/measurements/channels",
+            "result_id": "result_cc448dd10b347c931a776b8be5a68763b57a8738d6b367922d3578acdda6c0c8",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "component_id": "component_bbb7d9a7c2b5bee8c1cfac675d3c28a3507cda0a5ec97f3de6f12f3c83b97bc1",
+        "documented_claims": [],
+        "hypotheses": [
+          "The text file probably summarizes ROI values for a single image."
+        ],
+        "measured_facts": [
+          {
+            "pointer": "/measurements/character_count",
+            "result_id": "result_97a572c25a688becd57946ec8196620b2c9ef7a1cc4399eeb1adc020a4995cea",
+            "value": 40
+          },
+          {
+            "pointer": "/measurements/word_count",
+            "result_id": "result_97a572c25a688becd57946ec8196620b2c9ef7a1cc4399eeb1adc020a4995cea",
+            "value": 8
+          }
+        ]
+      },
+      {
+        "component_id": "component_0851173dc230f9cbbe0cd3235c69f965c83154ad7dc5670d629d10be7ae6412c",
+        "documented_claims": [],
+        "hypotheses": [
+          "The document likely contains a brief numeric overview of ROI metrics."
+        ],
+        "measured_facts": [
+          {
+            "pointer": "/measurements/character_count",
+            "result_id": "result_2d2395002a8f2772952e37bdef93fcf475d1410da310f13fd11c3f8265d218b4",
+            "value": 40
+          },
+          {
+            "pointer": "/measurements/word_count",
+            "result_id": "result_2d2395002a8f2772952e37bdef93fcf475d1410da310f13fd11c3f8265d218b4",
+            "value": 8
+          }
+        ]
+      },
+      {
+        "component_id": "component_a60af936e0a2e42f17098cb9141ee553e684f6471fdd89c23f007332ded45f61",
+        "documented_claims": [],
+        "hypotheses": [
+          "The file probably records ROI summary data for a specific scan date."
+        ],
+        "measured_facts": [
+          {
+            "pointer": "/measurements/character_count",
+            "result_id": "result_833f66f0eb349bb79dee54914e8f4bd8473ffe9d69fd43e71a04a4cbde334c3a",
+            "value": 40
+          },
+          {
+            "pointer": "/measurements/word_count",
+            "result_id": "result_833f66f0eb349bb79dee54914e8f4bd8473ffe9d69fd43e71a04a4cbde334c3a",
+            "value": 8
+          }
+        ]
+      },
+      {
+        "component_id": "component_f936a035685a9d1acdf4c21c6c097454b86702d811f202f322fea92012bd6b6d",
+        "documented_claims": [],
+        "hypotheses": [
+          "This text likely lists ROI overview values for another image."
+        ],
+        "measured_facts": [
+          {
+            "pointer": "/measurements/character_count",
+            "result_id": "result_2603abae1e3e1c1bec395b7bc92b6ef6601829672e8a7269017e98611cdbbd59",
+            "value": 40
+          },
+          {
+            "pointer": "/measurements/word_count",
+            "result_id": "result_2603abae1e3e1c1bec395b7bc92b6ef6601829672e8a7269017e98611cdbbd59",
+            "value": 8
+          }
+        ]
+      },
+      {
+        "component_id": "component_b5b71d13c41bfe3b56258837b27cd1c7d0ef772475a7759234dcd9febe6935a9",
+        "documented_claims": [],
+        "hypotheses": [
+          "The document probably contains a short ROI summary for a later acquisition."
+        ],
+        "measured_facts": [
+          {
+            "pointer": "/measurements/character_count",
+            "result_id": "result_c4de8c6f3abd419f2ca23313f3c3188aa754eef69dea511662b50423e5796a40",
+            "value": 42
+          },
+          {
+            "pointer": "/measurements/word_count",
+            "result_id": "result_c4de8c6f3abd419f2ca23313f3c3188aa754eef69dea511662b50423e5796a40",
+            "value": 8
+          }
+        ]
+      },
+      {
+        "component_id": "component_83ec920edc59ce7c066d95d090bb22d30c650cde3ca9302d939772313380562f",
+        "documented_claims": [],
+        "hypotheses": [
+          "This text file likely provides an ROI overview for an earlier dataset entry."
+        ],
+        "measured_facts": [
+          {
+            "pointer": "/measurements/character_count",
+            "result_id": "result_fd2dc6b2d029f04d1b699164f01fe29b4ae6b4e4c9fc0bd2e4c830ab1dfcfdb8",
+            "value": 38
+          },
+          {
+            "pointer": "/measurements/word_count",
+            "result_id": "result_fd2dc6b2d029f04d1b699164f01fe29b4ae6b4e4c9fc0bd2e4c830ab1dfcfdb8",
+            "value": 8
+          }
+        ]
+      },
+      {
+        "component_id": "component_aac4ddb7a698749ce7801107a4fbfdf45f139d8a7fe94b08cd727b6b07ce35df",
+        "documented_claims": [],
+        "hypotheses": [
+          "The file probably contains ROI overview numbers for a specific scan."
+        ],
+        "measured_facts": [
+          {
+            "pointer": "/measurements/character_count",
+            "result_id": "result_578e19a3193ddbd480db09433cb09e6aca96e60c221e2ed61a7ae9fb1d6707c1",
+            "value": 40
+          },
+          {
+            "pointer": "/measurements/word_count",
+            "result_id": "result_578e19a3193ddbd480db09433cb09e6aca96e60c221e2ed61a7ae9fb1d6707c1",
+            "value": 8
+          }
+        ]
+      }
+    ]
+  }
+}

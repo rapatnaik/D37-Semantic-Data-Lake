@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from agents.investigator.contracts import ComponentRef, Inventory, SourceRef
 from agents.investigator.model import NRPModel, evidence_catalog, validate_semantics
-from agents.investigator.model_context import compact_context, restore_references, wire_context
+from agents.investigator.model_context import compact_context, restore_references, semantic_batches, wire_context
 
 
 class ModelContextAcceptance(unittest.TestCase):
@@ -66,6 +66,33 @@ class ModelContextAcceptance(unittest.TestCase):
         self.assertEqual(actual['components'][0]['component_id'], self.component)
         self.assertEqual(actual['components'][0]['measured_facts'][0],
                          {'result_id': self.result, 'pointer': '/measurements/row_count', 'value': 2})
+
+    def test_large_semantics_request_partitions_targets_and_keeps_shared_documents(self):
+        components = [{'component_id': f'c{i}', 'source_ids': [f's{i}']} for i in range(49)]
+        sources = [{'source_id': f's{i}'} for i in range(49)]
+        quote = {'source_id': 's48', 'reference': 'page:1', 'quote': 'Shared dictionary'}
+        context = {'inventory': {'components': components, 'sources': sources},
+                   'results': [{'component_id': c['component_id']} for c in components],
+                   'evidence_catalog': {'measured_facts': {c['component_id']: [] for c in components},
+                                        'documented_claims': [quote]}}
+        batches = list(semantic_batches(context))
+        self.assertEqual([len(b['inventory']['components']) for b in batches], [8, 8, 8, 8, 8, 8, 1])
+        self.assertEqual([c for b in batches for c in b['inventory']['components']], components)
+        for batch in batches:
+            ids = {c['component_id'] for c in batch['inventory']['components']}
+            self.assertEqual(set(batch['evidence_catalog']['measured_facts']), ids)
+            self.assertEqual({r['component_id'] for r in batch['results']}, ids)
+            self.assertEqual(batch['evidence_catalog']['documented_claims'], [quote])
+            self.assertIn({'source_id': 's48'}, batch['inventory']['sources'])
+
+    def test_malformed_reply_is_retained_and_retryable(self):
+        from agents.investigator.model import transient_error
+        data = {'choices': [{'message': {'content': '{"components": ['}}]}
+        with patch.dict(os.environ, {'NRP_KEY': 'synthetic-key'}), patch('agents.investigator.model.urlopen', return_value=BytesIO(json.dumps(data).encode())):
+            with self.assertRaises(json.JSONDecodeError) as caught:
+                NRPModel().complete(phase='semantics', context=self.context, timeout=5)
+        self.assertEqual(caught.exception.model_reply, '{"components": [')
+        self.assertTrue(transient_error(caught.exception))
 
     def test_references_round_trip_in_code_paths_keys_and_collision_text(self):
         value = {'d37ref_0': 'literal alias-like text', 'source': self.source,

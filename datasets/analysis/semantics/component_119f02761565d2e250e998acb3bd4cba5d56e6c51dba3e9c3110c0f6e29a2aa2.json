@@ -1,0 +1,24 @@
+{
+  "component_id": "component_119f02761565d2e250e998acb3bd4cba5d56e6c51dba3e9c3110c0f6e29a2aa2",
+  "documented_claims": [],
+  "hypotheses": [
+    "This near\u2011square image is probably a mask for a ventricular slice captured on 191108."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/width",
+      "result_id": "result_a38d2643a7fdf5ae5a87755b663d6b7b49b5e297e4acb50399e82cfb9bf95667",
+      "value": 2653
+    },
+    {
+      "pointer": "/measurements/height",
+      "result_id": "result_a38d2643a7fdf5ae5a87755b663d6b7b49b5e297e4acb50399e82cfb9bf95667",
+      "value": 2648
+    },
+    {
+      "pointer": "/measurements/channels",
+      "result_id": "result_a38d2643a7fdf5ae5a87755b663d6b7b49b5e297e4acb50399e82cfb9bf95667",
+      "value": 1
+    }
+  ]
+}

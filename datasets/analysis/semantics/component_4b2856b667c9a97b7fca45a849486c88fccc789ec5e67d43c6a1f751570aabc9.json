@@ -1,0 +1,24 @@
+{
+  "component_id": "component_4b2856b667c9a97b7fca45a849486c88fccc789ec5e67d43c6a1f751570aabc9",
+  "documented_claims": [],
+  "hypotheses": [
+    "Square mask likely representing the 200106 ventricular sample."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/width",
+      "result_id": "result_f36cc5127e625bd9136ed8e095c7d3c2ccb6bdbb0bdf40887de4c89aac5aef8d",
+      "value": 2640
+    },
+    {
+      "pointer": "/measurements/height",
+      "result_id": "result_f36cc5127e625bd9136ed8e095c7d3c2ccb6bdbb0bdf40887de4c89aac5aef8d",
+      "value": 2640
+    },
+    {
+      "pointer": "/measurements/channels",
+      "result_id": "result_f36cc5127e625bd9136ed8e095c7d3c2ccb6bdbb0bdf40887de4c89aac5aef8d",
+      "value": 1
+    }
+  ]
+}

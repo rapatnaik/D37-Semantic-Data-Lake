@@ -1,0 +1,686 @@
+{
+  "components": [
+    {
+      "component_id": "component_317e6332a4afb0de6ab8c193e18bdba50bef64a4d721f9588f5291e4325bcef7",
+      "kind": "table",
+      "selector": {},
+      "source_ids": [
+        "source_059093dd35196ff9e134ed0e096260be692d2c8580e8483a10a5aa3461c81267"
+      ]
+    },
+    {
+      "component_id": "component_5718cff6eec08927de56fe5771724a24fe1910a140cf5f1f660623db4d2a5153",
+      "kind": "table",
+      "selector": {},
+      "source_ids": [
+        "source_0102d3aae49aa2d0ea8aeae2c7be103c6be051a0c7798c234f7354fc45a7dc7d"
+      ]
+    },
+    {
+      "component_id": "component_01f856ffda8eeea7bb1f3623b511574c57f0c71a9b6c2c7ac22de53f5f6cf604",
+      "kind": "table",
+      "selector": {},
+      "source_ids": [
+        "source_f53949e51e368fc4fa97852889242a8ec93e2c1768e9e6c9b6347ef56ddd807d"
+      ]
+    },
+    {
+      "component_id": "component_d56a5b335ff271c185ad6fce634114f2c7628db9a18deaa65c02735e94da3a29",
+      "kind": "table",
+      "selector": {},
+      "source_ids": [
+        "source_5201ea7f0b64e27c871969dce922769838e4feb4e2100bf360e21b6be58c734e"
+      ]
+    },
+    {
+      "component_id": "component_8e1b18338e1e3bb80469cd2902ab8a6abc27a027c12ad9139e92d24198d7da2a",
+      "kind": "images",
+      "selector": {},
+      "source_ids": [
+        "source_baeed3bcda69609a2fc15e297d6f5377e7e1e3aa21113e4ac69ac0c0f04d9b04"
+      ]
+    },
+    {
+      "component_id": "component_596206260a885f11599b552fc4f2f6a15216d18188df668d6df0eb9ba13b504c",
+      "kind": "images",
+      "selector": {},
+      "source_ids": [
+        "source_621c20dbd7b876e0fb9ee7f594a9fbff5c0d3e9ce4d09db3283c4e1334bc4ba6"
+      ]
+    },
+    {
+      "component_id": "component_6d80f01dd82ac2086cdc43963ab9cb45f607ce9b95aa2bd49958b6997dd89add",
+      "kind": "images",
+      "selector": {},
+      "source_ids": [
+        "source_15a86be7e261dc5c809429296efba6c326fde8e149f6687f8ccc032aac7ad912"
+      ]
+    },
+    {
+      "component_id": "component_527286d40d5c308a4fd5dd213d604edd9f7c69c44d218e3b904faf732fa29034",
+      "kind": "images",
+      "selector": {},
+      "source_ids": [
+        "source_f1ca7f8cf3e9fe7de99aaa0542d532a6f501039c378c932b1c92629e992810d6"
+      ]
+    },
+    {
+      "component_id": "component_e104a12e5dfc9e5ab450388d999bc8aac75c911446b4310a3c65e6908ebcbfac",
+      "kind": "images",
+      "selector": {},
+      "source_ids": [
+        "source_0ad5232ae564f1a52e29a4abd583fb906daf96e580179b81aa323e0efc10498c"
+      ]
+    },
+    {
+      "component_id": "component_119f02761565d2e250e998acb3bd4cba5d56e6c51dba3e9c3110c0f6e29a2aa2",
+      "kind": "images",
+      "selector": {},
+      "source_ids": [
+        "source_21177322b729530186a9fd1aae842e70bfa72729b3fa84eb9782f6abdd06e6fd"
+      ]
+    },
+    {
+      "component_id": "component_984d23e215921bb0d18c82b2717eff6a42daa9d9dc652707c62df8a8ee05c9d2",
+      "kind": "images",
+      "selector": {},
+      "source_ids": [
+        "source_50b8fc66c6058e1ec34fac5ec376f163f7bbc762686ce968c55a8b6f20b6e669"
+      ]
+    },
+    {
+      "component_id": "component_ddfbada258f1089434c6f5a0983576ec6e7f5c657bbce22eec3b1e7913f66127",
+      "kind": "images",
+      "selector": {},
+      "source_ids": [
+        "source_7619a2f20b21c5c17ed152dd611debdff61a0cbde6c76d7a068d4284a7d1b4dc"
+      ]
+    },
+    {
+      "component_id": "component_c82068ffdc78f262805e10c1b4da86dc27d7d01fb7f868c6fcda47c33ec86783",
+      "kind": "images",
+      "selector": {},
+      "source_ids": [
+        "source_9461e6214c1d15be3d23522bd62be30bfa5ee9b259c2315e5c303260e761abac"
+      ]
+    },
+    {
+      "component_id": "component_4b2856b667c9a97b7fca45a849486c88fccc789ec5e67d43c6a1f751570aabc9",
+      "kind": "images",
+      "selector": {},
+      "source_ids": [
+        "source_2ff8acaf5a4606f6d48cda938362edab6af15608d15fb92f6a105ae8fff725f1"
+      ]
+    },
+    {
+      "component_id": "component_5aa384751ff288d7a17f7ac703213c6a43aee664d4baee7c57dc49e514402f00",
+      "kind": "images",
+      "selector": {},
+      "source_ids": [
+        "source_ecbc633e080aa7fa0d20ad64cb7ba77e2e8b21d3ea4a0e8ca3d336c346e7ee5b"
+      ]
+    },
+    {
+      "component_id": "component_4e409c03ced9773dd76dfca6b6ef023f2eb7b4fca77fea1b148aa13847c47622",
+      "kind": "images",
+      "selector": {},
+      "source_ids": [
+        "source_e441c2f4f27c94d0477edf09aac7b661a50d04c11e948fc6d63b772fb30f09de"
+      ]
+    },
+    {
+      "component_id": "component_6addf729632c7cc87e77e434ec8c36015b1ac7727afc7d736fb704eaac4d4444",
+      "kind": "images",
+      "selector": {},
+      "source_ids": [
+        "source_5d39f52966905dcdaf6deeb117b255d6127ff336181f4f6388bdcc78454d310e"
+      ]
+    },
+    {
+      "component_id": "component_bbb7d9a7c2b5bee8c1cfac675d3c28a3507cda0a5ec97f3de6f12f3c83b97bc1",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_4621a06c619bcb061730a4372243dceff31e542ab108c3bd78d6cd2665ebc7b9"
+      ]
+    },
+    {
+      "component_id": "component_0851173dc230f9cbbe0cd3235c69f965c83154ad7dc5670d629d10be7ae6412c",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_f9bdedaaa0d71b767dba727d7b4eaf4681d7eb2d945dee590e6eaf52244e6704"
+      ]
+    },
+    {
+      "component_id": "component_a60af936e0a2e42f17098cb9141ee553e684f6471fdd89c23f007332ded45f61",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_a8cb30630c4ef2419ce00ea0912c66c080c8626e56121d5fa3131aaf4578ca8f"
+      ]
+    },
+    {
+      "component_id": "component_f936a035685a9d1acdf4c21c6c097454b86702d811f202f322fea92012bd6b6d",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_ebae34d349a4401e11ed61b30e9188df449884b0a30be716515f9481cb56a860"
+      ]
+    },
+    {
+      "component_id": "component_b5b71d13c41bfe3b56258837b27cd1c7d0ef772475a7759234dcd9febe6935a9",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_faaaca2123c5e0d7f0706dacdc92ac5365bfab7f791be39f2844d8ca07d8d780"
+      ]
+    },
+    {
+      "component_id": "component_83ec920edc59ce7c066d95d090bb22d30c650cde3ca9302d939772313380562f",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_3be18b305482f108e956cfb561918f617a31dc3db2de866d193a016ba9859c95"
+      ]
+    },
+    {
+      "component_id": "component_aac4ddb7a698749ce7801107a4fbfdf45f139d8a7fe94b08cd727b6b07ce35df",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_99a9efe4b6fccb1e7257e9743e3ddc08355796451c2a9ae270ecd22bb6d3d40c"
+      ]
+    },
+    {
+      "component_id": "component_988a18409a3e7d1bbf9e639c621311dbdd508b652e5c22eeb0860a01b81f1f5e",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_a7ef31082ac8ec4e938787618efab1f7c337c3777149d0f1fa7c831d34b9a929"
+      ]
+    },
+    {
+      "component_id": "component_fcb376725b9358c091e4ecaed52ff2becd46bc46cd6f242cba0d0d33d499fff4",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_7502e359e8c66194e91449c9e2639732768461eebbb561d957d0d2ced728713a"
+      ]
+    },
+    {
+      "component_id": "component_cd9bebf8d3ae6bf7295122298643f023e081fa01003c82f62b9ed949f24ea60e",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_6936bf911d036f1c52755af024a96ddb77e32ad3a154e276af41f8f63b68fa41"
+      ]
+    },
+    {
+      "component_id": "component_6ee274ecd95442eca94d0c77640044a30f8466be62d8ddc683ad032c5457f87d",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_1dc9fd8361e42397c75211594f96889b90a34c31178a607407d1edce78dbaa2e"
+      ]
+    },
+    {
+      "component_id": "component_2a81e8bc05c1d4b25bae7338fbef66e210edda0225377df826fe70c16b7e970e",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_b7e8ef677d18ee47c621b68b608cf721616350f27f19ccb84a797b4d5215cffe"
+      ]
+    },
+    {
+      "component_id": "component_72c7ec1473098ee89ada34555c9b9c8fec2d6645c62359a8d6b381b0d5bada0d",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_bec40176daefbcfb20dd3242ea78ce2894c9d0e7892ad679a76dd8c182fb0553"
+      ]
+    },
+    {
+      "component_id": "component_16a06f9c29ed7a06c808092322d062d8ea129511c8c61769a54ad5a31aa6f103",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_4b86faac12773df85fa0cdc47f50ad4aa727fe6314a5cbfa4e3cc04c3ca7ca3f"
+      ]
+    },
+    {
+      "component_id": "component_13e89bbe12a05ee96095884ab3d10e28fd57e7f8943a5c16abd92bd774d36efa",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_62713ef615da28e7ee21d40c239caab5c7d472b7d4637d6ff0ab266e4e8d5f99"
+      ]
+    },
+    {
+      "component_id": "component_258ba9b93d157a47e52dcaf8845bd0171e7f831b2bfc4bb7f63d571d2bb90ff0",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_36ab0357d9aa7815bd8b36f0d0494f55e28ad0fab8961344ecbf79ab00b9e3b2"
+      ]
+    },
+    {
+      "component_id": "component_9ff5e178cde93c394557d57a6b92c21a209d5ac3443482fd2a6ab1d62ebe91c7",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_e70df17e27d5cbd4bc1b9e2dd99fe408985ce31827180daaf044599ae02c9dee"
+      ]
+    },
+    {
+      "component_id": "component_c31a3442f7f0a87101aca536b86473b918e6580d86aee121ccf84665964a33c7",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_5bc52f693de03c0f8c877b8b9debd4585c5cef21cd04e24382306e3ec851aff9"
+      ]
+    },
+    {
+      "component_id": "component_10b2e185b82e140f2f289cb4b413010630b9b565354f8ec141196f580d08057a",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_53e6dca07843a42f70c4aacc3329d748d4119cee953efc7037b7dc48405f9310"
+      ]
+    },
+    {
+      "component_id": "component_7ae31cad42d2bcd98af07eff09b866e14cf46859748a18e466dec49980d4ced6",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_05ca7e6f178bcb1c5c189d4c62062e611e573c1ed834b199b0ffa4381a63d48c"
+      ]
+    },
+    {
+      "component_id": "component_803953c50d551c54a6e95f1e5d74adce00738b2bf698695e388d08378c2a1835",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_e6f3eb780a891f878673494772fcf7fac6005e363a23c06d78a89287905bfca8"
+      ]
+    },
+    {
+      "component_id": "component_0d9e452e7c00515cab3cd58f036028d04bfc75eba12be86e1759660744d18d69",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_dff941397fa92e99adafb6b638b330fe8c62f1ba108f58e7d0620b0255bb8001"
+      ]
+    },
+    {
+      "component_id": "component_b802268f3b59a5dd20b0a5d99adc9d716fbffcae3c32ee7ce1fa07f172d71e74",
+      "kind": "unknown",
+      "selector": {},
+      "source_ids": [
+        "source_e6f6f91d83ff42dd3c5fa3f4ce6f3521afa14d033d7b7bbd69033332ef1ba5e3"
+      ]
+    },
+    {
+      "component_id": "component_a7e8c0b67999063f6b9e61cef252b866c0ab29c4a29602dd5f16a39c5bfa7f67",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+      ]
+    },
+    {
+      "component_id": "component_cb19d13bbdc0e962f9b250a64014a1cd42c2bf152805c894ad0e02243429b01d",
+      "kind": "documents",
+      "selector": {},
+      "source_ids": [
+        "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+      ]
+    }
+  ],
+  "limitations": [
+    "CSV/TSV and text labels use UTF-8 prefixes and extensions; parsing is not validated.",
+    "Discovery does not measure table records, image pixels, or document contents.",
+    "Format candidates use signatures and at most 4096 prefix bytes; contents are not profiled.",
+    "Hidden entries, common credential names, caches, and all symlinks are excluded; secret contents are not detected.",
+    "Unsupported input retained without analysis: ventricular data/fibrosisAnalysis.m"
+  ],
+  "schema_version": "1.0",
+  "sources": [
+    {
+      "format": "csv",
+      "mtime_ns": 1793858340510326858,
+      "relative_path": "cleaned/cardiovascular_cleaned.csv",
+      "sha256": "ba696fdc3826c5ff613db12005e063384be9ca302edea4667d7842e95d74b5db",
+      "size_bytes": 46663,
+      "source_id": "source_059093dd35196ff9e134ed0e096260be692d2c8580e8483a10a5aa3461c81267"
+    },
+    {
+      "format": "csv",
+      "mtime_ns": 1793858340510470358,
+      "relative_path": "cleaned/heart_disease_cleaned.csv",
+      "sha256": "0cbdde81ac20d954ddffb8134edbba0f6b3628afb1eab4f2e5f452a98820c1f1",
+      "size_bytes": 12748,
+      "source_id": "source_0102d3aae49aa2d0ea8aeae2c7be103c6be051a0c7798c234f7354fc45a7dc7d"
+    },
+    {
+      "format": "csv",
+      "mtime_ns": 1793858340510769316,
+      "relative_path": "original/Cardiovascular_Disease_Dataset.csv",
+      "sha256": "9376367dde41e79e432d6402ea5d9e44223fc318ff54ed09966d721923947d1e",
+      "size_bytes": 43633,
+      "source_id": "source_f53949e51e368fc4fa97852889242a8ec93e2c1768e9e6c9b6347ef56ddd807d"
+    },
+    {
+      "format": "csv",
+      "mtime_ns": 1793858340510854024,
+      "relative_path": "original/heart_disease.csv",
+      "sha256": "deac608b5e87af987b4fb29f8066b50edfbfed8b70a83251ae4cdc3f1ea13438",
+      "size_bytes": 13585,
+      "source_id": "source_5201ea7f0b64e27c871969dce922769838e4feb4e2100bf360e21b6be58c734e"
+    },
+    {
+      "format": "tiff",
+      "mtime_ns": 1794519186211163691,
+      "relative_path": "ventricular data/Masks/190930_1_Mask.tif",
+      "sha256": "07cbaf6a4ca1201795e920dcf2ab495a5b34caa82b888e1800973199b3466721",
+      "size_bytes": 7326352,
+      "source_id": "source_baeed3bcda69609a2fc15e297d6f5377e7e1e3aa21113e4ac69ac0c0f04d9b04"
+    },
+    {
+      "format": "tiff",
+      "mtime_ns": 1794519186216687423,
+      "relative_path": "ventricular data/Masks/191007_1_Mask.tif",
+      "sha256": "3a03558e515e4108459b7e913f496733bb7ea3c126a0311913c07894a3a20bc2",
+      "size_bytes": 6971360,
+      "source_id": "source_621c20dbd7b876e0fb9ee7f594a9fbff5c0d3e9ce4d09db3283c4e1334bc4ba6"
+    },
+    {
+      "format": "tiff",
+      "mtime_ns": 1794519186225244042,
+      "relative_path": "ventricular data/Masks/191017_1_Mask.tif",
+      "sha256": "263955efa932d0731ea2d0b9c8d6be4dc968d103d08025a1e229007a199ebfbd",
+      "size_bytes": 7001476,
+      "source_id": "source_15a86be7e261dc5c809429296efba6c326fde8e149f6687f8ccc032aac7ad912"
+    },
+    {
+      "format": "tiff",
+      "mtime_ns": 1794519186229027850,
+      "relative_path": "ventricular data/Masks/191017_5_Mask.tif",
+      "sha256": "1dbfa007e1d6d1df15fea1083343b6f040f5046e3bbd59811043d8e7293931a2",
+      "size_bytes": 6972404,
+      "source_id": "source_f1ca7f8cf3e9fe7de99aaa0542d532a6f501039c378c932b1c92629e992810d6"
+    },
+    {
+      "format": "tiff",
+      "mtime_ns": 1794519186233057867,
+      "relative_path": "ventricular data/Masks/191101_1_Mask.tif",
+      "sha256": "52620e4541e860e398f4f068f6db6f9aee06abf36c42aa22a4e3920766ca6e53",
+      "size_bytes": 6449350,
+      "source_id": "source_0ad5232ae564f1a52e29a4abd583fb906daf96e580179b81aa323e0efc10498c"
+    },
+    {
+      "format": "tiff",
+      "mtime_ns": 1794519186239296352,
+      "relative_path": "ventricular data/Masks/191108_1_Mask.tif",
+      "sha256": "b54dad9a3241fb3edd7a7ece1532a7f6f3dfab3a0b73f07c30ac26926b62aed0",
+      "size_bytes": 7025372,
+      "source_id": "source_21177322b729530186a9fd1aae842e70bfa72729b3fa84eb9782f6abdd06e6fd"
+    },
+    {
+      "format": "tiff",
+      "mtime_ns": 1794519186243199701,
+      "relative_path": "ventricular data/Masks/191210_4_Mask.tif",
+      "sha256": "a1e3432a055d491f13f3889d73cc01a0e01a5234087e752ec1561a5eeb459b53",
+      "size_bytes": 6969764,
+      "source_id": "source_50b8fc66c6058e1ec34fac5ec376f163f7bbc762686ce968c55a8b6f20b6e669"
+    },
+    {
+      "format": "tiff",
+      "mtime_ns": 1794519186248619058,
+      "relative_path": "ventricular data/Masks/191211_3_Mask.tif",
+      "sha256": "ff6562f2272befee3263aa1bd86237e63ffb17350117bcfb1bb012d2c738eac8",
+      "size_bytes": 6969828,
+      "source_id": "source_7619a2f20b21c5c17ed152dd611debdff61a0cbde6c76d7a068d4284a7d1b4dc"
+    },
+    {
+      "format": "tiff",
+      "mtime_ns": 1794519186255064210,
+      "relative_path": "ventricular data/Masks/200102_1_Mask.tif",
+      "sha256": "d9ef6068e1821ed366a2a97e0b256f4aa8075fd2051f321c3074ddb03f861259",
+      "size_bytes": 7871152,
+      "source_id": "source_9461e6214c1d15be3d23522bd62be30bfa5ee9b259c2315e5c303260e761abac"
+    },
+    {
+      "format": "tiff",
+      "mtime_ns": 1794519186260940443,
+      "relative_path": "ventricular data/Masks/200106_2_Mask.tif",
+      "sha256": "26c2a445d95671f87a1a5dcb84dabc7571a7c2fdf96ac07a1e5163236af419af",
+      "size_bytes": 6969828,
+      "source_id": "source_2ff8acaf5a4606f6d48cda938362edab6af15608d15fb92f6a105ae8fff725f1"
+    },
+    {
+      "format": "tiff",
+      "mtime_ns": 1794519186264075581,
+      "relative_path": "ventricular data/Masks/200214_1_Mask.tif",
+      "sha256": "3201689f7795d5c5b2d9d7560dc8cb29378e0a3d478bd3090533c8d476e855b7",
+      "size_bytes": 6691044,
+      "source_id": "source_ecbc633e080aa7fa0d20ad64cb7ba77e2e8b21d3ea4a0e8ca3d336c346e7ee5b"
+    },
+    {
+      "format": "tiff",
+      "mtime_ns": 1794519186269892356,
+      "relative_path": "ventricular data/Masks/200219_1_Mask.tif",
+      "sha256": "1167d5d1e8da92c60f90fd2c7740d443a3a96df514dba39b4a6a281b8d2cfd0c",
+      "size_bytes": 6969748,
+      "source_id": "source_e441c2f4f27c94d0477edf09aac7b661a50d04c11e948fc6d63b772fb30f09de"
+    },
+    {
+      "format": "tiff",
+      "mtime_ns": 1794519186272569034,
+      "relative_path": "ventricular data/Masks/200318_2_Mask.tif",
+      "sha256": "ba852352cee850548d1233155b7a212fc04cd274ab750d19e36ff55dd6338649",
+      "size_bytes": 3731988,
+      "source_id": "source_5d39f52966905dcdaf6deeb117b255d6127ff336181f4f6388bdcc78454d310e"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186274050540,
+      "relative_path": "ventricular data/ROIvalues/190913_1_overview.txt",
+      "sha256": "52261a91d795ae2effb58366e1780783dd3136d4699beca6d1ac6d0d11e67291",
+      "size_bytes": 40,
+      "source_id": "source_4621a06c619bcb061730a4372243dceff31e542ab108c3bd78d6cd2665ebc7b9"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186274089374,
+      "relative_path": "ventricular data/ROIvalues/190930_1_overview.txt",
+      "sha256": "549b092088fdd1ffee7c81ceb0ac38881c14224c7a7b0005a9647f4c185932f5",
+      "size_bytes": 40,
+      "source_id": "source_f9bdedaaa0d71b767dba727d7b4eaf4681d7eb2d945dee590e6eaf52244e6704"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186274123415,
+      "relative_path": "ventricular data/ROIvalues/191007_1_overview.txt",
+      "sha256": "f0ac5ea4d3982e120ec867c5902e3854118d1a7d305e018107a92c2bf414cbc8",
+      "size_bytes": 40,
+      "source_id": "source_a8cb30630c4ef2419ce00ea0912c66c080c8626e56121d5fa3131aaf4578ca8f"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186274160374,
+      "relative_path": "ventricular data/ROIvalues/191007_2_overview.txt",
+      "sha256": "073b498876d2b071f6e670344ab750ed090329589e68eb9254a0b2a06e729da8",
+      "size_bytes": 40,
+      "source_id": "source_ebae34d349a4401e11ed61b30e9188df449884b0a30be716515f9481cb56a860"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186274196332,
+      "relative_path": "ventricular data/ROIvalues/191017_1_overview.txt",
+      "sha256": "92844231a8aa5cc8521aabe3f42d266d6929941fa7dee9c178b8f3f0ed05bf3b",
+      "size_bytes": 42,
+      "source_id": "source_faaaca2123c5e0d7f0706dacdc92ac5365bfab7f791be39f2844d8ca07d8d780"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186274229666,
+      "relative_path": "ventricular data/ROIvalues/191017_5_overview.txt",
+      "sha256": "3ac08f1b6ce7344bb27234b06d7e460c18337da2c058a1bdf0446094990efe0a",
+      "size_bytes": 38,
+      "source_id": "source_3be18b305482f108e956cfb561918f617a31dc3db2de866d193a016ba9859c95"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186274262333,
+      "relative_path": "ventricular data/ROIvalues/191101_1_overview.txt",
+      "sha256": "0fc0532a1e890a66d96d0b4ac281038593d3070a39e9d3bc772dc935fbdb8c5c",
+      "size_bytes": 40,
+      "source_id": "source_99a9efe4b6fccb1e7257e9743e3ddc08355796451c2a9ae270ecd22bb6d3d40c"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186274298833,
+      "relative_path": "ventricular data/ROIvalues/191107_2_overview.txt",
+      "sha256": "5274847bf81c377f3440845ac2bb20f62c2f09f05deeee427326378210efaa2c",
+      "size_bytes": 40,
+      "source_id": "source_a7ef31082ac8ec4e938787618efab1f7c337c3777149d0f1fa7c831d34b9a929"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186274332791,
+      "relative_path": "ventricular data/ROIvalues/191108_1_overview.txt",
+      "sha256": "13aa0c6c103df0cf62a4523d00fc034fa532ebfe6b99df03107bb6838ac64201",
+      "size_bytes": 42,
+      "source_id": "source_7502e359e8c66194e91449c9e2639732768461eebbb561d957d0d2ced728713a"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186274372458,
+      "relative_path": "ventricular data/ROIvalues/191114_3_overview.txt",
+      "sha256": "62e5dfa21bae72c59c588247a7aa8f89bb60945bc61075f780c0dd8477c3d14f",
+      "size_bytes": 40,
+      "source_id": "source_6936bf911d036f1c52755af024a96ddb77e32ad3a154e276af41f8f63b68fa41"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186274701168,
+      "relative_path": "ventricular data/ROIvalues/191125_1_overview.txt",
+      "sha256": "b67fd978acd42a34bd0688cf2c1710419ec83f05ef23c56935b5bc4f51844ffe",
+      "size_bytes": 42,
+      "source_id": "source_1dc9fd8361e42397c75211594f96889b90a34c31178a607407d1edce78dbaa2e"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186274734918,
+      "relative_path": "ventricular data/ROIvalues/191206_3_overview.txt",
+      "sha256": "63520f2b3adc845ab752fd767ef2529615eb8fda34fe42479e3b5134317e77ac",
+      "size_bytes": 40,
+      "source_id": "source_b7e8ef677d18ee47c621b68b608cf721616350f27f19ccb84a797b4d5215cffe"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186274770460,
+      "relative_path": "ventricular data/ROIvalues/191210_4_overview.txt",
+      "sha256": "4cb01ae86a04974f453bb5e2a8732779f801182d925629be7091955ba466b601",
+      "size_bytes": 40,
+      "source_id": "source_bec40176daefbcfb20dd3242ea78ce2894c9d0e7892ad679a76dd8c182fb0553"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186274802877,
+      "relative_path": "ventricular data/ROIvalues/191211_3_overview.txt",
+      "sha256": "a08030322c1a910626ab26d6d4c523d661ee2be431baa00961d39165edcfb049",
+      "size_bytes": 40,
+      "source_id": "source_4b86faac12773df85fa0cdc47f50ad4aa727fe6314a5cbfa4e3cc04c3ca7ca3f"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186274839043,
+      "relative_path": "ventricular data/ROIvalues/200102_1_overview.txt",
+      "sha256": "bd0660d0d714ae97fdea82254a303f1cccf771634509fc3329d2ea4e32c4e553",
+      "size_bytes": 40,
+      "source_id": "source_62713ef615da28e7ee21d40c239caab5c7d472b7d4637d6ff0ab266e4e8d5f99"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186274875044,
+      "relative_path": "ventricular data/ROIvalues/200106_2_overview.txt",
+      "sha256": "06125291c9c707bc0d662816fb497bafe0bebf2de73043b2c481fe828d78e55d",
+      "size_bytes": 40,
+      "source_id": "source_36ab0357d9aa7815bd8b36f0d0494f55e28ad0fab8961344ecbf79ab00b9e3b2"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186274913377,
+      "relative_path": "ventricular data/ROIvalues/200214_1_overview.txt",
+      "sha256": "aa9b7d3540f180345bbb946e3898dbe1d216d1784135d8d03df521bf1e227f99",
+      "size_bytes": 38,
+      "source_id": "source_e70df17e27d5cbd4bc1b9e2dd99fe408985ce31827180daaf044599ae02c9dee"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186274947044,
+      "relative_path": "ventricular data/ROIvalues/200219_1_overview.txt",
+      "sha256": "302aa2c789e0550264ad59ffaf9d9785974f4dc435a73c6bea4e9f3e54182186",
+      "size_bytes": 40,
+      "source_id": "source_5bc52f693de03c0f8c877b8b9debd4585c5cef21cd04e24382306e3ec851aff9"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186274982836,
+      "relative_path": "ventricular data/ROIvalues/200318_1_overview.txt",
+      "sha256": "3baf541288d8fdb6bc421bc15004784b592483a89f503db06e6002df84beed09",
+      "size_bytes": 40,
+      "source_id": "source_53e6dca07843a42f70c4aacc3329d748d4119cee953efc7037b7dc48405f9310"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186275021003,
+      "relative_path": "ventricular data/ROIvalues/200318_2_overview.txt",
+      "sha256": "6d9b86d66b55091358d98bcb36e51a1515b0ec1a2ffcb91110eadf683a9ab69b",
+      "size_bytes": 40,
+      "source_id": "source_05ca7e6f178bcb1c5c189d4c62062e611e573c1ed834b199b0ffa4381a63d48c"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186275058336,
+      "relative_path": "ventricular data/ROIvalues/200502_2_overview.txt",
+      "sha256": "fde64d3b88656425f1c91fe62ef1e9053e143088c23c954d7ea4726f578c8c56",
+      "size_bytes": 40,
+      "source_id": "source_e6f3eb780a891f878673494772fcf7fac6005e363a23c06d78a89287905bfca8"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186275207712,
+      "relative_path": "ventricular data/ROIvalues/201125_1_overview.txt",
+      "sha256": "6529166d582e52cc82ad1da53107ba9c2047a37713a6f367ecd1e7e9e52a0643",
+      "size_bytes": 44,
+      "source_id": "source_dff941397fa92e99adafb6b638b330fe8c62f1ba108f58e7d0620b0255bb8001"
+    },
+    {
+      "format": "unknown",
+      "mtime_ns": 1794519186275330879,
+      "relative_path": "ventricular data/fibrosisAnalysis.m",
+      "sha256": "0ae83524e2e26c3860c3d7c459f269ea84cca940ed2f800f4b50130dd26982d9",
+      "size_bytes": 16347,
+      "source_id": "source_e6f6f91d83ff42dd3c5fa3f4ce6f3521afa14d033d7b7bbd69033332ef1ba5e3"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186275372337,
+      "relative_path": "ventricular data/orientationStack.txt",
+      "sha256": "8ad9b9387fba65a77991325a0d0e94842eb286179fb81a3cd5c155a57f27ab2e",
+      "size_bytes": 280,
+      "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+    },
+    {
+      "format": "txt",
+      "mtime_ns": 1794519186275426337,
+      "relative_path": "ventricular data/sankarankutty_readme_20210921.txt",
+      "sha256": "0548f3c3ff89307e545319b879fa791f1e43c348d72b9e86ff8fae5355cae71f",
+      "size_bytes": 9950,
+      "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+    }
+  ]
+}

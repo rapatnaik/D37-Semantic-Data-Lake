@@ -8,6 +8,7 @@ import os
 import ssl
 from pathlib import Path
 import tempfile
+import threading
 import time
 import unittest
 from unittest.mock import patch
@@ -21,8 +22,14 @@ def reply(request, **kwargs):
     if phase == 'investigate':
         content = {'actions': [], 'recommendations': ['Confirm the units with the data owner.']}
     elif phase == 'semantics':
+        content_tasks = {cid for cid, task in context.get('content_tasks', {}).items() if task['evidence']}
         content = {'components': [{'component_id': c['component_id'],
-            'measured_facts': [], 'documented_claims': [], 'hypotheses': ['Units require documentation.']}
+            'measured_facts': [], 'documented_claims': [],
+            'hypotheses': ['The supplied excerpt is a test document.'] if c['component_id'] in content_tasks else [],
+            **({'content_evidence': [1]} if c['component_id'] in content_tasks else {}),
+            'column_descriptions': [{'column': name, 'meaning': 'A value in the test dataset.',
+                                     'evidence': 'The header and sample values identify this field.'}
+                                    for name in context['column_tasks'].get(c['component_id'], {})]}
             for c in context['inventory']['components']]}
     elif phase == 'critique':
         content = {'judgment': 'Coverage is explicitly reported.', 'concerns': [], 'acceptable': True}
@@ -102,11 +109,33 @@ class PipelineAcceptance(unittest.TestCase):
                 self.assertEqual(cli.main([str(root), '--json', '--model-timeout', '1']), 0)
             self.assertEqual(json.loads(output.getvalue())['status'], 'complete')
             self.assertEqual(phases, ['investigate', 'semantics', 'semantics', 'critique'])
-            self.assertIn('retrying (1/1)', messages.getvalue())
+            self.assertIn('Request timed out (timeout 1s); retrying (1/1)', messages.getvalue())
             self.assertIn('Semantics:', messages.getvalue())
             self.assertIn('Replay:', messages.getvalue())
             manifest = json.loads((root / 'analysis/manifest.json').read_text())
             self.assertEqual(manifest['model_requests'], 4)
+
+    def test_semantic_batches_overlap_and_keep_their_request_numbers(self):
+        cli = importlib.import_module('agents.investigator.cli')
+        model = importlib.import_module('agents.investigator.model')
+        overlap = threading.Barrier(2)
+        def parallel_reply(request, **kwargs):
+            prompt = json.loads(json.loads(request.data)['messages'][-1]['content'])
+            if prompt['phase'] == 'semantics':
+                overlap.wait(timeout=10)
+            return reply(request, **kwargs)
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for index in range(9):
+                (root / f'note_{index}.txt').write_text(f'Document {index}')
+            with patch.dict(os.environ, {'NRP_KEY': 'synthetic-key'}), patch.object(model, 'urlopen', side_effect=parallel_reply), redirect_stderr(StringIO()), redirect_stdout(StringIO()):
+                self.assertEqual(cli.main([str(root), '--json']), 0)
+            logs = [json.loads(p.read_text()) for p in (root / 'analysis/logs').glob('model-*.json')]
+            batches = [event for event in logs if event['phase'] == 'semantics']
+            self.assertEqual(sorted(event['request_number'] for event in batches), [2, 3])
+            self.assertEqual(sorted(len(event['response']['components']) for event in batches), [1, 8])
+            self.assertEqual(len(list((root / 'analysis/semantics').glob('*.json'))), 9)
 
     def test_long_model_wait_emits_a_heartbeat(self):
         cli = importlib.import_module('agents.investigator.cli')

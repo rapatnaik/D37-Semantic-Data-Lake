@@ -1,0 +1,24 @@
+{
+  "component_id": "component_c82068ffdc78f262805e10c1b4da86dc27d7d01fb7f868c6fcda47c33ec86783",
+  "documented_claims": [],
+  "hypotheses": [
+    "A wide, landscape\u2011oriented mask likely covering a larger ventricular region (200102)."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/width",
+      "result_id": "result_7ab3408eece79666e4d601030e42a29457cc5abe1b92fe52352ef61e91d6ee9a",
+      "value": 4240
+    },
+    {
+      "pointer": "/measurements/height",
+      "result_id": "result_7ab3408eece79666e4d601030e42a29457cc5abe1b92fe52352ef61e91d6ee9a",
+      "value": 1856
+    },
+    {
+      "pointer": "/measurements/channels",
+      "result_id": "result_7ab3408eece79666e4d601030e42a29457cc5abe1b92fe52352ef61e91d6ee9a",
+      "value": 1
+    }
+  ]
+}

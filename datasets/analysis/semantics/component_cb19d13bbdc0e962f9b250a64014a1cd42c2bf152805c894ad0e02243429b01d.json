@@ -1,0 +1,30 @@
+{
+  "component_id": "component_cb19d13bbdc0e962f9b250a64014a1cd42c2bf152805c894ad0e02243429b01d",
+  "documented_claims": [
+    {
+      "quote": "This sankarankutty_readme_20210610.txt file was generated on 20210601 by Aparna C Sankarankutty",
+      "reference": "line:1",
+      "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+    },
+    {
+      "quote": "This README.txt file was edited on 20210921 by Tina Kirkham",
+      "reference": "line:1",
+      "source_id": "source_5c779543ca2805d772ae0af3b505b365eb3b7fcdfe7fdd920877920c50afc72e"
+    }
+  ],
+  "hypotheses": [
+    "The document appears to be a README tracking file creation and edit history."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/character_count",
+      "result_id": "result_372b3301c2a815ded12584adad2f91937b87d376d777352651d75ed8be52b94c",
+      "value": 9950
+    },
+    {
+      "pointer": "/measurements/word_count",
+      "result_id": "result_372b3301c2a815ded12584adad2f91937b87d376d777352651d75ed8be52b94c",
+      "value": 1366
+    }
+  ]
+}

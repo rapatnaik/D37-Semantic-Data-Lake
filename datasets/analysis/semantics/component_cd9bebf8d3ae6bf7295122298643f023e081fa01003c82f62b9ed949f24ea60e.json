@@ -1,0 +1,19 @@
+{
+  "component_id": "component_cd9bebf8d3ae6bf7295122298643f023e081fa01003c82f62b9ed949f24ea60e",
+  "documented_claims": [],
+  "hypotheses": [
+    "The file likely contains a short description or label associated with a ventricular ROI overview."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/character_count",
+      "result_id": "result_c2663ff337bebf89f2cfc1ab69adfc8bf0deb52cb150898ba1eebd711de8b78a",
+      "value": 40
+    },
+    {
+      "pointer": "/measurements/word_count",
+      "result_id": "result_c2663ff337bebf89f2cfc1ab69adfc8bf0deb52cb150898ba1eebd711de8b78a",
+      "value": 8
+    }
+  ]
+}

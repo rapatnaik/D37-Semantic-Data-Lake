@@ -1,0 +1,30 @@
+{
+  "component_id": "component_258ba9b93d157a47e52dcaf8845bd0171e7f831b2bfc4bb7f63d571d2bb90ff0",
+  "documented_claims": [
+    {
+      "quote": "6870\t3752",
+      "reference": "line:1",
+      "source_id": "source_36ab0357d9aa7815bd8b36f0d0494f55e28ad0fab8961344ecbf79ab00b9e3b2"
+    },
+    {
+      "quote": "9510\t3752",
+      "reference": "line:1",
+      "source_id": "source_36ab0357d9aa7815bd8b36f0d0494f55e28ad0fab8961344ecbf79ab00b9e3b2"
+    }
+  ],
+  "hypotheses": [
+    "The document likely contains paired numeric measurements, possibly coordinates or indices."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/character_count",
+      "result_id": "result_6d8f1b970a65f822f0c20375f625c1d410fc32baf285a3e5e10e8d27b3e310d2",
+      "value": 40
+    },
+    {
+      "pointer": "/measurements/word_count",
+      "result_id": "result_6d8f1b970a65f822f0c20375f625c1d410fc32baf285a3e5e10e8d27b3e310d2",
+      "value": 8
+    }
+  ]
+}

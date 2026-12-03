@@ -148,7 +148,7 @@ json.dump(records, sys.stdout)
             path = contained(dataset_root, source.relative_path, must_exist=True)
             if ',' in str(path):
                 raise ValueError('Docker bind paths containing commas are unsupported')
-            if sha256(path) != source.sha256:
+            if source.sha256 is None or sha256(path) != source.sha256:
                 raise ValueError('Source hash changed before execution')
             command += ['--mount', f'type=bind,src={path},dst=/inputs/{source_id}{path.suffix},readonly']
         command += [image_id, '-I', '/program/runner.py']

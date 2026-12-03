@@ -1,0 +1,30 @@
+{
+  "component_id": "component_9ff5e178cde93c394557d57a6b92c21a209d5ac3443482fd2a6ab1d62ebe91c7",
+  "documented_claims": [
+    {
+      "quote": "816\t2514",
+      "reference": "line:1",
+      "source_id": "source_e70df17e27d5cbd4bc1b9e2dd99fe408985ce31827180daaf044599ae02c9dee"
+    },
+    {
+      "quote": "3984\t2514",
+      "reference": "line:1",
+      "source_id": "source_e70df17e27d5cbd4bc1b9e2dd99fe408985ce31827180daaf044599ae02c9dee"
+    }
+  ],
+  "hypotheses": [
+    "These lines likely represent two numeric values per row, maybe ROI identifiers and measurements."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/character_count",
+      "result_id": "result_16cd438805c775441bdd1788f31775711a1e5a729a6bb0cdc45e2dd5afbeff71",
+      "value": 38
+    },
+    {
+      "pointer": "/measurements/word_count",
+      "result_id": "result_16cd438805c775441bdd1788f31775711a1e5a729a6bb0cdc45e2dd5afbeff71",
+      "value": 8
+    }
+  ]
+}

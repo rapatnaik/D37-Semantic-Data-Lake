@@ -1,0 +1,30 @@
+{
+  "automatic_revision": false,
+  "checks": [
+    {
+      "check": "source_preservation",
+      "passed": true
+    },
+    {
+      "check": "manifest_contract",
+      "passed": true
+    },
+    {
+      "check": "metadata_and_transformation_accounting",
+      "passed": true
+    },
+    {
+      "check": "semantic_evidence",
+      "passed": true
+    },
+    {
+      "check": "artifact_validity_and_provenance",
+      "passed": true
+    },
+    {
+      "check": "reproducibility",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

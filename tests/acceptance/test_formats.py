@@ -40,6 +40,31 @@ class FormatAcceptance(unittest.TestCase):
         artifact = next(a for a in normalized.artifacts if a.relative_path.endswith('.parquet'))
         self.assertEqual(pd.read_parquet(self.root / 'analysis' / artifact.relative_path)['visit_date'].isna().sum(), 1)
 
+    def test_nested_json_parquet_keeps_absent_keys_and_list_values(self):
+        import json
+        import pyarrow.parquet as pq
+
+        path = self.root / 'cases.json'
+        records = [{'case': {'age': None}, 'images': []},
+                   {'case': {'topic': 'example'}, 'images': ['a', 'b']}]
+        path.write_text(json.dumps(records))
+        result = self.tool(path, 'table.write')
+        self.assertEqual(result.status, 'complete', result.limitations)
+        self.assertEqual(result.measurements['json_encoded_columns'], ['case'])
+        artifact = next(a for a in result.artifacts if a.relative_path.endswith('.parquet'))
+        rows = pq.read_table(self.root / 'analysis' / artifact.relative_path).to_pylist()
+        for row in rows:
+            row['case'] = json.loads(row['case'])
+        self.assertEqual(rows, records)
+
+    def test_json_split_mapping_keeps_empty_splits(self):
+        from agents.investigator.tools import read_table
+
+        path = self.root / 'splits.json'
+        path.write_text('{"train": ["001"], "dev": []}')
+        self.assertEqual(dict(read_table(path).itertuples(index=False, name=None)),
+                         {'train': ['001'], 'dev': []})
+
     def test_excel_sheets_are_independently_selectable(self):
         import pandas as pd
         path = self.root / 'patients.xlsx'
@@ -81,6 +106,27 @@ class FormatAcceptance(unittest.TestCase):
                 self.assertEqual(result.measurements['frames'][0]['min'], 10)
                 if extension == 'tiff':
                     self.assertEqual(result.measurements['frames'][1]['max'], 30)
+
+    def test_embedded_ome_pixel_sizes_and_generic_dpi(self):
+        from PIL import Image, TiffImagePlugin
+
+        image = Image.new('L', (3, 2))
+        tags = TiffImagePlugin.ImageFileDirectory_v2()
+        tags[270] = ('<OME><Image><Pixels SizeX="3" SizeY="2" '
+                     'PhysicalSizeX="500" PhysicalSizeXUnit="nm" PhysicalSizeY="0.25">'
+                     '</Pixels></Image></OME>')
+        tiff = self.root / 'calibrated.tif'
+        image.save(tiff, tiffinfo=tags)
+        result = self.tool(tiff, 'image.inspect')
+        horizontal = result.measurements['calibration']['x']['readings'][0]
+        self.assertEqual(horizontal['value'], 0.5)
+        self.assertEqual(horizontal['source']['fields']['ImageDescription/OME/Image/Pixels/@PhysicalSizeX'], '500')
+        self.assertEqual(result.measurements['calibration']['y']['readings'][0]['value'], 0.25)
+
+        png = self.root / 'print.png'
+        image.save(png, dpi=(300, 600))
+        result = self.tool(png, 'image.inspect')
+        self.assertTrue(all(axis['status'] == 'unknown' for axis in result.measurements['calibration'].values()))
 
     def test_corrupt_images_and_documents_fail(self):
         for extension, tool in [('png', 'image.inspect'), ('pdf', 'document.extract'),

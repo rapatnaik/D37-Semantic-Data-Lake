@@ -1,0 +1,24 @@
+{
+  "component_id": "component_4e409c03ced9773dd76dfca6b6ef023f2eb7b4fca77fea1b148aa13847c47622",
+  "documented_claims": [],
+  "hypotheses": [
+    "Square mask probably corresponding to the 200219 ventricular image."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/width",
+      "result_id": "result_c988553423d6420688a9efa8f2cd9703fee192e6ccbe14d82bb03877fd10d17e",
+      "value": 2640
+    },
+    {
+      "pointer": "/measurements/height",
+      "result_id": "result_c988553423d6420688a9efa8f2cd9703fee192e6ccbe14d82bb03877fd10d17e",
+      "value": 2640
+    },
+    {
+      "pointer": "/measurements/channels",
+      "result_id": "result_c988553423d6420688a9efa8f2cd9703fee192e6ccbe14d82bb03877fd10d17e",
+      "value": 1
+    }
+  ]
+}

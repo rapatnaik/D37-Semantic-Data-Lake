@@ -1,0 +1,19 @@
+{
+  "component_id": "component_aac4ddb7a698749ce7801107a4fbfdf45f139d8a7fe94b08cd727b6b07ce35df",
+  "documented_claims": [],
+  "hypotheses": [
+    "The file probably contains ROI overview numbers for a specific scan."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/character_count",
+      "result_id": "result_578e19a3193ddbd480db09433cb09e6aca96e60c221e2ed61a7ae9fb1d6707c1",
+      "value": 40
+    },
+    {
+      "pointer": "/measurements/word_count",
+      "result_id": "result_578e19a3193ddbd480db09433cb09e6aca96e60c221e2ed61a7ae9fb1d6707c1",
+      "value": 8
+    }
+  ]
+}

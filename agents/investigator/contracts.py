@@ -151,12 +151,16 @@ class SourceRef(Contract):
     size_bytes: int
     mtime_ns: int
     sha256: str | None = None
+    sampled_out: bool = False
 
     def _check(self) -> None:
         _text(self.source_id, "source_id")
         _text(self.format, "format")
         _relative_path(self.relative_path)
         _require(self.size_bytes >= 0 and self.mtime_ns >= 0, "File size and mtime must be nonnegative")
+        if self.sampled_out:
+            _require(self.format in {'png', 'jpeg', 'tiff'} and self.sha256 is None,
+                     'An unsampled image is inventoried without a content hash')
         if self.sha256 is not None:
             _require(len(self.sha256) == 64 and all(c in "0123456789abcdef" for c in self.sha256), "sha256 must be a lowercase hexadecimal SHA-256 digest")
 

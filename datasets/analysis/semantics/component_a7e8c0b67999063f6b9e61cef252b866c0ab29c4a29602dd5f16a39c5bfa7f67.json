@@ -1,0 +1,30 @@
+{
+  "component_id": "component_a7e8c0b67999063f6b9e61cef252b866c0ab29c4a29602dd5f16a39c5bfa7f67",
+  "documented_claims": [
+    {
+      "quote": "filename\tangle",
+      "reference": "line:1",
+      "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+    },
+    {
+      "quote": "200502_2\t56",
+      "reference": "line:1",
+      "source_id": "source_d53e332d3836d7fd8dd3aad4a9e7e66a4552d00ba1184158f0ca332173999911"
+    }
+  ],
+  "hypotheses": [
+    "The file likely lists image filenames with their orientation angles."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/character_count",
+      "result_id": "result_37af56bab9eff58e5d91738445c4c58dd1cc251d9a14509baaadc9579535d3b1",
+      "value": 280
+    },
+    {
+      "pointer": "/measurements/word_count",
+      "result_id": "result_37af56bab9eff58e5d91738445c4c58dd1cc251d9a14509baaadc9579535d3b1",
+      "value": 46
+    }
+  ]
+}

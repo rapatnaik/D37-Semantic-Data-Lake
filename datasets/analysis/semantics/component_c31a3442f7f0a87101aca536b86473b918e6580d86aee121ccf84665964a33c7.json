@@ -1,0 +1,30 @@
+{
+  "component_id": "component_c31a3442f7f0a87101aca536b86473b918e6580d86aee121ccf84665964a33c7",
+  "documented_claims": [
+    {
+      "quote": "4392\t3039",
+      "reference": "line:1",
+      "source_id": "source_5bc52f693de03c0f8c877b8b9debd4585c5cef21cd04e24382306e3ec851aff9"
+    },
+    {
+      "quote": "7032\t3039",
+      "reference": "line:1",
+      "source_id": "source_5bc52f693de03c0f8c877b8b9debd4585c5cef21cd04e24382306e3ec851aff9"
+    }
+  ],
+  "hypotheses": [
+    "The file probably lists paired values, perhaps image slice numbers and corresponding metrics."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/character_count",
+      "result_id": "result_ccdc9d75066cbe2fa7bed316b72b70c4088d911cfa63b9dfecdb60a1e29b234d",
+      "value": 40
+    },
+    {
+      "pointer": "/measurements/word_count",
+      "result_id": "result_ccdc9d75066cbe2fa7bed316b72b70c4088d911cfa63b9dfecdb60a1e29b234d",
+      "value": 8
+    }
+  ]
+}

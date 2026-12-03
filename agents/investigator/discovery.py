@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import defaultdict
 import hashlib
 import json
 import os
@@ -12,6 +13,11 @@ from .contracts import ComponentRef, Inventory, SourceRef
 from .io import sha256
 
 _PREFIX_BYTES = 4096
+_IMAGE_SUFFIXES = {'.png': 'png', '.jpg': 'jpeg', '.jpeg': 'jpeg', '.tif': 'tiff', '.tiff': 'tiff'}
+
+
+def image_group(path):
+    return path.parent
 
 
 def _id(prefix: str, value: object) -> str:
@@ -72,7 +78,7 @@ def _identify(path: Path, prefix: bytes) -> tuple[str, str]:
     return 'unknown', 'unknown'
 
 
-def discover(root: str | Path, *, deadline=None) -> Inventory:
+def discover(root: str | Path, *, deadline=None, image_sample_size=None, extracted_zips=None) -> Inventory:
     """Inventory a directory in relative-path order without following symlinks.
 
     Exclusions are filename-based, not a guarantee of secret-content detection.
@@ -84,6 +90,8 @@ def discover(root: str | Path, *, deadline=None) -> Inventory:
         raise NotADirectoryError(root)
     sources: list[SourceRef] = []
     components: list[ComponentRef] = []
+    images = defaultdict(list)
+    extracted_zips = extracted_zips or {}
     limitations = [
         'Format candidates use signatures and at most 4096 prefix bytes; contents are not profiled.',
         'CSV/TSV and text labels use UTF-8 prefixes and extensions; parsing is not validated.',
@@ -94,6 +102,16 @@ def discover(root: str | Path, *, deadline=None) -> Inventory:
     def walk_error(error: OSError) -> None:
         # Do not leak absolute dataset roots through error messages.
         limitations.append('A directory could not be listed: ' + type(error).__name__)
+
+    def hash_source(source):
+        try:
+            source.sha256 = sha256(root / source.relative_path, deadline=deadline)
+        except OSError as error:
+            limitations.append(f'Cannot fingerprint {source.relative_path}: {type(error).__name__}')
+
+    def add_component(source, kind):
+        sid = source.source_id
+        components.append(ComponentRef(_id('component_', [sid, {}]), kind, [sid]))
 
     for directory, dirs, files in os.walk(root, followlinks=False, onerror=walk_error):
         parent = Path(directory)
@@ -117,23 +135,40 @@ def discover(root: str | Path, *, deadline=None) -> Inventory:
             except OSError as error:
                 limitations.append(f'Cannot stat {relative}: {type(error).__name__}')
                 continue
-            try:
-                with path.open('rb') as handle:
-                    format_name, kind = _identify(path, handle.read(_PREFIX_BYTES))
-            except OSError as error:
-                format_name, kind = 'unknown', 'unknown'
-                limitations.append(f'Cannot inspect {relative}: {type(error).__name__}')
+            if relative in extracted_zips:
+                sources.append(SourceRef(_id('source_', relative), relative, 'zip',
+                                         stat.st_size, stat.st_mtime_ns, extracted_zips[relative]))
+                continue
+            format_name = _IMAGE_SUFFIXES.get(path.suffix.lower()) if image_sample_size is not None else None
+            if format_name:
+                kind = 'images'
+            else:
+                try:
+                    with path.open('rb') as handle:
+                        format_name, kind = _identify(path, handle.read(_PREFIX_BYTES))
+                except OSError as error:
+                    format_name, kind = 'unknown', 'unknown'
+                    limitations.append(f'Cannot inspect {relative}: {type(error).__name__}')
             source_id = _id('source_', relative)
-            try:
-                digest = sha256(path, deadline=deadline)
-            except OSError as error:
-                digest = None
-                limitations.append(f'Cannot fingerprint {relative}: {type(error).__name__}')
-            source = SourceRef(source_id, relative, format_name, stat.st_size, stat.st_mtime_ns, digest)
+            source = SourceRef(source_id, relative, format_name, stat.st_size, stat.st_mtime_ns)
             sources.append(source)
-            components.append(ComponentRef(_id('component_', [source_id, {}]), kind, [source_id]))
+            if kind == 'images' and image_sample_size is not None:
+                images[image_group(Path(relative))].append(source)
+                continue
+            hash_source(source)
+            add_component(source, kind)
             if kind == 'unknown':
                 limitations.append(f'Unsupported input retained without analysis: {relative}')
+    if images:
+        limitations.append(f'Image groups use up to {image_sample_size} files ranked by a hash of their relative path. '
+                           'Unsampled image filenames, sizes, and timestamps are inventoried without reading their contents.')
+        for members in images.values():
+            for index, source in enumerate(sorted(members, key=lambda source: source.source_id)):
+                if index < image_sample_size:
+                    hash_source(source)
+                    add_component(source, 'images')
+                else:
+                    source.sampled_out = True
     sources.sort(key=lambda source: source.relative_path)
     order = {source.source_id: index for index, source in enumerate(sources)}
     components.sort(key=lambda component: order[component.source_ids[0]])

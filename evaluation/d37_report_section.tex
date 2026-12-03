@@ -1,0 +1,178 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+
+% Standalone preview. For the full report, retain the section body and
+% move any missing packages into the shared preamble.
+% Placement assumes metadata extraction precedes this section and evaluation
+% follows it. Design rationales describe the implementation's tradeoffs;
+% they are not claims of experimentally established improvements.
+
+\begin{document}
+
+\section{Semantic Extraction Agent}
+\label{sec:d37-semantic}
+
+The metadata profiles described in the preceding section establish how each
+column is represented and how its values are distributed. They do not, by
+themselves, explain what those values mean. The semantic agent builds on these
+profiles to propose column interpretations while distinguishing measured
+properties from meanings that require confirmation. Its output provides the
+semantic descriptions and uncertainty statements used by the evaluation
+pipeline in the following section.
+
+\subsection{Input representation and request design}
+
+The agent consumes metadata JSON rather than loading the underlying CSVs.
+Its context includes the dataset identifier, row count, column names, inferred
+datatypes, missingness, distinct counts, sample values, and available summaries.
+Batch prompts also include candidate keys. This interface keeps statistical
+measurement in the metadata stage and gives the language model a compact,
+inspectable basis for interpretation. It also creates a clear information
+boundary: the model can reason about supplied summaries, but cannot inspect
+unreported distributions or recover cleaning history reliably. Sample values
+are included in the external request, even though the full dataset is not.
+
+Two modes support different scopes of interpretation. Single-column mode
+provides the selected column's profile together with the names of the other
+table columns. This supports focused inspection without requiring a complete
+semantic output. Batch mode supplies all column profiles together and requests
+one interpretation per column in a single request for each dataset. Joint
+context makes related fields available when interpreting ambiguous names and
+avoids repeating table context across separate column requests. However, the
+repository does not establish that this choice improves accuracy; larger tables
+would also increase prompt and response length.
+
+Batch prompts omit the duplicate SQL statistics already represented in the
+metadata summaries and use compact JSON formatting. Removing repeated
+measurements reduces input length without removing a distinct source of
+semantic evidence. The agent calls the NRP service using gpt-oss as its default
+model, with authentication supplied through an environment variable. This model
+is a configurable baseline, not an experimentally selected optimum. The current
+request does not fix a seed or temperature, so the implementation does not
+promise identical interpretations across generations.
+
+\subsection{Prompting for evidence and uncertainty}
+
+The prompt combines task instructions, an output specification, and the
+serialized metadata in a single user message. It does not supply worked
+examples, human dictionaries, or EDA conclusions. This keeps the task focused on
+what can be inferred from metadata rather than asking the model to restate
+reference descriptions. It does not prevent the model from drawing on prior
+knowledge of familiar datasets.
+
+\paragraph{Exact batch instructions.}
+The following text is the fixed instruction portion of each batch prompt;
+line wrapping is adjusted for readability.
+\begin{quote}
+\small
+Interpret every column. Return one JSON object keyed by the exact column names.
+Each value must contain description, semantic\_type, unit (null if unknown),
+evidence (list), and needs\_verification (list). Keep each entry concise.
+\par\smallskip
+State a claim as fact only when the supplied metadata directly supports it.
+If the evidence suggests a meaning but leaves room for other interpretations,
+label it as a hypothesis and put any details that need confirmation in
+\textasciigrave{}needs\_verification\textasciigrave{}.
+\end{quote}
+The full message appends a blank line and the dataset-specific metadata as
+compact JSON: the dataset identifier, row count, candidate keys, and column
+profiles with duplicate SQL statistics removed. That variable payload is
+omitted here for space; the quotation reproduces the instructions, not an
+entire dataset-specific request.
+
+The central instruction is to state a claim as fact only when the supplied
+metadata directly supports it. When several interpretations remain possible,
+the model is asked to label its interpretation as a hypothesis and list the
+details requiring confirmation. This distinction matters because structural
+properties and semantic claims have different evidential requirements. For
+example, a numeric range can support a statement about observed values, but
+cannot establish which clinical category each integer represents. Similarly,
+a plausible measurement range does not uniquely determine a unit.
+
+Batch instructions additionally require exact input column names, complete
+coverage, and concise entries. Exact names preserve the connection between
+an interpretation and its source column; complete coverage makes omissions
+detectable. Concision limits unnecessary narrative and keeps profiles practical
+to inspect. These are instructions rather than guarantees: a response can still
+contain confident but unsupported claims. The agent therefore separates the
+requested evidence from the interpretation and preserves uncertainty explicitly
+instead of treating fluent prose as validation.
+
+\subsection{Output schema and its tradeoffs}
+
+The batch response is a JSON object indexed by the original column names.
+Every column has the same five fields, summarized in
+Table~\ref{tab:d37-semantic-schema}. A fixed structure makes individual aspects
+of an interpretation accessible to downstream processing without extracting
+them from one continuous paragraph.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    Field & Purpose and representation \\
+    \midrule
+    Description & Text explaining the proposed meaning, including hypotheses
+      where needed. \\
+    Semantic type & Text classifying the column's semantic role. \\
+    Unit & A textual unit, or an explicit null value when unknown. \\
+    Evidence & A list of statements identifying support in the supplied
+      metadata. \\
+    Needs verification & A list of unresolved details requiring confirmation. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{The five semantic output fields, shown with readable labels.
+  Evidence and verification items remain separate from the description.}
+  \label{tab:d37-semantic-schema}
+\end{table}
+
+Separating description from semantic type distinguishes a column's proposed
+meaning from its classification. Keeping the unit in its own field allows
+unknown units to remain explicitly absent rather than forcing a guess.
+Evidence and verification use lists because one interpretation may have several
+supporting observations and several unresolved details. This makes uncertainty
+specific and reviewable; the schema does not provide a numerical confidence
+score whose calibration has not been established.
+
+The schema also leaves some structure unresolved. Semantic types are free text,
+so different outputs may use inconsistent vocabularies. Category-code mappings
+remain embedded in descriptions rather than having a dedicated mapping field.
+Evidence statements are model-generated explanations, not independently checked
+citations. An empty verification list therefore does not establish correctness.
+A controlled type vocabulary and structured code mappings are possible
+extensions, not current features.
+
+\subsection{Validation, persistence, and handoff}
+
+Batch responses are parsed as JSON after removing an optional outer formatting
+fence. Validation requires exactly the input column set and checks that each
+entry contains the required fields with the expected types. This catches
+omitted columns, unexpected column names, and malformed field values before
+saving. It does not verify meanings, units, or the truth of evidence statements;
+additional fields within an entry are also permitted. Single-column mode
+returns the response as text without applying this batch validation.
+
+After all dataset responses have passed validation, the agent publishes one
+profile per dataset under a shared, newly reserved run number, preserving earlier
+numbered results. Each file records the dataset identifier, model name, and
+column interpretations. Shared numbering groups outputs from the same batch,
+but the files do not record a prompt version, metadata hash, or resolved model
+version, limiting exact reconstruction of an experiment.
+
+The resulting profiles are consequently structured semantic proposals rather
+than verified domain knowledge. With their column associations, supporting
+statements, and unresolved questions preserved, they can now be passed to the
+evaluation pipeline. The next section examines how these interpretations compare
+with human references and which errors remain despite structural validation.
+
+% Implementation evidence: agents/semantic_agent.py, particularly the context
+% and prompt builders, request handler, response parser, and batch writer.
+% This section intentionally excludes metadata implementation details and
+% evaluation results, which belong in the adjacent sections.
+
+\end{document}

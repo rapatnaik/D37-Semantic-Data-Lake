@@ -1,0 +1,24 @@
+{
+  "component_id": "component_5aa384751ff288d7a17f7ac703213c6a43aee664d4baee7c57dc49e514402f00",
+  "documented_claims": [],
+  "hypotheses": [
+    "Mid\u2011resolution mask likely from 200214, showing a rectangular ventricular slice."
+  ],
+  "measured_facts": [
+    {
+      "pointer": "/measurements/width",
+      "result_id": "result_7ffa1e09095b99b23363b7b48c77744cbd7c8dcd1a82a0cce934ac7cbfe15fcd",
+      "value": 3168
+    },
+    {
+      "pointer": "/measurements/height",
+      "result_id": "result_7ffa1e09095b99b23363b7b48c77744cbd7c8dcd1a82a0cce934ac7cbfe15fcd",
+      "value": 2112
+    },
+    {
+      "pointer": "/measurements/channels",
+      "result_id": "result_7ffa1e09095b99b23363b7b48c77744cbd7c8dcd1a82a0cce934ac7cbfe15fcd",
+      "value": 1
+    }
+  ]
+}
