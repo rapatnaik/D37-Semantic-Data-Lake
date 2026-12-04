@@ -7,7 +7,7 @@
 - `tests/investigator/test_documents.py`, `test_reporting.py`: focused tests.
 
 ## Required dependencies
-Add `pypdf`, `python-docx`, and `marimo` to the existing `[project].dependencies` in `pyproject.toml` and regenerate `uv.lock` using `uv lock`. The provided ZIP does **not** overwrite your teammates' `pyproject.toml` or `uv.lock`. PDF and DOCX imports are lazy; TXT/MD extraction and reporting work without those two parsers. marimo is needed to *run* generated notebooks, not to generate their source.
+Run `uv sync --locked` from the repository root. PDF and DOCX extraction load `pypdf` and `python-docx` on demand. The scheduler writes the notebook as Python source, and marimo runs it.
 
 ## Measurement contract
 `measurements.documents[source_id]` includes format, source_path, units_examined, units_total, character_count, word_count, empty_content, possible_scanned_document, references, role, role_note, and text_artifact when extracted. Markdown includes headings. TXT/MD references are line numbers; PDF references are pages; DOCX references are paragraph and table/row locations (not physical page numbers). PDF scanned-content detection is heuristic and does not perform OCR.
@@ -21,8 +21,8 @@ The existing scheduler already imports these functions by their module paths. It
 From the repository root:
 
 ```bash
-python -m unittest discover -s tests/investigator -p 'test_documents.py' -v
-python -m unittest discover -s tests/investigator -p 'test_reporting.py' -v
+uv run --locked python -m unittest discover -s tests/investigator -p 'test_documents.py' -v
+uv run --locked python -m unittest discover -s tests/investigator -p 'test_reporting.py' -v
 ```
 
 ### Limitations / follow-up

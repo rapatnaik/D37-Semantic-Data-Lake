@@ -4,11 +4,11 @@ DSC 180A Capstone D37 - Quarter 1 Project
 ## Install `d37-agent`
 
 Install `uv` with a compatible Python version (3.11 or newer). Clone the
-`analysis_agent` branch and install the locked dependencies from the repository
+`main` branch and install the locked dependencies from the repository
 root.
 
 ```sh
-git clone --branch analysis_agent https://github.com/rapatnaik/D37-Semantic-Data-Lake.git
+git clone --branch main https://github.com/rapatnaik/D37-Semantic-Data-Lake.git
 cd D37-Semantic-Data-Lake
 uv sync --locked
 uv run --locked d37-agent --help

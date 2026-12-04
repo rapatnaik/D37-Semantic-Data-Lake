@@ -15,8 +15,8 @@ should add a collection `ComponentRef(kind='images', source_ids=[...])` to the
 inventory, since current discovery creates one component per file.
 
 All preview/histogram/plot paths returned as `ArtifactRef.relative_path` are relative
-to `context.output_dir`. Runtime publishing must validate/relocate them to run-relative
-paths, following `Worksplit.md`.
+to `context.output_dir`. The scheduler validates the files and publishes them under
+the [run directory](agents/investigator/README.md#run-directory).
 
 ## Defaults and limitations
 - Maximum decoded first-frame area: 16 million pixels, maximum estimated raw decode:
@@ -33,34 +33,26 @@ paths, following `Worksplit.md`.
   enforce filesystem isolation and OS limits for untrusted code and datasets.
 
 ## Install dependencies
-From the repository root, prefer:
+Install the locked dependencies from the repository root.
 
 ```sh
-uv add pillow matplotlib
-```
-
-If not using uv, use your activated environment:
-
-```sh
-python3 -m pip install numpy pillow matplotlib
+uv sync --locked
 ```
 
 ## Run tests
 
 ```sh
-python3 -m unittest discover -s tests/investigator -p 'test_*.py' -v
+uv run --locked python -m unittest discover -s tests/investigator -p 'test_images.py' -v
 ```
 
-Run with the existing `contracts.py` and `discovery.py` from `analysis_agent`.
-The tests create temporary synthetic inputs; no cardiovascular data is required.
+The image tests create their own temporary inputs.
 
 ## Smoke-test the integrated profiler on an image folder
-From the repository root (after copying `examples/image_eda_demo.py`):
+Run the included demo from the repository root.
 
 ```sh
-uv run python -m examples.image_eda_demo Images/outputs/previews --output .d37-agent/image-demo
+uv run --locked python -m examples.image_eda_demo Images/outputs/previews --output .d37-agent/image-demo
 ```
 
 The `.d37-agent/image-demo` folder will contain `image_results.json`, individual
-previews and histograms, and collection figures. Add `.d37-agent/` to `.gitignore`
-so generated results do not accidentally get committed.
+previews and histograms, and collection figures. Git ignores this folder.

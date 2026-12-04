@@ -84,7 +84,7 @@ seed = 0
 hash_inputs = true            # SHA-256 inputs for change detection and reproduction
 # state_dir = "/elsewhere"    # default: <data>/.d37-agent
 
-[limits]                      # defaults from the work split
+[limits]                      # default limits
 run_seconds = 900             # 15 minutes per invocation
 local_workers = 4             # tool worker processes
 custom_code_workers = 1       # 0 disables generated code; at most 1
@@ -128,6 +128,9 @@ they're saved.
   reports/revision-001/              report.md, notebook.py (new revision per change)
   logs/                              tool tracebacks
 ```
+
+Each report revision contains a Markdown report that links to versioned semantic
+profiles and an offline marimo notebook that displays saved measurements and PNGs.
 
 Original files are only read. Discovery skips hidden entries, so `.d37-agent/`
 is never treated as input. A `state_dir` placed inside the data directory is
@@ -190,7 +193,7 @@ size bounds. An exception raised by a tool becomes a `failed` result. A
 missing or unsafe artifact is dropped, and the drop is listed as a limitation.
 
 **Model calls** (Jacob). Wrap every request in `with context.budget.request(): ...`.
-This enforces 2 concurrent requests and 30 per run, and raises
+By default, the budget allows up to 3 concurrent requests and 30 per run. It raises
 `BudgetExhausted` when the budget is used up. `InvestigationContext` and
 `budget` stay local; only send bounded evidence to the model.
 
@@ -235,7 +238,7 @@ successful execution does not establish correctness.
 ## Tests
 
 ```sh
-python3 -m unittest discover -s tests/investigator -p 'test_*.py' -v
+uv run --locked python -m unittest discover -s tests/investigator -p 'test_*.py' -v
 ```
 
 | File | Covers |
@@ -254,7 +257,5 @@ python3 -m unittest discover -s tests/investigator -p 'test_*.py' -v
 - Tools are trusted, tested code. They run in separate processes with a timeout
   but without a sandbox. Only generated code goes through the isolated worker.
 - The process backend is for development only.
-- Until `reporting.py` exists, the scheduler writes a minimal fallback
-  `report.md` and no notebook.
 - The existing assignment pipeline (`run_pipeline.py`, `agents/*_agent.py`) is
   unchanged and still runs with `uv run --locked python run_pipeline.py --offline`.
