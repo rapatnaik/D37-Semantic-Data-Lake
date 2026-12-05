@@ -1,7 +1,7 @@
 # D37-Semantic-Data-Lake Instructions
 DSC 180A Capstone D37 - Quarter 1 Project
 
-**Project Scope**
+**Project Scope**  
 Our Quarter 1 project focuses on developing a foundation for a semantic data lake, through an agentic framework that automatically discovers, profiles, and semantically interprets multimodal data. The deliverable is a reusable `d37-agent` rather than analysis of a specific dataset. Therefore, no specific dataset is required to reproduce our work. Users can provide their own data directory with tabular, image, and/or document data.
 
 The instructions below describe how to configure the environment, execute the pipeline, and reproduce its functionality.
